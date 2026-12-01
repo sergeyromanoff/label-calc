@@ -641,20 +641,40 @@
         }
 
         /* =========================================================================
-           2. ПОЛИГОНАЛЬНАЯ ГЕОМЕТРИЯ И СТРОГИЙ КОНТРОЛЬ ГРАНИЦ РАППОРТА
+           2. ПОЛИГОНАЛЬНАЯ ГЕОМЕТРИЯ И РАВНОМЕРНОЕ РАСПРЕДЕЛЕНИЕ ПО РАППОРТУ
            ========================================================================= */
-        function calcStrictCountLen(rapport, moduleW, pitchX, minGap) {
-            if (moduleW <= 0 || pitchX <= 0) return 0;
+        function computeEvenCylinderDistribution(rapport, moduleW, minPitchX, minGap) {
+            if (!isFinite(rapport) || !isFinite(moduleW) || !isFinite(minPitchX) || moduleW <= 0 || minPitchX <= 0) {
+                return { countLen: 0, evenPitchX: 0, startX: 0, realInterval: null };
+            }
+
             let countLen = 0;
-            if (moduleW + minGap <= rapport + 1e-6) {
-                countLen = 1 + Math.floor((rapport - minGap - moduleW + 1e-6) / pitchX);
-            } else if (moduleW <= rapport + 1e-6) {
-                countLen = 1;
+            if (moduleW <= rapport + 1e-6) {
+                countLen = 1 + Math.floor((rapport - moduleW + 1e-6) / minPitchX);
+                countLen = Math.min(countLen, Math.floor((rapport + 1e-6) / minPitchX));
             }
-            while (countLen > 0 && (moduleW + (countLen - 1) * pitchX) > rapport - 0.01) {
-                countLen--;
+            if (countLen < 1) {
+                return { countLen: 0, evenPitchX: 0, startX: 0, realInterval: null };
             }
-            return Math.max(0, countLen);
+
+            const idealPitch = rapport / countLen;
+            let evenPitchX, actualSpanX, startX, realInterval;
+
+            if ((countLen - 1) * idealPitch + moduleW <= rapport + 1e-6) {
+                evenPitchX = idealPitch;
+                actualSpanX = (countLen - 1) * evenPitchX + moduleW;
+                startX = (rapport - actualSpanX) / 2;
+                realInterval = evenPitchX - (minPitchX - minGap);
+            } else {
+                const extraTotal = Math.max(0, rapport - ((countLen - 1) * minPitchX + moduleW));
+                const extraPerGap = extraTotal / countLen;
+                evenPitchX = minPitchX + extraPerGap;
+                actualSpanX = (countLen - 1) * evenPitchX + moduleW;
+                startX = (rapport - actualSpanX) / 2;
+                realInterval = minGap + extraPerGap;
+            }
+
+            return { countLen, evenPitchX, startX, realInterval };
         }
 
         function getWorldPoly(it) {
@@ -930,18 +950,31 @@
                 if (manualRes) {
                     const st = Math.max(1, cfg.manualStreams), matW = (manualRes.heightMm * st) + (state.streamGap * (st - 1)) + 11;
                     const evals = CYLINDERS.map(cyl => {
-                        const cl = calcStrictCountLen(cyl.rapport, manualRes.widthMm, manualRes.pitchXMm, minGap);
-                        return { cyl, cl, totalSets: cl * manualRes.setsPerUnit * st, fillPct: ((cl * st * manualRes.labelAreaMm2) / (cyl.rapport * matW)) * 100 };
+                        const dist = computeEvenCylinderDistribution(cyl.rapport, manualRes.widthMm, manualRes.pitchXMm, minGap);
+                        const cl = dist.countLen;
+                        return {
+                            cyl, cl,
+                            totalSets: cl * manualRes.setsPerUnit * st,
+                            realInterval: dist.realInterval,
+                            fillPct: cl > 0 ? ((cl * st * manualRes.labelAreaMm2) / (cyl.rapport * matW)) * 100 : 0
+                        };
                     });
                     let chosen = evals[0];
-                    if (cfg.targetSets > 0) chosen = evals.find(e => e.totalSets >= cfg.targetSets) || evals.reduce((a, b) => b.totalSets > a.totalSets ? b : a, evals[0]);
-                    else { const maxF = Math.max(...evals.map(e => e.fillPct)); chosen = evals.find(e => e.cl > 0 && e.fillPct >= maxF - 1.5) || evals[0]; }
+                    if (cfg.targetSets > 0) {
+                        chosen = evals.find(e => e.totalSets >= cfg.targetSets) || evals.reduce((a, b) => b.totalSets > a.totalSets ? b : a, evals[0]);
+                    } else {
+                        const validEvals = evals.filter(e => e.cl > 0 && e.realInterval !== null);
+                        if (validEvals.length) {
+                            chosen = validEvals.reduce((a, b) => b.realInterval < a.realInterval ? b : a, validEvals[0]);
+                        }
+                    }
 
                     cfg.selectedMode = 'manual';
                     cfg.selectedCylinderId = chosen.cyl.id;
 
                     const savedPct = manualRes.widthMm + minGap > 0 ? Math.max(0, (((manualRes.widthMm + minGap) - manualRes.pitchXMm) / (manualRes.widthMm + minGap)) * 100) : 0;
-                    cfg.summary = `Ручная: ${chosen.cyl.id} • ${chosen.totalSets} компл. • Ширина ${fmt(matW, 1)} мм • Шаг ${fmt(manualRes.pitchXMm, 1)} мм${savedPct >= 1 ? ` (−${savedPct.toFixed(0)}%)` : ''}`;
+                    const intTxt = chosen.realInterval !== null ? ` • Инт. ${chosen.realInterval.toFixed(2)} мм` : '';
+                    cfg.summary = `Ручная: ${chosen.cyl.id} • ${chosen.totalSets} компл. • Ширина ${fmt(matW, 1)} мм${intTxt}${savedPct >= 1 ? ` (−${savedPct.toFixed(0)}%)` : ''}`;
                     const badge = $(isSvg ? 'svgDeepSummaryBadge' : 'photoDeepSummaryBadge');
                     if (badge) { badge.textContent = cfg.summary; badge.classList.remove('hidden'); }
                     showToast(`Готово: ${chosen.cyl.label} (${chosen.totalSets} компл.)`);
@@ -1483,11 +1516,15 @@
                 const matW = (lh * st) + (sg * (st - 1)) + 11;
                 let minInt = Infinity, optId = CYLINDERS[0].id;
                 const rows = CYLINDERS.map(c => {
-                    const step = lw + mg;
-                    const cl = calcStrictCountLen(c.rapport, lw, step, mg);
-                    const iv = cl > 0 ? (c.rapport - lw * cl) / cl : null;
+                    const dist = computeEvenCylinderDistribution(c.rapport, lw, lw + mg, mg);
+                    const cl = dist.countLen;
+                    const iv = dist.realInterval;
                     if (cl > 0 && iv !== null && iv < minInt) { minInt = iv; optId = c.id; }
-                    return { id: c.id, label: c.label, rapport: c.rapport, countLength: cl, totalLabels: cl * st, interval: iv, pitchX: step, useExactPitch: false };
+                    return {
+                        id: c.id, label: c.label, rapport: c.rapport,
+                        countLength: cl, totalLabels: cl * st,
+                        interval: iv, pitchX: dist.evenPitchX, startX: dist.startX, useExactPitch: true
+                    };
                 });
                 return {
                     tab: 'rect', mode, labelW: lw, labelH: lh, streams: st, streamGap: sg, minGap: mg, materialWidth: matW, optimalCylinderId: optId, rows,
@@ -1517,18 +1554,23 @@
             }
 
             if (!modObj) {
-                const emptyRows = CYLINDERS.map(c => ({ id: c.id, label: c.label, rapport: c.rapport, countLength: 0, totalLabels: 0, interval: null, pitchX: 0, useExactPitch: true }));
+                const emptyRows = CYLINDERS.map(c => ({ id: c.id, label: c.label, rapport: c.rapport, countLength: 0, totalLabels: 0, interval: null, pitchX: 0, startX: 0, useExactPitch: true }));
                 return { tab: tabKey, mode, labelW: 0, labelH: 0, streams: st, streamGap: sg, minGap: mg, materialWidth: 11, optimalCylinderId: CYLINDERS[0].id, rows: emptyRows, unit: { type: 'empty', w: 0, h: 0, pitchX: 0, setsPerUnit: 1, items: [] } };
             }
 
             const matW = (modObj.heightMm * st) + (sg * (st - 1)) + 11;
-            let bestFill = -1, optId = CYLINDERS[0].id;
+            let minInt = Infinity, optId = CYLINDERS[0].id;
             const rows = CYLINDERS.map(c => {
-                const cl = calcStrictCountLen(c.rapport, modObj.widthMm, modObj.pitchXMm, mg);
+                const dist = computeEvenCylinderDistribution(c.rapport, modObj.widthMm, modObj.pitchXMm, mg);
+                const cl = dist.countLen;
                 const totalLabels = cl * modObj.items.length * st;
-                const fillPct = cl > 0 ? ((cl * st * modObj.labelAreaMm2) / (c.rapport * matW)) * 100 : 0;
-                if (cl > 0 && fillPct > bestFill) { bestFill = fillPct; optId = c.id; }
-                return { id: c.id, label: c.label, rapport: c.rapport, countLength: cl, totalLabels, interval: fillPct, pitchX: modObj.pitchXMm, useExactPitch: true };
+                const iv = dist.realInterval;
+                if (cl > 0 && iv !== null && iv < minInt) { minInt = iv; optId = c.id; }
+                return {
+                    id: c.id, label: c.label, rapport: c.rapport,
+                    countLength: cl, totalLabels,
+                    interval: iv, pitchX: dist.evenPitchX, startX: dist.startX, useExactPitch: true
+                };
             });
 
             return {
@@ -1541,10 +1583,8 @@
             const out = [];
             if (!calc || !row || row.countLength <= 0 || calc.unit.type === 'empty') return out;
             const uW = calc.unit.w, uH = calc.unit.h;
-            // Строгое центрирование внутри [0, rapport]: actualSpanX гарантированно <= rapport
-            const pitchX = row.useExactPitch ? row.pitchX : (uW + (row.interval || 0));
-            const actualSpanX = uW + (row.countLength - 1) * pitchX;
-            const startX = Math.max(0, (row.rapport - actualSpanX) / 2);
+            const pitchX = row.pitchX;
+            const startX = isFinite(row.startX) ? row.startX : Math.max(0, (row.rapport - (uW + (row.countLength - 1) * pitchX)) / 2);
 
             for (let r = 0; r < calc.streams; r++) {
                 const bY = 5.5 + r * (uH + calc.streamGap);
@@ -1637,7 +1677,6 @@
         function renderModeTable(calc, tbodyId) {
             const tb = $(tbodyId), mod = getActiveMod(); if (!tb) return;
             tb.innerHTML = '';
-            const isRect = calc.tab === 'rect';
             calc.rows.forEach(r => {
                 const opt = r.id === calc.optimalCylinderId && r.countLength > 0;
                 const sel = mod.cfg.selectedMode === calc.mode && mod.cfg.selectedCylinderId === r.id;
@@ -1651,7 +1690,7 @@
                     }
                     updateAll();
                 });
-                const col5 = r.countLength > 0 ? (isRect ? r.interval.toFixed(3) : `${r.interval.toFixed(1)}%`) : '—';
+                const col5 = (r.countLength > 0 && r.interval !== null) ? r.interval.toFixed(3) : '—';
                 tr.innerHTML = `<td class="py-1.5 px-2 font-mono-num font-bold whitespace-nowrap">${r.id}${opt ? `<span class="inline-block w-2 h-2 rounded-full ${sel ? 'bg-emerald-400' : 'bg-emerald-600'} ml-1"></span>` : ''}</td>
                     <td class="py-1.5 px-1.5 font-mono-num text-right ${sel ? 'text-slate-300' : 'text-slate-500'}">${fmt(r.rapport, 3)}</td>
                     <td class="py-1.5 px-1.5 font-mono-num text-center font-bold">${r.countLength}</td>
@@ -1673,9 +1712,8 @@
                 const autoCalc = calcModeData(state.tab, 'auto');
                 const manualCalc = calcModeData(state.tab, 'manual');
 
-                const isRect = state.tab === 'rect';
-                if ($('autoCol5Head')) $('autoCol5Head').textContent = isRect ? 'Интервал' : 'Заполн.';
-                if ($('manualCol5Head')) $('manualCol5Head').textContent = isRect ? 'Интервал' : 'Заполн.';
+                if ($('autoCol5Head')) $('autoCol5Head').textContent = 'Интервал';
+                if ($('manualCol5Head')) $('manualCol5Head').textContent = 'Интервал';
 
                 if ($('autoDimLabel')) $('autoDimLabel').textContent = autoCalc.labelW > 0 ? `${fmt(autoCalc.labelW, 1)} × ${fmt(autoCalc.labelH, 1)} мм` : '—';
                 if ($('manualDimLabel')) $('manualDimLabel').textContent = manualCalc.labelW > 0 ? `${fmt(manualCalc.labelW, 1)} × ${fmt(manualCalc.labelH, 1)} мм` : '—';
