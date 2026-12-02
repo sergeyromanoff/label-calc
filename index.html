@@ -442,6 +442,7 @@
                             <span class="text-[11px] font-semibold text-slate-500 shrink-0">Угол:</span>
                             <input id="sliderRotate" type="range" min="-180" max="180" step="0.5" value="0" class="flex-1 min-w-[60px] accent-emerald-600 cursor-pointer">
                             <span id="labelRotateVal" class="text-xs font-mono-num font-bold text-slate-900 w-11 text-right shrink-0">0°</span>
+                            <span id="labelFlippedStatus" class="hidden px-1.5 py-0.5 rounded bg-violet-100 border border-violet-300 text-violet-800 text-[10px] font-bold shrink-0">Отражена ⇄</span>
                         </div>
                         <div class="flex flex-wrap items-center gap-1">
                             <button type="button" data-rot="-90" class="btn-quick-rot px-2 py-0.5 rounded bg-white border border-slate-300 text-[11px] font-mono-num font-bold cursor-pointer">-90°</button>
@@ -451,6 +452,8 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 w-full min-w-0">
+                        <button id="btnFlipSelected" type="button" class="px-2.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">⇄ Отразить</button>
+                        <button id="btnRenestFromFree" type="button" title="Пересчитать нестинг с учётом отражённых фигур" class="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-600 disabled:bg-amber-300 text-white text-[11px] sm:text-xs font-bold transition cursor-pointer">🚀 Пересчитать нестинг</button>
                         <button id="btnSnapLeft" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">🧲 Прижать влево</button>
                         <button id="btnAlignHoriz" type="button" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">↔️ Выровнять по горизонтали</button>
                         <button id="btnRetileModule" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">🔁 Размножить 1-й модуль</button>
@@ -769,7 +772,7 @@
             if (!activeShapes.length) return null;
             if (isSingle) {
                 const sh = activeShapes[Math.min(sepIdx, activeShapes.length - 1)];
-                const it = { shapeId: sh.id, name: sh.name, color: sh.color, cxMm: sh.widthMm / 2, cyMm: sh.heightMm / 2, wMm: sh.widthMm, hMm: sh.heightMm, rotDeg: 0, normPoly: sh.normPoly };
+                const it = { shapeId: sh.id, name: sh.name, color: sh.color, cxMm: sh.widthMm / 2, cyMm: sh.heightMm / 2, wMm: sh.widthMm, hMm: sh.heightMm, rotDeg: 0, isFlipped: !!sh.isFlipped, normPoly: sh.normPoly.map(p => ({ x: p.x, y: p.y })) };
                 const area = polyArea(getWorldPoly(it));
                 const pitchX = computeModuleContourPitchX([it], sh.widthMm, minGap);
                 return { widthMm: sh.widthMm, heightMm: sh.heightMm, pitchXMm: pitchX, setsPerUnit: 1, labelAreaMm2: area, items: [it] };
@@ -780,7 +783,7 @@
             activeShapes.forEach(sh => {
                 const cnt = Math.max(0, Math.round(sh.qtyInSet || 0));
                 for (let q = 0; q < cnt; q++) {
-                    const it = { uid: nextUid++, shapeId: sh.id, name: sh.name, color: sh.color, cxMm: curX + sh.widthMm / 2, cyMm: sh.heightMm / 2, wMm: sh.widthMm, hMm: sh.heightMm, rotDeg: 0, normPoly: sh.normPoly };
+                    const it = { uid: nextUid++, shapeId: sh.id, name: sh.name, color: sh.color, cxMm: curX + sh.widthMm / 2, cyMm: sh.heightMm / 2, wMm: sh.widthMm, hMm: sh.heightMm, rotDeg: 0, isFlipped: !!sh.isFlipped, normPoly: sh.normPoly.map(p => ({ x: p.x, y: p.y })) };
                     placed.push(it);
                     if (placed.length > 1) snapSelectedLeft(it, placed, minGap, 600);
                     const b = getPolyBounds(getWorldPoly(it));
@@ -808,7 +811,7 @@
                 const ang = angles[i];
                 onProg(`Угол ${ang}°...`, (i / angles.length) * 85);
                 await yieldFrame();
-                const it1 = { shapeId: shape.id, name: shape.name, color: shape.color, cxMm: 0, cyMm: 0, wMm: shape.widthMm, hMm: shape.heightMm, rotDeg: ang, normPoly: shape.normPoly };
+                const it1 = { shapeId: shape.id, name: shape.name, color: shape.color, cxMm: 0, cyMm: 0, wMm: shape.widthMm, hMm: shape.heightMm, rotDeg: ang, isFlipped: !!shape.isFlipped, normPoly: shape.normPoly.map(p => ({ x: p.x, y: p.y })) };
                 const b1 = getPolyBounds(getWorldPoly(it1));
                 const n1 = { ...it1, cxMm: -b1.minX, cyMm: -b1.minY };
                 const p1 = computeModuleContourPitchX([n1], b1.width, minGap);
@@ -888,7 +891,7 @@
                 if (best) {
                     for (let k = 0; k < best.r.pts.length; k++) board[(best.y + best.r.pts[k][1]) * gridW + (best.x + best.r.pts[k][0])] = 1;
                     curMaxX = Math.max(curMaxX, best.x + best.r.w); curMaxY = Math.max(curMaxY, best.y + best.r.h);
-                    placed.push({ uid: nextUid++, shapeId: part.shape.id, name: part.shape.name, color: part.shape.color, cxMm: (best.x + best.r.pad) * cell - best.r.b.minX, cyMm: (best.y + best.r.pad) * cell - best.r.b.minY, wMm: part.shape.widthMm, hMm: part.shape.heightMm, rotDeg: best.ang, normPoly: part.shape.normPoly });
+                    placed.push({ uid: nextUid++, shapeId: part.shape.id, name: part.shape.name, color: part.shape.color, cxMm: (best.x + best.r.pad) * cell - best.r.b.minX, cyMm: (best.y + best.r.pad) * cell - best.r.b.minY, wMm: part.shape.widthMm, hMm: part.shape.heightMm, rotDeg: best.ang, isFlipped: !!part.shape.isFlipped, normPoly: part.shape.normPoly.map(p => ({ x: p.x, y: p.y })) });
                 }
             }
             if (!placed.length) return null;
@@ -1405,67 +1408,97 @@
                 if ((cl.setIdx || 0) === 0 && (cl.rowIdx || 0) === 0) return;
                 const s = bySlot.get(cl.slotIdx); if (!s) return;
                 cl.cxMm = mnX + (cl.setIdx || 0) * pX + s.cxMm; cl.cyMm = mnY + (cl.rowIdx || 0) * pY + s.cyMm; cl.rotDeg = s.rotDeg;
+                cl.isFlipped = !!s.isFlipped;
+                cl.normPoly = s.normPoly.map(p => ({ x: p.x, y: p.y }));
             });
         }
 
-        function snapSelectedLeft(item, allItems, targetGap, rapportMm) {
-            const isM = state.masterSync && (item.setIdx || 0) === 0 && (item.rowIdx || 0) === 0 && hasMultipleSets(allItems);
-            const pool = isM ? allItems.filter(it => (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) : allItems;
-            const others = pool.filter(it => it.uid !== item.uid).map(it => { const p = getWorldPoly(it); return { poly: p, b: getPolyBounds(p) }; });
-            const origCx = item.cxMm, curB = getPolyBounds(getWorldPoly(item)), minCx = (item.cxMm - curB.minX) + targetGap / 2;
-            if (!others.length) { item.cxMm = minCx; return Math.abs(item.cxMm - origCx) > 0.01; }
+        function setRenestDirty(dirty) {
+            const btn = $('btnRenestFromFree');
+            if (!btn) return;
+            btn.classList.toggle('ring-2', !!dirty);
+            btn.classList.toggle('ring-amber-400', !!dirty);
+            btn.classList.toggle('ring-offset-1', !!dirty);
+            btn.title = dirty
+                ? 'Контуры изменены — нажмите, чтобы пересчитать нестинг'
+                : 'Пересчитать нестинг с учётом отражённых фигур';
+        }
 
-            const minDAt = cx => {
-                const prev = item.cxMm; item.cxMm = cx;
-                const poly = getWorldPoly(item), b = getPolyBounds(poly); item.cxMm = prev;
-                let md = Infinity;
-                for (const o of others) {
-                    if (Math.hypot(Math.max(0, o.b.minX - b.maxX, b.minX - o.b.maxX), Math.max(0, o.b.minY - b.maxY, b.minY - o.b.maxY)) >= md) continue;
-                    const d = polyMinDistance(poly, o.poly); if (d < md) md = d; if (md <= 0.001) return 0;
-                }
-                return md;
+        async function renestFromFreeItems() {
+            if (isNestRunning) return;
+            const mod = getActiveMod();
+            if (state.tab === 'rect') {
+                setRenestDirty(false);
+                showToast('Для прямоугольников нестинг уже оптимален');
+                return;
+            }
+            const allItems = mod.getFreeItems();
+            if (!allItems.length) return showToast('Нет фигур для пересчёта');
+
+            let firstSet = allItems.filter(it => (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0);
+            if (!firstSet.length) firstSet = allItems.slice();
+
+            const customShapes = firstSet.map((it, idx) => ({
+                id: it.shapeId || `free_${idx + 1}`,
+                name: it.name || `Форма #${idx + 1}`,
+                color: it.color || SHAPE_COLORS[idx % SHAPE_COLORS.length],
+                widthMm: it.wMm,
+                heightMm: it.hMm,
+                qtyInSet: 1,
+                isFlipped: !!it.isFlipped,
+                normPoly: it.normPoly.map(p => ({ x: p.x, y: p.y }))
+            }));
+
+            isNestRunning = true;
+            const btn = $('btnRenestFromFree');
+            const origHtml = btn ? btn.innerHTML : '';
+            if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Пересчёт...'; }
+
+            const isSvg = state.tab === 'svg';
+            const pWrap = $(isSvg ? 'svgProgressWrap' : 'photoProgressWrap');
+            const pLabel = $(isSvg ? 'svgProgressLabel' : 'photoProgressLabel');
+            const pPct = $(isSvg ? 'svgProgressPct' : 'photoProgressPct');
+            const pBar = $(isSvg ? 'svgProgressBar' : 'photoProgressBar');
+            const onProg = (lbl, pct) => {
+                if (pWrap) pWrap.classList.remove('hidden');
+                if (pLabel) pLabel.textContent = lbl;
+                if (pPct) pPct.textContent = `${Math.round(pct)}%`;
+                if (pBar) pBar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
             };
 
-            if (minDAt(origCx) < targetGap - 0.02) {
-                let safe = origCx, ok = false;
-                for (let st = 1.5; origCx + st <= Math.max(rapportMm, origCx + 150); st += 1.5) if (minDAt(origCx + st) >= targetGap) { safe = origCx + st; ok = true; break; }
-                if (!ok) return false;
-                let lo = origCx, hi = safe; for (let k = 0; k < 10; k++) { const m = (lo + hi) / 2; if (minDAt(m) >= targetGap) hi = m; else lo = m; }
-                item.cxMm = hi;
-            } else {
-                let lastSafe = origCx, hitBad = null;
-                for (let cx = origCx - 2; cx >= minCx; cx -= 2) { if (minDAt(cx) < targetGap) { hitBad = cx; break; } lastSafe = cx; }
-                if (hitBad === null && minDAt(minCx) >= targetGap) item.cxMm = minCx;
-                else { let lo = hitBad === null ? minCx : hitBad, hi = lastSafe; for (let k = 0; k < 10; k++) { const m = (lo + hi) / 2; if (minDAt(m) >= targetGap) hi = m; else lo = m; } item.cxMm = hi; }
-            }
-            return Math.abs(item.cxMm - origCx) > 0.01;
-        }
+            onProg('Пересчёт Автомат (0°)...', 8);
+            await yieldFrame();
 
-        function normalizeFreeVertical(items) {
-            if (!items.length) return null;
-            let mnY = Infinity, mxY = -Infinity;
-            items.forEach(it => { const b = getPolyBounds(getWorldPoly(it)); mnY = Math.min(mnY, b.minY); mxY = Math.max(mxY, b.maxY); });
-            if (!isFinite(mnY)) return null;
-            const sh = 5.5 - mnY;
-            if (Math.abs(sh) > 0.001) { items.forEach(it => { it.cyMm += sh; }); mxY += sh; mnY = 5.5; }
-            return Math.max(20, (mxY - mnY) + 11);
-        }
+            try {
+                const minGap = Math.max(0, state.minGap);
+                const isSingle = customShapes.length === 1;
+                const autoRes = buildAutoZeroModule(customShapes, minGap, isSingle, 0);
+                const manualRes = isSingle
+                    ? await runSingleShapeDeepNest(customShapes[0], minGap, mod.cfg.angleStep, mod.cfg.pairValet, onProg)
+                    : await runMultiShapeDeepNest(customShapes, minGap, mod.cfg.angleStep, onProg);
 
-        function autoFitCylinderAndMaterial(notice = true) {
-            const mod = getActiveMod(), items = mod.getFreeItems();
-            if (!mod.cfg.freeMove || !items.length) return;
-            const matW = normalizeFreeVertical(items);
-            let mnX = Infinity, mxX = -Infinity;
-            items.forEach(it => { const b = getPolyBounds(getWorldPoly(it)); mnX = Math.min(mnX, b.minX); mxX = Math.max(mxX, b.maxX); });
-            if (!isFinite(mnX)) return;
-            const spanX = mxX - mnX, gap = Math.max(0, state.minGap);
-            if (!state.autoCylinder) return;
-            const best = CYLINDERS.find(c => c.rapport >= spanX + gap - 0.05) || CYLINDERS[CYLINDERS.length - 1];
-            if (best.id !== mod.cfg.selectedCylinderId) {
-                mod.cfg.selectedCylinderId = best.id;
-                const dx = Math.max(gap / 2, (best.rapport - spanX) / 2) - mnX;
-                items.forEach(it => { it.cxMm += dx; });
-                if (notice) showToast(`Цилиндр ${best.label} • Материал ${matW ? fmt(matW, 1) : '—'} мм`);
+                mod.setAutoNest(autoRes);
+                mod.setManualNest(manualRes);
+
+                const activeCalc = calcModeData(state.tab, mod.cfg.selectedMode);
+                mod.cfg.selectedCylinderId = activeCalc.optimalCylinderId;
+                const activeRow = activeCalc.rows.find(r => r.id === mod.cfg.selectedCylinderId) || activeCalc.rows[0];
+
+                const rebuilt = buildItemsFromCalc(activeCalc, activeRow);
+                mod.setFreeItems(rebuilt);
+                mod.cfg.selectedFreeUid = rebuilt[0]?.uid || null;
+                setRenestDirty(false);
+
+                onProg('Готово!', 100);
+                updateAll();
+                showToast(`Нестинг пересчитан: ${activeRow.label} • ${activeRow.totalLabels} шт. • Материал ${fmt(activeCalc.materialWidth, 1)} мм`);
+            } catch (err) {
+                console.error(err);
+                showToast('Ошибка при пересчёте нестинга');
+            } finally {
+                isNestRunning = false;
+                if (btn) { btn.disabled = false; btn.innerHTML = origHtml; }
+                setTimeout(() => { if (pWrap) pWrap.classList.add('hidden'); }, 600);
             }
         }
 
@@ -1594,7 +1627,9 @@
                         out.push({
                             uid: nextUid++, setIdx: c, rowIdx: r, slotIdx, shapeId: src.shapeId, name: src.name, color: src.color,
                             cxMm: bX + src.cxMm, cyMm: bY + src.cyMm, wMm: src.wMm, hMm: src.hMm,
-                            rotDeg: ((src.rotDeg + 180) % 360 + 360) % 360 - 180, normPoly: src.normPoly
+                            rotDeg: ((src.rotDeg + 180) % 360 + 360) % 360 - 180,
+                            isFlipped: !!src.isFlipped,
+                            normPoly: src.normPoly.map(p => ({ x: p.x, y: p.y }))
                         });
                     });
                 }
@@ -1640,6 +1675,10 @@
                 const isCol = colSet.has(it.uid), isSel = useFree && !forExport && it.uid === mod.cfg.selectedFreeUid, isM = showM && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0;
                 shapes += `<g class="${useFree ? 'free-shape' : ''}" data-uid="${it.uid}"><polygon points="${pts}" fill="${isCol ? 'rgba(239,68,68,0.12)' : isM ? 'rgba(16,185,129,0.1)' : '#fff'}" stroke="${isCol ? '#ef4444' : isM ? '#059669' : '#39e639'}" stroke-width="${(isCol ? sw * 1.4 : sw).toFixed(2)}" stroke-linejoin="round"/></g>`;
                 if (isM) { const b = getPolyBounds(poly), mx = webX + b.minX * scale + 3, my = webY + b.minY * scale + 3; selM += `<g pointer-events="none"><rect x="${mx.toFixed(1)}" y="${my.toFixed(1)}" width="13" height="13" rx="3" fill="#059669"/><text x="${(mx + 6.5).toFixed(1)}" y="${(my + 9.5).toFixed(1)}" fill="#fff" font-size="8.5" font-weight="800" text-anchor="middle">M</text></g>`; }
+                if (useFree && !forExport && it.isFlipped) {
+                    const b = getPolyBounds(poly), fx = webX + b.maxX * scale - 16, fy = webY + b.minY * scale + 3;
+                    selM += `<g pointer-events="none"><rect x="${fx.toFixed(1)}" y="${fy.toFixed(1)}" width="13" height="13" rx="3" fill="#7c3aed"/><text x="${(fx + 6.5).toFixed(1)}" y="${(fy + 9.8).toFixed(1)}" fill="#fff" font-size="9" font-weight="800" text-anchor="middle">⇄</text></g>`;
+                }
                 if (isSel) {
                     const b = getPolyBounds(poly);
                     selM += `<g pointer-events="none"><rect x="${(webX + b.minX * scale - 3).toFixed(2)}" y="${(webY + b.minY * scale - 3).toFixed(2)}" width="${(b.width * scale + 6).toFixed(2)}" height="${(b.height * scale + 6).toFixed(2)}" fill="none" stroke="#0284c7" stroke-width="1.8" stroke-dasharray="5 3" rx="2"/><circle cx="${(webX + it.cxMm * scale).toFixed(2)}" cy="${(webY + it.cyMm * scale).toFixed(2)}" r="3.5" fill="#0284c7" stroke="#fff" stroke-width="1.2"/></g>`;
@@ -1704,6 +1743,7 @@
             const mod = getActiveMod(), it = mod.getFreeItems().find(x => x.uid === mod.cfg.selectedFreeUid);
             if ($('sliderRotate')) $('sliderRotate').value = it ? it.rotDeg : 0;
             if ($('labelRotateVal')) $('labelRotateVal').textContent = it ? `${fmt(it.rotDeg, 1)}°` : '0°';
+            if ($('labelFlippedStatus')) $('labelFlippedStatus').classList.toggle('hidden', !(it && it.isFlipped));
         }
 
         function updateAll() {
@@ -1953,6 +1993,7 @@
                 // Свободное перемещение
                 on('chkFreeMove', 'change', e => {
                     const mod = getActiveMod(); mod.cfg.freeMove = e.target.checked;
+                    setRenestDirty(false);
                     if (mod.cfg.freeMove) {
                         const arr = buildItemsFromCalc(window.__calc.activeCalc, window.__calc.activeRow);
                         mod.setFreeItems(arr); mod.cfg.selectedFreeUid = arr[0]?.uid || null;
@@ -1976,6 +2017,20 @@
                 };
                 on('sliderRotate', 'input', e => applyRot(+e.target.value || 0));
                 document.querySelectorAll('.btn-quick-rot').forEach(b => b.addEventListener('click', () => { applyRot(+b.dataset.rot); syncRotateUI(); }));
+                on('btnFlipSelected', 'click', () => {
+                    const mod = getActiveMod(), items = mod.getFreeItems(), it = items.find(x => x.uid === mod.cfg.selectedFreeUid);
+                    if (!it || !it.normPoly) return;
+                    it.normPoly = it.normPoly.map(p => ({ x: -p.x, y: p.y })).reverse();
+                    it.isFlipped = !it.isFlipped;
+                    const { activeCalc, activeRow } = window.__calc;
+                    if (state.magnetOnRotate) snapSelectedLeft(it, items, activeCalc.minGap, activeRow.rapport);
+                    if (state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, activeCalc.minGap);
+                    autoFitCylinderAndMaterial(true);
+                    setRenestDirty(state.tab !== 'rect');
+                    updateAll();
+                    showToast('Фигура отражена — можно пересчитать нестинг');
+                });
+                on('btnRenestFromFree', 'click', renestFromFreeItems);
                 on('btnSnapLeft', 'click', () => {
                     const mod = getActiveMod(), items = mod.getFreeItems(), it = items.find(x => x.uid === mod.cfg.selectedFreeUid);
                     if (!it) return;
