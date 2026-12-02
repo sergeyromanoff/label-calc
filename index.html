@@ -408,7 +408,7 @@
                 </div>
             </section>
 
-            <!-- ДВЕ СРАВНИТЕЛЬНЫЕ ТАБЛИЦЫ: АВТОМАТ И РУЧНАЯ (ВСЕГДА ВИДНЫ ВО ВСЕХ 3 ВКЛАДКАХ) -->
+            <!-- ДВЕ СРАВНИТЕЛЬНЫЕ ТАБЛИЦЫ: АВТОМАТ И РУЧНАЯ -->
             <section class="grid grid-cols-1 xl:grid-cols-2 gap-3">
                 <!-- ТАБЛИЦА 1: АВТОМАТ ПОКЛЕЙКА -->
                 <div id="cardAuto" class="bg-white rounded-2xl shadow-sm border-2 border-emerald-500/60 overflow-hidden flex flex-col">
@@ -435,7 +435,16 @@
                     </div>
                     <div class="overflow-x-auto custom-scroll flex-1">
                         <table class="w-full text-left border-collapse">
-                            <thead><tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500"><th class="py-1.5 px-2 font-bold">Цил.</th><th class="py-1.5 px-1.5 font-bold text-right">Раппорт</th><th class="py-1.5 px-1.5 font-bold text-center">Длина</th><th class="py-1.5 px-1.5 font-bold text-center">Всего</th><th id="autoCol5Head" class="py-1.5 px-2 font-bold text-right">Интервал</th></tr></thead>
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500">
+                                    <th class="py-1.5 px-2 font-bold">Цил.</th>
+                                    <th class="py-1.5 px-1.5 font-bold text-right">Раппорт</th>
+                                    <th class="py-1.5 px-1.5 font-bold text-center">Длина</th>
+                                    <th class="py-1.5 px-1.5 font-bold text-center">Всего</th>
+                                    <th id="autoCol5Head" class="py-1.5 px-1.5 font-bold text-right">Интервал</th>
+                                    <th id="autoColFillHead" class="hidden py-1.5 px-2 font-bold text-right">Зап.%</th>
+                                </tr>
+                            </thead>
                             <tbody id="autoTableBody" class="divide-y divide-slate-100 text-[11px]"></tbody>
                         </table>
                     </div>
@@ -466,7 +475,16 @@
                     </div>
                     <div class="overflow-x-auto custom-scroll flex-1">
                         <table class="w-full text-left border-collapse">
-                            <thead><tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500"><th class="py-1.5 px-2 font-bold">Цил.</th><th class="py-1.5 px-1.5 font-bold text-right">Раппорт</th><th class="py-1.5 px-1.5 font-bold text-center">Длина</th><th class="py-1.5 px-1.5 font-bold text-center">Всего</th><th id="manualCol5Head" class="py-1.5 px-2 font-bold text-right">Интервал</th></tr></thead>
+                            <thead>
+                                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500">
+                                    <th class="py-1.5 px-2 font-bold">Цил.</th>
+                                    <th class="py-1.5 px-1.5 font-bold text-right">Раппорт</th>
+                                    <th class="py-1.5 px-1.5 font-bold text-center">Длина</th>
+                                    <th class="py-1.5 px-1.5 font-bold text-center">Всего</th>
+                                    <th id="manualCol5Head" class="py-1.5 px-1.5 font-bold text-right">Интервал</th>
+                                    <th id="manualColFillHead" class="hidden py-1.5 px-2 font-bold text-right">Зап.%</th>
+                                </tr>
+                            </thead>
                             <tbody id="manualTableBody" class="divide-y divide-slate-100 text-[11px]"></tbody>
                         </table>
                     </div>
@@ -547,7 +565,7 @@
 
             <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 shrink-0">
                 <span id="footerHint">Нажмите на любую строку цилиндра в таблице «Автомат» или «Ручная», чтобы изменить чертёж</span>
-                <span class="font-medium text-emerald-700">Зелёная метка ● — оптимальный цилиндр</span>
+                <span id="footerOptimalLegend" class="font-medium text-emerald-700">Зелёная метка ● — минимальный интервал</span>
             </div>
         </section>
     </main>
@@ -1116,9 +1134,9 @@
                     if (cfg.targetSets > 0) {
                         chosen = evals.find(e => e.totalSets >= cfg.targetSets) || evals.reduce((a, b) => b.totalSets > a.totalSets ? b : a, evals[0]);
                     } else {
-                        const validEvals = evals.filter(e => e.cl > 0 && e.realInterval !== null);
+                        const validEvals = evals.filter(e => e.cl > 0);
                         if (validEvals.length) {
-                            chosen = validEvals.reduce((a, b) => b.realInterval < a.realInterval ? b : a, validEvals[0]);
+                            chosen = validEvals.reduce((a, b) => b.fillPct > a.fillPct ? b : a, validEvals[0]);
                         }
                     }
 
@@ -1126,11 +1144,11 @@
                     cfg.selectedCylinderId = chosen.cyl.id;
 
                     const savedPct = manualRes.widthMm + minGap > 0 ? Math.max(0, (((manualRes.widthMm + minGap) - manualRes.pitchXMm) / (manualRes.widthMm + minGap)) * 100) : 0;
-                    const intTxt = chosen.realInterval !== null ? ` • Инт. ${chosen.realInterval.toFixed(2)} мм` : '';
-                    cfg.summary = `Ручная: ${chosen.cyl.id} • ${chosen.totalSets} компл. • Ширина ${fmt(matW, 1)} мм${intTxt}${savedPct >= 1 ? ` (−${savedPct.toFixed(0)}%)` : ''}`;
+                    const fillTxt = chosen.cl > 0 ? ` • Зап. ${chosen.fillPct.toFixed(1)}%` : '';
+                    cfg.summary = `Ручная: ${chosen.cyl.id} • ${chosen.totalSets} компл. • Ширина ${fmt(matW, 1)} мм${fillTxt}${savedPct >= 1 ? ` (−${savedPct.toFixed(0)}%)` : ''}`;
                     const badge = $(isSvg ? 'svgDeepSummaryBadge' : 'photoDeepSummaryBadge');
                     if (badge) { badge.textContent = cfg.summary; badge.classList.remove('hidden'); }
-                    showToast(`Готово: ${chosen.cyl.label} (${chosen.totalSets} компл.)`);
+                    showToast(`Готово: ${chosen.cyl.label} (${chosen.totalSets} компл., зап. ${chosen.fillPct.toFixed(1)}%)`);
                 }
                 onProg('Готово!', 100);
                 updateAll();
@@ -1764,12 +1782,15 @@
 
                 const targetNest = mod.cfg.selectedMode === 'auto' ? autoRes : manualRes;
                 if (targetNest) {
+                    const st = Math.max(1, mod.cfg.selectedMode === 'auto' ? mod.cfg.autoStreams : mod.cfg.manualStreams);
+                    const matW = (targetNest.heightMm * st) + (state.streamGap * (st - 1)) + 11;
                     const evals = CYLINDERS.map(cyl => {
                         const dist = computeEvenCylinderDistribution(cyl.rapport, targetNest.widthMm, targetNest.pitchXMm, minGap);
-                        return { cyl, cl: dist.countLen, iv: dist.realInterval };
-                    }).filter(e => e.cl > 0 && e.iv !== null);
+                        const fillPct = dist.countLen > 0 ? ((dist.countLen * st * (targetNest.labelAreaMm2 || 0)) / (cyl.rapport * matW)) * 100 : 0;
+                        return { cyl, cl: dist.countLen, fillPct };
+                    }).filter(e => e.cl > 0);
                     if (evals.length) {
-                        const best = evals.reduce((a, b) => b.iv < a.iv ? b : a, evals[0]);
+                        const best = evals.reduce((a, b) => b.fillPct > a.fillPct ? b : a, evals[0]);
                         mod.cfg.selectedCylinderId = best.cyl.id;
                     }
                 }
@@ -1908,15 +1929,16 @@
                     const dist = computeEvenCylinderDistribution(c.rapport, lw, lw + mg, mg);
                     const cl = dist.countLen;
                     const iv = dist.realInterval;
+                    const fillPct = (cl > 0 && lw > 0 && lh > 0) ? ((cl * st * lw * lh) / (c.rapport * matW)) * 100 : null;
                     if (cl > 0 && iv !== null && iv < minInt) { minInt = iv; optId = c.id; }
                     return {
                         id: c.id, label: c.label, rapport: c.rapport,
                         countLength: cl, totalLabels: cl * st,
-                        interval: iv, pitchX: dist.evenPitchX, startX: dist.startX, useExactPitch: true
+                        interval: iv, fillPct, pitchX: dist.evenPitchX, startX: dist.startX, useExactPitch: true
                     };
                 });
                 return {
-                    tab: 'rect', mode, labelW: lw, labelH: lh, streams: st, streamGap: sg, minGap: mg, materialWidth: matW, optimalCylinderId: optId, rows,
+                    tab: 'rect', mode, showFillCol: false, labelW: lw, labelH: lh, streams: st, streamGap: sg, minGap: mg, materialWidth: matW, optimalCylinderId: optId, rows,
                     unit: { type: 'rect', w: lw, h: lh, pitchX: lw + mg, setsPerUnit: 1, items: [{ shapeId: 'rect', name: 'Этикетка', color: '#10b981', cxMm: lw / 2, cyMm: lh / 2, wMm: lw, hMm: lh, rotDeg: 0, normPoly: RECT_NORM_POLY }] }
                 };
             }
@@ -1941,27 +1963,29 @@
             }
 
             if (!modObj) {
-                const emptyRows = CYLINDERS.map(c => ({ id: c.id, label: c.label, rapport: c.rapport, countLength: 0, totalLabels: 0, interval: null, pitchX: 0, startX: 0, useExactPitch: true }));
-                return { tab: tabKey, mode, labelW: 0, labelH: 0, streams: st, streamGap: sg, minGap: mg, materialWidth: 11, optimalCylinderId: CYLINDERS[0].id, rows: emptyRows, unit: { type: 'empty', w: 0, h: 0, pitchX: 0, setsPerUnit: 1, items: [] } };
+                const emptyRows = CYLINDERS.map(c => ({ id: c.id, label: c.label, rapport: c.rapport, countLength: 0, totalLabels: 0, interval: null, fillPct: null, pitchX: 0, startX: 0, useExactPitch: true }));
+                return { tab: tabKey, mode, showFillCol: true, labelW: 0, labelH: 0, streams: st, streamGap: sg, minGap: mg, materialWidth: 11, optimalCylinderId: CYLINDERS[0].id, rows: emptyRows, unit: { type: 'empty', w: 0, h: 0, pitchX: 0, setsPerUnit: 1, items: [] } };
             }
 
             const matW = (modObj.heightMm * st) + (sg * (st - 1)) + 11;
-            let minInt = Infinity, optId = CYLINDERS[0].id;
+            const unitArea = modObj.labelAreaMm2 || modObj.items.reduce((acc, it) => acc + polyArea(getWorldPoly(it)), 0);
+            let maxFill = -1, optId = CYLINDERS[0].id;
             const rows = CYLINDERS.map(c => {
                 const dist = computeEvenCylinderDistribution(c.rapport, modObj.widthMm, modObj.pitchXMm, mg);
                 const cl = dist.countLen;
                 const totalLabels = cl * modObj.items.length * st;
                 const iv = dist.realInterval;
-                if (cl > 0 && iv !== null && iv < minInt) { minInt = iv; optId = c.id; }
+                const fillPct = (cl > 0 && unitArea > 0) ? ((cl * st * unitArea) / (c.rapport * matW)) * 100 : null;
+                if (cl > 0 && fillPct !== null && fillPct > maxFill) { maxFill = fillPct; optId = c.id; }
                 return {
                     id: c.id, label: c.label, rapport: c.rapport,
                     countLength: cl, totalLabels,
-                    interval: iv, pitchX: dist.evenPitchX, startX: dist.startX, useExactPitch: true
+                    interval: iv, fillPct, pitchX: dist.evenPitchX, startX: dist.startX, useExactPitch: true
                 };
             });
 
             return {
-                tab: tabKey, mode, labelW: modObj.widthMm, labelH: modObj.heightMm, streams: st, streamGap: sg, minGap: mg, materialWidth: matW, optimalCylinderId: optId, rows,
+                tab: tabKey, mode, showFillCol: true, labelW: modObj.widthMm, labelH: modObj.heightMm, streams: st, streamGap: sg, minGap: mg, materialWidth: matW, optimalCylinderId: optId, rows,
                 unit: { type: 'module', w: modObj.widthMm, h: modObj.heightMm, pitchX: modObj.pitchXMm, setsPerUnit: modObj.setsPerUnit || 1, items: modObj.items }
             };
         }
@@ -2049,7 +2073,8 @@
 
             const cleanName = ((state.orderName || 'НАЗВАНИЕ').trim() || 'НАЗВАНИЕ').slice(0, 26);
             const modeLbl = calc.mode === 'auto' ? 'Автомат' : 'Ручная';
-            const title = useFree ? `${row.label} - ${fmt(rapportMm, 3)}mm (Свободно) - ${cleanName}, ${items.length} шт.` : `${row.label} - ${fmt(rapportMm, 3)}mm (${row.countLength}*${calc.streams}, ${modeLbl}) - ${cleanName}, ${row.totalLabels} шт.`;
+            const fillSuffix = (!useFree && calc.showFillCol && row.fillPct !== null) ? ` • Зап. ${row.fillPct.toFixed(1)}%` : '';
+            const title = useFree ? `${row.label} - ${fmt(rapportMm, 3)}mm (Свободно) - ${cleanName}, ${items.length} шт.` : `${row.label} - ${fmt(rapportMm, 3)}mm (${row.countLength}*${calc.streams}, ${modeLbl}) - ${cleanName}, ${row.totalLabels} шт.${fillSuffix}`;
             const safeT = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             const fs = Math.min(20, Math.max(11, Math.floor((svgW - 36) / (Math.max(1, title.length) * 0.58))));
             const dX = Math.max(46, webX - 24), dY = webY + webH / 2;
@@ -2071,6 +2096,7 @@
         function renderModeTable(calc, tbodyId) {
             const tb = $(tbodyId), mod = getActiveMod(); if (!tb) return;
             tb.innerHTML = '';
+            const showFill = !!calc.showFillCol;
             calc.rows.forEach(r => {
                 const opt = r.id === calc.optimalCylinderId && r.countLength > 0;
                 const sel = mod.cfg.selectedMode === calc.mode && mod.cfg.selectedCylinderId === r.id;
@@ -2085,11 +2111,21 @@
                     updateAll();
                 });
                 const col5 = (r.countLength > 0 && r.interval !== null) ? r.interval.toFixed(3) : '—';
+                const fillText = (r.countLength > 0 && r.fillPct !== null) ? `${r.fillPct.toFixed(1)}%` : '—';
+                const fillBadgeCls = opt && !sel
+                    ? 'px-1.5 py-0.5 rounded bg-emerald-200/80 text-emerald-950 font-extrabold'
+                    : opt && sel
+                        ? 'px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-extrabold'
+                        : sel ? 'text-emerald-300 font-bold' : 'text-slate-700 font-semibold';
+                const fillCell = showFill
+                    ? `<td class="py-1.5 px-2 font-mono-num text-right whitespace-nowrap"><span class="${fillBadgeCls}">${fillText}</span></td>`
+                    : '';
                 tr.innerHTML = `<td class="py-1.5 px-2 font-mono-num font-bold whitespace-nowrap">${r.id}${opt ? `<span class="inline-block w-2 h-2 rounded-full ${sel ? 'bg-emerald-400' : 'bg-emerald-600'} ml-1"></span>` : ''}</td>
                     <td class="py-1.5 px-1.5 font-mono-num text-right ${sel ? 'text-slate-300' : 'text-slate-500'}">${fmt(r.rapport, 3)}</td>
                     <td class="py-1.5 px-1.5 font-mono-num text-center font-bold">${r.countLength}</td>
                     <td class="py-1.5 px-1.5 font-mono-num text-center font-bold ${sel ? 'text-amber-300' : 'text-slate-800'}">${r.totalLabels}</td>
-                    <td class="py-1.5 px-2 font-mono-num text-right font-bold">${col5}</td>`;
+                    <td class="py-1.5 px-1.5 font-mono-num text-right font-bold">${col5}</td>
+                    ${fillCell}`;
                 tb.appendChild(tr);
             });
         }
@@ -2109,6 +2145,13 @@
 
                 if ($('autoCol5Head')) $('autoCol5Head').textContent = 'Интервал';
                 if ($('manualCol5Head')) $('manualCol5Head').textContent = 'Интервал';
+                if ($('autoColFillHead')) $('autoColFillHead').classList.toggle('hidden', !autoCalc.showFillCol);
+                if ($('manualColFillHead')) $('manualColFillHead').classList.toggle('hidden', !manualCalc.showFillCol);
+                if ($('footerOptimalLegend')) {
+                    $('footerOptimalLegend').textContent = autoCalc.showFillCol
+                        ? 'Зелёная метка ● — максимальное заполнение (%)'
+                        : 'Зелёная метка ● — минимальный интервал';
+                }
 
                 if ($('autoDimLabel')) $('autoDimLabel').textContent = autoCalc.labelW > 0 ? `${fmt(autoCalc.labelW, 1)} × ${fmt(autoCalc.labelH, 1)} мм` : '—';
                 if ($('manualDimLabel')) $('manualDimLabel').textContent = manualCalc.labelW > 0 ? `${fmt(manualCalc.labelW, 1)} × ${fmt(manualCalc.labelH, 1)} мм` : '—';
@@ -2148,7 +2191,14 @@
                     $('activeBadge').textContent = `${pfx} • ${activeRow.id}`;
                     $('activeBadge').className = `px-2.5 py-1 rounded-lg text-xs font-bold uppercase text-white ${mod.cfg.selectedMode === 'auto' ? 'bg-emerald-600' : 'bg-slate-800'}`;
                 }
-                if ($('activeSubInfo')) $('activeSubInfo').textContent = activeCalc.labelW > 0 ? `Модуль: ${fmt(activeCalc.labelW, 1)} × ${fmt(activeCalc.labelH, 1)} мм` : '';
+                if ($('activeSubInfo')) {
+                    if (activeCalc.labelW > 0) {
+                        const fillPart = (activeCalc.showFillCol && activeRow.fillPct !== null) ? ` • Заполнение: ${activeRow.fillPct.toFixed(1)}%` : '';
+                        $('activeSubInfo').textContent = `Модуль: ${fmt(activeCalc.labelW, 1)} × ${fmt(activeCalc.labelH, 1)} мм${fillPart}`;
+                    } else {
+                        $('activeSubInfo').textContent = '';
+                    }
+                }
 
                 const isFree = !!mod.cfg.freeMove, fItems = mod.getFreeItems();
                 if ($('freeControlsBar')) $('freeControlsBar').classList.toggle('hidden', !isFree);
@@ -2305,7 +2355,10 @@
         function copySummary() {
             const mod = getActiveMod(), { activeCalc, activeRow } = window.__calc;
             const modeLbl = mod.cfg.selectedMode === 'auto' ? 'АВТОМАТ поклейка' : 'РУЧНАЯ поклейка';
-            const txt = `${activeRow.label} - ${fmt(activeRow.rapport, 3)}mm (${activeRow.countLength}*${activeCalc.streams}) - ${state.orderName || 'НАЗВАНИЕ'}\nРежим: ${modeLbl}\nШирина материала: ${fmt(mod.cfg.freeMove ? lastBlueprintMeta.matWidthMm : activeCalc.materialWidth, 1)} мм`;
+            const fillLine = (!mod.cfg.freeMove && activeCalc.showFillCol && activeRow.fillPct !== null)
+                ? `\nЗаполнение полотна: ${activeRow.fillPct.toFixed(1)}%`
+                : '';
+            const txt = `${activeRow.label} - ${fmt(activeRow.rapport, 3)}mm (${activeRow.countLength}*${activeCalc.streams}) - ${state.orderName || 'НАЗВАНИЕ'}\nРежим: ${modeLbl}\nШирина материала: ${fmt(mod.cfg.freeMove ? lastBlueprintMeta.matWidthMm : activeCalc.materialWidth, 1)} мм${fillLine}`;
             const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
             document.body.appendChild(ta); ta.select();
             try { document.execCommand('copy'); showToast('Сводка скопирована'); } catch (e) {}
