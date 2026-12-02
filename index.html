@@ -408,7 +408,7 @@
                 </div>
             </section>
 
-            <!-- ДВЕ СРАВНИТЕЛЬНЫЕ ТАБЛИЦЫ: АВТОМАТ И РУЧНАЯ -->
+            <!-- ДВЕ СРАВНИТЕЛЬНЫЕ ТАБЛИЦЫ: АВТОМАТ И РУЧНАЯ (ВСЕГДА ВИДНЫ ВО ВСЕХ 3 ВКЛАДКАХ) -->
             <section class="grid grid-cols-1 xl:grid-cols-2 gap-3">
                 <!-- ТАБЛИЦА 1: АВТОМАТ ПОКЛЕЙКА -->
                 <div id="cardAuto" class="bg-white rounded-2xl shadow-sm border-2 border-emerald-500/60 overflow-hidden flex flex-col">
@@ -435,16 +435,7 @@
                     </div>
                     <div class="overflow-x-auto custom-scroll flex-1">
                         <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500">
-                                    <th class="py-1.5 px-2 font-bold">Цил.</th>
-                                    <th class="py-1.5 px-1.5 font-bold text-right">Раппорт</th>
-                                    <th class="py-1.5 px-1.5 font-bold text-center">Длина</th>
-                                    <th class="py-1.5 px-1.5 font-bold text-center">Всего</th>
-                                    <th id="autoCol5Head" class="py-1.5 px-1.5 font-bold text-right">Интервал</th>
-                                    <th id="autoColFillHead" class="hidden py-1.5 px-2 font-bold text-right">Зап.%</th>
-                                </tr>
-                            </thead>
+                            <thead><tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500"><th class="py-1.5 px-2 font-bold">Цил.</th><th class="py-1.5 px-1.5 font-bold text-right">Раппорт</th><th class="py-1.5 px-1.5 font-bold text-center">Длина</th><th class="py-1.5 px-1.5 font-bold text-center">Всего</th><th id="autoCol5Head" class="py-1.5 px-2 font-bold text-right">Интервал</th></tr></thead>
                             <tbody id="autoTableBody" class="divide-y divide-slate-100 text-[11px]"></tbody>
                         </table>
                     </div>
@@ -475,16 +466,7 @@
                     </div>
                     <div class="overflow-x-auto custom-scroll flex-1">
                         <table class="w-full text-left border-collapse">
-                            <thead>
-                                <tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500">
-                                    <th class="py-1.5 px-2 font-bold">Цил.</th>
-                                    <th class="py-1.5 px-1.5 font-bold text-right">Раппорт</th>
-                                    <th class="py-1.5 px-1.5 font-bold text-center">Длина</th>
-                                    <th class="py-1.5 px-1.5 font-bold text-center">Всего</th>
-                                    <th id="manualCol5Head" class="py-1.5 px-1.5 font-bold text-right">Интервал</th>
-                                    <th id="manualColFillHead" class="hidden py-1.5 px-2 font-bold text-right">Зап.%</th>
-                                </tr>
-                            </thead>
+                            <thead><tr class="bg-slate-50 border-b border-slate-200 text-[10px] uppercase text-slate-500"><th class="py-1.5 px-2 font-bold">Цил.</th><th class="py-1.5 px-1.5 font-bold text-right">Раппорт</th><th class="py-1.5 px-1.5 font-bold text-center">Длина</th><th class="py-1.5 px-1.5 font-bold text-center">Всего</th><th id="manualCol5Head" class="py-1.5 px-2 font-bold text-right">Интервал</th></tr></thead>
                             <tbody id="manualTableBody" class="divide-y divide-slate-100 text-[11px]"></tbody>
                         </table>
                     </div>
@@ -565,7 +547,7 @@
 
             <div class="px-3.5 py-2 bg-slate-50 border-t border-slate-200 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-500 shrink-0">
                 <span id="footerHint">Нажмите на любую строку цилиндра в таблице «Автомат» или «Ручная», чтобы изменить чертёж</span>
-                <span id="footerOptimalLegend" class="font-medium text-emerald-700">Зелёная метка ● — минимальный интервал</span>
+                <span class="font-medium text-emerald-700">Зелёная метка ● — оптимальный цилиндр</span>
             </div>
         </section>
     </main>
@@ -676,7 +658,6 @@
                     if (t.p) t.p.classList.toggle('hidden', !act);
                 });
                 const mod = getActiveMod();
-                mod.cfg.selectedCylinderId = null;
                 if ($('chkFreeMove')) $('chkFreeMove').checked = !!mod.cfg.freeMove;
                 if ($('autoStreams')) $('autoStreams').value = mod.cfg.autoStreams;
                 if ($('manualStreams')) $('manualStreams').value = mod.cfg.manualStreams;
@@ -1134,9 +1115,9 @@
                     if (cfg.targetSets > 0) {
                         chosen = evals.find(e => e.totalSets >= cfg.targetSets) || evals.reduce((a, b) => b.totalSets > a.totalSets ? b : a, evals[0]);
                     } else {
-                        const validEvals = evals.filter(e => e.cl > 0);
+                        const validEvals = evals.filter(e => e.cl > 0 && e.realInterval !== null);
                         if (validEvals.length) {
-                            chosen = validEvals.reduce((a, b) => b.fillPct > a.fillPct ? b : a, validEvals[0]);
+                            chosen = validEvals.reduce((a, b) => b.realInterval < a.realInterval ? b : a, validEvals[0]);
                         }
                     }
 
@@ -1144,11 +1125,11 @@
                     cfg.selectedCylinderId = chosen.cyl.id;
 
                     const savedPct = manualRes.widthMm + minGap > 0 ? Math.max(0, (((manualRes.widthMm + minGap) - manualRes.pitchXMm) / (manualRes.widthMm + minGap)) * 100) : 0;
-                    const fillTxt = chosen.cl > 0 ? ` • Зап. ${chosen.fillPct.toFixed(1)}%` : '';
-                    cfg.summary = `Ручная: ${chosen.cyl.id} • ${chosen.totalSets} компл. • Ширина ${fmt(matW, 1)} мм${fillTxt}${savedPct >= 1 ? ` (−${savedPct.toFixed(0)}%)` : ''}`;
+                    const intTxt = chosen.realInterval !== null ? ` • Инт. ${chosen.realInterval.toFixed(2)} мм` : '';
+                    cfg.summary = `Ручная: ${chosen.cyl.id} • ${chosen.totalSets} компл. • Ширина ${fmt(matW, 1)} мм${intTxt}${savedPct >= 1 ? ` (−${savedPct.toFixed(0)}%)` : ''}`;
                     const badge = $(isSvg ? 'svgDeepSummaryBadge' : 'photoDeepSummaryBadge');
                     if (badge) { badge.textContent = cfg.summary; badge.classList.remove('hidden'); }
-                    showToast(`Готово: ${chosen.cyl.label} (${chosen.totalSets} компл., зап. ${chosen.fillPct.toFixed(1)}%)`);
+                    showToast(`Готово: ${chosen.cyl.label} (${chosen.totalSets} компл.)`);
                 }
                 onProg('Готово!', 100);
                 updateAll();
@@ -1265,15 +1246,15 @@
                 listEl.appendChild(card);
             });
 
-            const setQ = (idx, v) => { svgShapes[idx].qtyInSet = Math.max(0, Math.min(50, v)); svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); };
+            const setQ = (idx, v) => { svgShapes[idx].qtyInSet = Math.max(0, Math.min(50, v)); svgAutoNest = null; svgManualNest = null; renderSvgShapesList(); updateAll(); };
             listEl.querySelectorAll('.svg-sh-name').forEach(el => el.addEventListener('input', e => { svgShapes[+e.target.dataset.idx].name = e.target.value; }));
-            listEl.querySelectorAll('.svg-sh-w').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].widthMm = v; svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; updateAll(); } }));
-            listEl.querySelectorAll('.svg-sh-h').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].heightMm = v; svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; updateAll(); } }));
+            listEl.querySelectorAll('.svg-sh-w').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].widthMm = v; svgAutoNest = null; svgManualNest = null; updateAll(); } }));
+            listEl.querySelectorAll('.svg-sh-h').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].heightMm = v; svgAutoNest = null; svgManualNest = null; updateAll(); } }));
             listEl.querySelectorAll('.svg-sh-q').forEach(el => el.addEventListener('change', e => setQ(+e.target.dataset.idx, parseInt(e.target.value, 10) || 0)));
             listEl.querySelectorAll('.svg-sh-dec').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, (svgShapes[+e.target.dataset.idx].qtyInSet || 0) - 1)));
             listEl.querySelectorAll('.svg-sh-inc').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, (svgShapes[+e.target.dataset.idx].qtyInSet || 0) + 1)));
             listEl.querySelectorAll('.svg-sh-zero').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, 0)));
-            listEl.querySelectorAll('.svg-sh-del').forEach(el => el.addEventListener('click', e => { svgShapes.splice(+e.target.dataset.idx, 1); svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); }));
+            listEl.querySelectorAll('.svg-sh-del').forEach(el => el.addEventListener('click', e => { svgShapes.splice(+e.target.dataset.idx, 1); svgAutoNest = null; svgManualNest = null; renderSvgShapesList(); updateAll(); }));
 
             const active = getActiveSvgShapes();
             if (active.length >= 2) {
@@ -1291,7 +1272,7 @@
                         const b = document.createElement('button'); b.type = 'button';
                         b.className = `px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${i === svgState.activeSeparateIdx ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}`;
                         b.textContent = sh.name;
-                        b.addEventListener('click', () => { svgState.activeSeparateIdx = i; svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); });
+                        b.addEventListener('click', () => { svgState.activeSeparateIdx = i; svgAutoNest = null; svgManualNest = null; renderSvgShapesList(); updateAll(); });
                         sepTabs.appendChild(b);
                     });
                 }
@@ -1411,7 +1392,7 @@
                     widthMm: prev[i] ? prev[i].widthMm : '', heightMm: prev[i] ? prev[i].heightMm : '', qtyInSet: prev[i] ? prev[i].qtyInSet : 1
                 }));
                 if (photoState.selectedIdx >= photoShapes.length) photoState.selectedIdx = 0;
-                photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null;
+                photoAutoNest = null; photoManualNest = null;
                 renderPhotoSelection(); renderPhotoDetectedCards(); updateAll();
             } catch (err) { console.error(err); showToast('Ошибка обработки фото'); }
             finally { src.delete(); mask.delete(); contours.delete(); hierarchy.delete(); }
@@ -1505,7 +1486,7 @@
                         const b = document.createElement('button'); b.type = 'button';
                         b.className = `px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${i === photoState.activeSeparateIdx ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}`;
                         b.textContent = sh.name;
-                        b.addEventListener('click', () => { photoState.activeSeparateIdx = i; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); });
+                        b.addEventListener('click', () => { photoState.activeSeparateIdx = i; photoAutoNest = null; photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); });
                         sep.appendChild(b);
                     });
                 }
@@ -1537,13 +1518,13 @@
             }).join('');
             c.querySelectorAll('.ph-sel').forEach(el => el.addEventListener('click', () => { photoState.selectedIdx = +el.dataset.idx; renderPhotoSelection(); renderPhotoDetectedCards(); }));
             c.querySelectorAll('.ph-name').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].name = e.target.value; }));
-            c.querySelectorAll('.ph-w').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].widthMm = e.target.value; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); }));
-            c.querySelectorAll('.ph-h').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].heightMm = e.target.value; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); }));
+            c.querySelectorAll('.ph-w').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].widthMm = e.target.value; photoAutoNest = null; photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); }));
+            c.querySelectorAll('.ph-h').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].heightMm = e.target.value; photoAutoNest = null; photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); }));
             c.querySelectorAll('.ph-q').forEach(el => {
-                el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].qtyInSet = Math.max(0, parseInt(e.target.value, 10) || 0); photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); updatePhotoButtonsAndMulti(); updateAll(); });
+                el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].qtyInSet = Math.max(0, parseInt(e.target.value, 10) || 0); photoAutoNest = null; photoManualNest = null; renderPhotoSelection(); updatePhotoButtonsAndMulti(); updateAll(); });
                 el.addEventListener('change', () => renderPhotoDetectedCards());
             });
-            c.querySelectorAll('.ph-zero').forEach(el => el.addEventListener('click', e => { photoShapes[+e.target.dataset.idx].qtyInSet = 0; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); renderPhotoDetectedCards(); updateAll(); }));
+            c.querySelectorAll('.ph-zero').forEach(el => el.addEventListener('click', e => { photoShapes[+e.target.dataset.idx].qtyInSet = 0; photoAutoNest = null; photoManualNest = null; renderPhotoSelection(); renderPhotoDetectedCards(); updateAll(); }));
             updatePhotoButtonsAndMulti();
         }
 
@@ -1782,15 +1763,12 @@
 
                 const targetNest = mod.cfg.selectedMode === 'auto' ? autoRes : manualRes;
                 if (targetNest) {
-                    const st = Math.max(1, mod.cfg.selectedMode === 'auto' ? mod.cfg.autoStreams : mod.cfg.manualStreams);
-                    const matW = (targetNest.heightMm * st) + (state.streamGap * (st - 1)) + 11;
                     const evals = CYLINDERS.map(cyl => {
                         const dist = computeEvenCylinderDistribution(cyl.rapport, targetNest.widthMm, targetNest.pitchXMm, minGap);
-                        const fillPct = dist.countLen > 0 ? ((dist.countLen * st * (targetNest.labelAreaMm2 || 0)) / (cyl.rapport * matW)) * 100 : 0;
-                        return { cyl, cl: dist.countLen, fillPct };
-                    }).filter(e => e.cl > 0);
+                        return { cyl, cl: dist.countLen, iv: dist.realInterval };
+                    }).filter(e => e.cl > 0 && e.iv !== null);
                     if (evals.length) {
-                        const best = evals.reduce((a, b) => b.fillPct > a.fillPct ? b : a, evals[0]);
+                        const best = evals.reduce((a, b) => b.iv < a.iv ? b : a, evals[0]);
                         mod.cfg.selectedCylinderId = best.cyl.id;
                     }
                 }
@@ -1929,16 +1907,15 @@
                     const dist = computeEvenCylinderDistribution(c.rapport, lw, lw + mg, mg);
                     const cl = dist.countLen;
                     const iv = dist.realInterval;
-                    const fillPct = (cl > 0 && lw > 0 && lh > 0) ? ((cl * st * lw * lh) / (c.rapport * matW)) * 100 : null;
                     if (cl > 0 && iv !== null && iv < minInt) { minInt = iv; optId = c.id; }
                     return {
                         id: c.id, label: c.label, rapport: c.rapport,
                         countLength: cl, totalLabels: cl * st,
-                        interval: iv, fillPct, pitchX: dist.evenPitchX, startX: dist.startX, useExactPitch: true
+                        interval: iv, pitchX: dist.evenPitchX, startX: dist.startX, useExactPitch: true
                     };
                 });
                 return {
-                    tab: 'rect', mode, showFillCol: false, labelW: lw, labelH: lh, streams: st, streamGap: sg, minGap: mg, materialWidth: matW, optimalCylinderId: optId, rows,
+                    tab: 'rect', mode, labelW: lw, labelH: lh, streams: st, streamGap: sg, minGap: mg, materialWidth: matW, optimalCylinderId: optId, rows,
                     unit: { type: 'rect', w: lw, h: lh, pitchX: lw + mg, setsPerUnit: 1, items: [{ shapeId: 'rect', name: 'Этикетка', color: '#10b981', cxMm: lw / 2, cyMm: lh / 2, wMm: lw, hMm: lh, rotDeg: 0, normPoly: RECT_NORM_POLY }] }
                 };
             }
@@ -1963,29 +1940,27 @@
             }
 
             if (!modObj) {
-                const emptyRows = CYLINDERS.map(c => ({ id: c.id, label: c.label, rapport: c.rapport, countLength: 0, totalLabels: 0, interval: null, fillPct: null, pitchX: 0, startX: 0, useExactPitch: true }));
-                return { tab: tabKey, mode, showFillCol: true, labelW: 0, labelH: 0, streams: st, streamGap: sg, minGap: mg, materialWidth: 11, optimalCylinderId: CYLINDERS[0].id, rows: emptyRows, unit: { type: 'empty', w: 0, h: 0, pitchX: 0, setsPerUnit: 1, items: [] } };
+                const emptyRows = CYLINDERS.map(c => ({ id: c.id, label: c.label, rapport: c.rapport, countLength: 0, totalLabels: 0, interval: null, pitchX: 0, startX: 0, useExactPitch: true }));
+                return { tab: tabKey, mode, labelW: 0, labelH: 0, streams: st, streamGap: sg, minGap: mg, materialWidth: 11, optimalCylinderId: CYLINDERS[0].id, rows: emptyRows, unit: { type: 'empty', w: 0, h: 0, pitchX: 0, setsPerUnit: 1, items: [] } };
             }
 
             const matW = (modObj.heightMm * st) + (sg * (st - 1)) + 11;
-            const unitArea = modObj.labelAreaMm2 || modObj.items.reduce((acc, it) => acc + polyArea(getWorldPoly(it)), 0);
-            let maxFill = -1, optId = CYLINDERS[0].id;
+            let minInt = Infinity, optId = CYLINDERS[0].id;
             const rows = CYLINDERS.map(c => {
                 const dist = computeEvenCylinderDistribution(c.rapport, modObj.widthMm, modObj.pitchXMm, mg);
                 const cl = dist.countLen;
                 const totalLabels = cl * modObj.items.length * st;
                 const iv = dist.realInterval;
-                const fillPct = (cl > 0 && unitArea > 0) ? ((cl * st * unitArea) / (c.rapport * matW)) * 100 : null;
-                if (cl > 0 && fillPct !== null && fillPct > maxFill) { maxFill = fillPct; optId = c.id; }
+                if (cl > 0 && iv !== null && iv < minInt) { minInt = iv; optId = c.id; }
                 return {
                     id: c.id, label: c.label, rapport: c.rapport,
                     countLength: cl, totalLabels,
-                    interval: iv, fillPct, pitchX: dist.evenPitchX, startX: dist.startX, useExactPitch: true
+                    interval: iv, pitchX: dist.evenPitchX, startX: dist.startX, useExactPitch: true
                 };
             });
 
             return {
-                tab: tabKey, mode, showFillCol: true, labelW: modObj.widthMm, labelH: modObj.heightMm, streams: st, streamGap: sg, minGap: mg, materialWidth: matW, optimalCylinderId: optId, rows,
+                tab: tabKey, mode, labelW: modObj.widthMm, labelH: modObj.heightMm, streams: st, streamGap: sg, minGap: mg, materialWidth: matW, optimalCylinderId: optId, rows,
                 unit: { type: 'module', w: modObj.widthMm, h: modObj.heightMm, pitchX: modObj.pitchXMm, setsPerUnit: modObj.setsPerUnit || 1, items: modObj.items }
             };
         }
@@ -2073,8 +2048,7 @@
 
             const cleanName = ((state.orderName || 'НАЗВАНИЕ').trim() || 'НАЗВАНИЕ').slice(0, 26);
             const modeLbl = calc.mode === 'auto' ? 'Автомат' : 'Ручная';
-            const fillSuffix = (!useFree && calc.showFillCol && row.fillPct !== null) ? ` • Зап. ${row.fillPct.toFixed(1)}%` : '';
-            const title = useFree ? `${row.label} - ${fmt(rapportMm, 3)}mm (Свободно) - ${cleanName}, ${items.length} шт.` : `${row.label} - ${fmt(rapportMm, 3)}mm (${row.countLength}*${calc.streams}, ${modeLbl}) - ${cleanName}, ${row.totalLabels} шт.${fillSuffix}`;
+            const title = useFree ? `${row.label} - ${fmt(rapportMm, 3)}mm (Свободно) - ${cleanName}, ${items.length} шт.` : `${row.label} - ${fmt(rapportMm, 3)}mm (${row.countLength}*${calc.streams}, ${modeLbl}) - ${cleanName}, ${row.totalLabels} шт.`;
             const safeT = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
             const fs = Math.min(20, Math.max(11, Math.floor((svgW - 36) / (Math.max(1, title.length) * 0.58))));
             const dX = Math.max(46, webX - 24), dY = webY + webH / 2;
@@ -2096,7 +2070,6 @@
         function renderModeTable(calc, tbodyId) {
             const tb = $(tbodyId), mod = getActiveMod(); if (!tb) return;
             tb.innerHTML = '';
-            const showFill = !!calc.showFillCol;
             calc.rows.forEach(r => {
                 const opt = r.id === calc.optimalCylinderId && r.countLength > 0;
                 const sel = mod.cfg.selectedMode === calc.mode && mod.cfg.selectedCylinderId === r.id;
@@ -2111,21 +2084,11 @@
                     updateAll();
                 });
                 const col5 = (r.countLength > 0 && r.interval !== null) ? r.interval.toFixed(3) : '—';
-                const fillText = (r.countLength > 0 && r.fillPct !== null) ? `${r.fillPct.toFixed(1)}%` : '—';
-                const fillBadgeCls = opt && !sel
-                    ? 'px-1.5 py-0.5 rounded bg-emerald-200/80 text-emerald-950 font-extrabold'
-                    : opt && sel
-                        ? 'px-1.5 py-0.5 rounded bg-emerald-500 text-slate-950 font-extrabold'
-                        : sel ? 'text-emerald-300 font-bold' : 'text-slate-700 font-semibold';
-                const fillCell = showFill
-                    ? `<td class="py-1.5 px-2 font-mono-num text-right whitespace-nowrap"><span class="${fillBadgeCls}">${fillText}</span></td>`
-                    : '';
                 tr.innerHTML = `<td class="py-1.5 px-2 font-mono-num font-bold whitespace-nowrap">${r.id}${opt ? `<span class="inline-block w-2 h-2 rounded-full ${sel ? 'bg-emerald-400' : 'bg-emerald-600'} ml-1"></span>` : ''}</td>
                     <td class="py-1.5 px-1.5 font-mono-num text-right ${sel ? 'text-slate-300' : 'text-slate-500'}">${fmt(r.rapport, 3)}</td>
                     <td class="py-1.5 px-1.5 font-mono-num text-center font-bold">${r.countLength}</td>
                     <td class="py-1.5 px-1.5 font-mono-num text-center font-bold ${sel ? 'text-amber-300' : 'text-slate-800'}">${r.totalLabels}</td>
-                    <td class="py-1.5 px-1.5 font-mono-num text-right font-bold">${col5}</td>
-                    ${fillCell}`;
+                    <td class="py-1.5 px-2 font-mono-num text-right font-bold">${col5}</td>`;
                 tb.appendChild(tr);
             });
         }
@@ -2145,13 +2108,6 @@
 
                 if ($('autoCol5Head')) $('autoCol5Head').textContent = 'Интервал';
                 if ($('manualCol5Head')) $('manualCol5Head').textContent = 'Интервал';
-                if ($('autoColFillHead')) $('autoColFillHead').classList.toggle('hidden', !autoCalc.showFillCol);
-                if ($('manualColFillHead')) $('manualColFillHead').classList.toggle('hidden', !manualCalc.showFillCol);
-                if ($('footerOptimalLegend')) {
-                    $('footerOptimalLegend').textContent = autoCalc.showFillCol
-                        ? 'Зелёная метка ● — максимальное заполнение (%)'
-                        : 'Зелёная метка ● — минимальный интервал';
-                }
 
                 if ($('autoDimLabel')) $('autoDimLabel').textContent = autoCalc.labelW > 0 ? `${fmt(autoCalc.labelW, 1)} × ${fmt(autoCalc.labelH, 1)} мм` : '—';
                 if ($('manualDimLabel')) $('manualDimLabel').textContent = manualCalc.labelW > 0 ? `${fmt(manualCalc.labelW, 1)} × ${fmt(manualCalc.labelH, 1)} мм` : '—';
@@ -2191,14 +2147,7 @@
                     $('activeBadge').textContent = `${pfx} • ${activeRow.id}`;
                     $('activeBadge').className = `px-2.5 py-1 rounded-lg text-xs font-bold uppercase text-white ${mod.cfg.selectedMode === 'auto' ? 'bg-emerald-600' : 'bg-slate-800'}`;
                 }
-                if ($('activeSubInfo')) {
-                    if (activeCalc.labelW > 0) {
-                        const fillPart = (activeCalc.showFillCol && activeRow.fillPct !== null) ? ` • Заполнение: ${activeRow.fillPct.toFixed(1)}%` : '';
-                        $('activeSubInfo').textContent = `Модуль: ${fmt(activeCalc.labelW, 1)} × ${fmt(activeCalc.labelH, 1)} мм${fillPart}`;
-                    } else {
-                        $('activeSubInfo').textContent = '';
-                    }
-                }
+                if ($('activeSubInfo')) $('activeSubInfo').textContent = activeCalc.labelW > 0 ? `Модуль: ${fmt(activeCalc.labelW, 1)} × ${fmt(activeCalc.labelH, 1)} мм` : '';
 
                 const isFree = !!mod.cfg.freeMove, fItems = mod.getFreeItems();
                 if ($('freeControlsBar')) $('freeControlsBar').classList.toggle('hidden', !isFree);
@@ -2355,10 +2304,7 @@
         function copySummary() {
             const mod = getActiveMod(), { activeCalc, activeRow } = window.__calc;
             const modeLbl = mod.cfg.selectedMode === 'auto' ? 'АВТОМАТ поклейка' : 'РУЧНАЯ поклейка';
-            const fillLine = (!mod.cfg.freeMove && activeCalc.showFillCol && activeRow.fillPct !== null)
-                ? `\nЗаполнение полотна: ${activeRow.fillPct.toFixed(1)}%`
-                : '';
-            const txt = `${activeRow.label} - ${fmt(activeRow.rapport, 3)}mm (${activeRow.countLength}*${activeCalc.streams}) - ${state.orderName || 'НАЗВАНИЕ'}\nРежим: ${modeLbl}\nШирина материала: ${fmt(mod.cfg.freeMove ? lastBlueprintMeta.matWidthMm : activeCalc.materialWidth, 1)} мм${fillLine}`;
+            const txt = `${activeRow.label} - ${fmt(activeRow.rapport, 3)}mm (${activeRow.countLength}*${activeCalc.streams}) - ${state.orderName || 'НАЗВАНИЕ'}\nРежим: ${modeLbl}\nШирина материала: ${fmt(mod.cfg.freeMove ? lastBlueprintMeta.matWidthMm : activeCalc.materialWidth, 1)} мм`;
             const ta = document.createElement('textarea'); ta.value = txt; ta.style.position = 'fixed'; ta.style.left = '-9999px';
             document.body.appendChild(ta); ta.select();
             try { document.execCommand('copy'); showToast('Сводка скопирована'); } catch (e) {}
@@ -2389,22 +2335,8 @@
                 on('inputOrderName', 'input', e => { state.orderName = e.target.value; saveState(); updateAll(); });
                 on('inputWidth', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.width = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
                 on('inputHeight', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.height = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
-                on('inputMinGap', 'input', e => {
-                    const v = parseFloat(e.target.value);
-                    if (isFinite(v) && v >= 0) {
-                        state.minGap = v;
-                        svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null;
-                        getActiveMod().cfg.selectedCylinderId = null;
-                        saveState(); updateAll();
-                    }
-                });
-                document.querySelectorAll('.btn-quick-gap').forEach(b => b.addEventListener('click', () => {
-                    state.minGap = +b.dataset.gap;
-                    $('inputMinGap').value = state.minGap;
-                    svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null;
-                    getActiveMod().cfg.selectedCylinderId = null;
-                    saveState(); updateAll();
-                }));
+                on('inputMinGap', 'input', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 0) { state.minGap = v; svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null; saveState(); updateAll(); } });
+                document.querySelectorAll('.btn-quick-gap').forEach(b => b.addEventListener('click', () => { state.minGap = +b.dataset.gap; $('inputMinGap').value = state.minGap; svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null; saveState(); updateAll(); }));
                 on('inputGlobalStreams', 'input', e => {
                     const v = Math.max(1, Math.min(100, parseInt(e.target.value, 10) || 1));
                     state.globalStreams = v;
@@ -2431,40 +2363,22 @@
                     const r = new FileReader();
                     r.onload = ev => {
                         const sh = parseSvgText(ev.target.result);
-                        if (sh.length) {
-                            svgShapes = sh;
-                            svgAutoNest = null;
-                            svgManualNest = null;
-                            svgFreeItems = [];
-                            svgState.freeMove = false;
-                            svgState.freeHistory = [];
-                            svgState.selectedFreeUid = null;
-                            svgState.activeSeparateIdx = 0;
-                            svgState.selectedCylinderId = null;
-                            svgState.summary = '';
-                            svgState.multiMode = getActiveSvgShapes().length >= 2 ? 'module' : 'separate';
-                            if ($('chkFreeMove')) $('chkFreeMove').checked = false;
-                            if ($('svgDeepSummaryBadge')) $('svgDeepSummaryBadge').classList.add('hidden');
-                            renderSvgShapesList();
-                            updateAll();
-                            showToast(`Загружен новый SVG: ${sh.length} форм`);
-                        } else {
-                            showToast('В SVG не найдено фигур');
-                        }
+                        if (sh.length) { svgShapes = svgShapes.concat(sh); svgAutoNest = svgManualNest = null; svgState.multiMode = getActiveSvgShapes().length >= 2 ? 'module' : 'separate'; renderSvgShapesList(); updateAll(); showToast(`Загружено форм: ${sh.length}`); }
+                        else showToast('В SVG не найдено фигур');
                     };
                     r.readAsText(f); e.target.value = '';
                 });
                 on('btnLoadBottleDemo', 'click', () => {
                     const sh = parseSvgText(`<svg xmlns="http://www.w3.org/2000/svg" width="240mm" height="100mm" viewBox="0 0 240 100"><polygon data-name="Фронтальная" data-qty="1" points="10,10 80,10 90,20 90,55 80,65 10,65"/><circle data-name="Круглая Ø36" data-qty="1" cx="125" cy="45" r="18"/><path data-name="Горловина (С-дуга)" data-qty="1" d="M 160,12 A 34,34 0 0 1 160,80 L 154,68 A 22,22 0 0 0 154,24 Z"/></svg>`);
-                    if (sh.length >= 3) { sh[0].widthMm = 80; sh[0].heightMm = 55; sh[1].widthMm = 36; sh[1].heightMm = 36; sh[2].widthMm = 44; sh[2].heightMm = 68; svgShapes = sh; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; svgState.multiMode = 'module'; svgState.autoStreams = svgState.manualStreams = 1; renderSvgShapesList(); updateAll(); executeDeepNestForModule('svg'); }
+                    if (sh.length >= 3) { sh[0].widthMm = 80; sh[0].heightMm = 55; sh[1].widthMm = 36; sh[1].heightMm = 36; sh[2].widthMm = 44; sh[2].heightMm = 68; svgShapes = sh; svgAutoNest = svgManualNest = null; svgState.multiMode = 'module'; svgState.autoStreams = svgState.manualStreams = 1; renderSvgShapesList(); updateAll(); executeDeepNestForModule('svg'); }
                 });
                 on('btnLoadSingleArcDemo', 'click', () => {
                     const sh = parseSvgText(`<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 100 100"><path data-name="Горловина (С-дуга)" data-qty="1" d="M 30,12 A 34,34 0 0 1 30,80 L 24,68 A 22,22 0 0 0 24,24 Z"/></svg>`);
-                    if (sh.length) { sh[0].widthMm = 44; sh[0].heightMm = 68; svgShapes = sh; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; svgState.autoStreams = svgState.manualStreams = 1; renderSvgShapesList(); updateAll(); executeDeepNestForModule('svg'); }
+                    if (sh.length) { sh[0].widthMm = 44; sh[0].heightMm = 68; svgShapes = sh; svgAutoNest = svgManualNest = null; svgState.autoStreams = svgState.manualStreams = 1; renderSvgShapesList(); updateAll(); executeDeepNestForModule('svg'); }
                 });
-                on('btnClearSvgShapes', 'click', () => { svgShapes = []; svgAutoNest = svgManualNest = null; svgFreeItems = []; svgState.selectedCylinderId = null; $('svgDeepSummaryBadge').classList.add('hidden'); renderSvgShapesList(); updateAll(); });
-                on('btnSvgMultiModule', 'click', () => { svgState.multiMode = 'module'; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); });
-                on('btnSvgMultiSeparate', 'click', () => { svgState.multiMode = 'separate'; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); });
+                on('btnClearSvgShapes', 'click', () => { svgShapes = []; svgAutoNest = svgManualNest = null; svgFreeItems = []; $('svgDeepSummaryBadge').classList.add('hidden'); renderSvgShapesList(); updateAll(); });
+                on('btnSvgMultiModule', 'click', () => { svgState.multiMode = 'module'; svgAutoNest = svgManualNest = null; renderSvgShapesList(); updateAll(); });
+                on('btnSvgMultiSeparate', 'click', () => { svgState.multiMode = 'separate'; svgAutoNest = svgManualNest = null; renderSvgShapesList(); updateAll(); });
 
                 document.querySelectorAll('.svg-angle-btn').forEach(btn => btn.addEventListener('click', () => {
                     svgState.angleStep = +btn.dataset.step || 15;
@@ -2482,12 +2396,12 @@
                     const f = e.target.files[0]; if (!f) return;
                     ensureOpenCvLoaded();
                     const r = new FileReader();
-                    r.onload = ev => { const img = $('photoHiddenImg'); img.onload = () => { photoState.selectedIdx = 0; photoShapes = []; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; $('photoWorkspace').classList.remove('hidden'); if (photoState.cvReady) processPhotoImage(); }; img.src = ev.target.result; };
+                    r.onload = ev => { const img = $('photoHiddenImg'); img.onload = () => { photoState.selectedIdx = 0; photoShapes = []; photoAutoNest = photoManualNest = null; $('photoWorkspace').classList.remove('hidden'); if (photoState.cvReady) processPhotoImage(); }; img.src = ev.target.result; };
                     r.readAsDataURL(f); e.target.value = '';
                 };
                 on('photoCameraInput', 'change', onPhUp); on('photoFileInput', 'change', onPhUp);
                 document.querySelectorAll('.photo-color-btn').forEach(b => b.addEventListener('click', () => { photoState.strokeColor = b.dataset.pcolor; renderPhotoSelection(); }));
-                const setPhRot = (deg, rb) => { const a = photoShapes[photoState.selectedIdx]; if (!a) return; a.angleDeg = deg === 180 ? 180 : ((deg + 180) % 360 + 360) % 360 - 180; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); if (rb) renderPhotoDetectedCards(); };
+                const setPhRot = (deg, rb) => { const a = photoShapes[photoState.selectedIdx]; if (!a) return; a.angleDeg = deg === 180 ? 180 : ((deg + 180) % 360 + 360) % 360 - 180; photoAutoNest = photoManualNest = null; renderPhotoSelection(); if (rb) renderPhotoDetectedCards(); };
                 on('photoRotateSlider', 'input', e => setPhRot(+e.target.value || 0, false));
                 on('photoRotMinus90', 'click', () => { const a = photoShapes[photoState.selectedIdx]; if (a) setPhRot((a.angleDeg || 0) - 90, true); });
                 on('photoRotReset', 'click', () => setPhRot(0, true));
@@ -2507,8 +2421,8 @@
                     const cv = $('photoOutputCanvas'), r = cv.getBoundingClientRect(), cx = (e.clientX - r.left) * (cv.width / r.width), cy = (e.clientY - r.top) * (cv.height / r.height);
                     for (let i = 0; i < photoShapes.length; i++) if (pointInPoly(cx, cy, photoShapes[i].pts)) { photoState.selectedIdx = i; renderPhotoSelection(); renderPhotoDetectedCards(); return; }
                 });
-                on('btnPhotoMultiModule', 'click', () => { photoState.multiMode = 'module'; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); });
-                on('btnPhotoMultiSeparate', 'click', () => { photoState.multiMode = 'separate'; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); });
+                on('btnPhotoMultiModule', 'click', () => { photoState.multiMode = 'module'; photoAutoNest = photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); });
+                on('btnPhotoMultiSeparate', 'click', () => { photoState.multiMode = 'separate'; photoAutoNest = photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); });
 
                 document.querySelectorAll('.photo-angle-btn').forEach(btn => btn.addEventListener('click', () => {
                     photoState.angleStep = +btn.dataset.step || 15;
@@ -2603,7 +2517,7 @@
                     const mw = Math.max(1, mxX - mnX), mh = Math.max(1, mxY - mnY);
                     const newMod = { widthMm: mw, heightMm: mh, pitchXMm: computeModuleContourPitchX(norm, mw, state.minGap), setsPerUnit: 1, labelAreaMm2: area, items: norm };
                     if (mod.cfg.selectedMode === 'auto') mod.setAutoNest(newMod); else mod.setManualNest(newMod);
-                    mod.cfg.freeMove = false; mod.cfg.selectedCylinderId = null; $('chkFreeMove').checked = false;
+                    mod.cfg.freeMove = false; $('chkFreeMove').checked = false;
                     updateAll(); showToast('1-й модуль размножен');
                 });
                 on('btnFreeAdd', 'click', () => {
@@ -2636,9 +2550,9 @@
                 on('btnReset', 'click', () => {
                     rectState = { width: 40, height: 60, autoStreams: 3, manualStreams: 3, selectedMode: 'auto', selectedCylinderId: null, freeMove: false, freeItems: [], selectedFreeUid: null, freeHistory: [] };
                     svgShapes = []; svgAutoNest = svgManualNest = null; svgFreeItems = [];
-                    svgState.angleStep = 15; svgState.targetSets = 0; svgState.selectedCylinderId = null;
+                    svgState.angleStep = 15; svgState.targetSets = 0;
                     photoShapes = []; photoAutoNest = photoManualNest = null; photoFreeItems = [];
-                    photoState.angleStep = 15; photoState.targetSets = 0; photoState.detectMode = 'dark'; photoState.selectedCylinderId = null;
+                    photoState.angleStep = 15; photoState.targetSets = 0; photoState.detectMode = 'dark';
                     syncAngleButtonsUI('svg', 15); syncTargetSetsButtonsUI('svg', 0);
                     syncAngleButtonsUI('photo', 15); syncTargetSetsButtonsUI('photo', 0); syncDetectModeButtonsUI('dark');
                     state = { tab: 'rect', orderName: 'НАЗВАНИЕ', minGap: 2, globalStreams: 3, streamGap: 3, magnetOnRotate: true, autoCylinder: true, masterSync: true };
