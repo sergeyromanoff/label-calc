@@ -68,16 +68,19 @@
                     </button>
                 </div>
 
-                <!-- 3 ГЛАВНЫЕ ВКЛАДКИ С ПРЯМЫМ ONCLICK -->
+                <!-- 3 ГЛАВНЫЕ ВКЛАДКИ С ИКОНКАМИ -->
                 <div class="grid grid-cols-3 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
-                    <button id="tabRect" type="button" onclick="window.switchMainTab('rect')" class="py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer truncate">
-                        📐 Прямоугольник
+                    <button id="tabRect" type="button" onclick="window.switchMainTab('rect')" class="py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1.5 truncate">
+                        <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="5" width="16" height="14" rx="2"/></svg>
+                        <span class="truncate">Прямоугольник</span>
                     </button>
-                    <button id="tabSvg" type="button" onclick="window.switchMainTab('svg')" class="py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition text-slate-500 hover:text-slate-800 cursor-pointer truncate">
-                        🧩 Из SVG-файла
+                    <button id="tabSvg" type="button" onclick="window.switchMainTab('svg')" class="py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition text-slate-500 hover:text-slate-800 cursor-pointer flex items-center justify-center gap-1.5 truncate">
+                        <svg class="w-3.5 h-3.5 text-indigo-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+                        <span class="truncate">Из SVG-файла</span>
                     </button>
-                    <button id="tabPhoto" type="button" onclick="window.switchMainTab('photo')" class="py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition text-slate-500 hover:text-slate-800 cursor-pointer truncate">
-                        📷 Контур с фото
+                    <button id="tabPhoto" type="button" onclick="window.switchMainTab('photo')" class="py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition text-slate-500 hover:text-slate-800 cursor-pointer flex items-center justify-center gap-1.5 truncate">
+                        <svg class="w-3.5 h-3.5 text-pink-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                        <span class="truncate">Контур с фото</span>
                     </button>
                 </div>
 
@@ -106,15 +109,18 @@
                 <div id="panelSvg" class="hidden space-y-3">
                     <div class="space-y-2">
                         <label for="svgFileInput" class="w-full cursor-pointer px-3 py-2.5 rounded-xl border-2 border-dashed border-emerald-400/80 bg-emerald-50/50 hover:bg-emerald-50 text-emerald-800 text-xs font-bold flex items-center justify-center gap-1.5 transition">
+                            <svg class="w-4 h-4 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
                             <span>Загрузить .SVG файл</span>
                             <input id="svgFileInput" type="file" accept=".svg,image/svg+xml" class="hidden">
                         </label>
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
-                            <button id="btnLoadBottleDemo" type="button" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer">
-                                🧪 Набор бутылка (3 формы)
+                            <button id="btnLoadBottleDemo" type="button" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M14 15a5 5 0 0 1 7 0v5h-7z"/></svg>
+                                <span>Набор бутылка (3 формы)</span>
                             </button>
-                            <button id="btnLoadSingleArcDemo" type="button" class="px-2.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer">
-                                🧪 1 сложная форма (С-дуга)
+                            <button id="btnLoadSingleArcDemo" type="button" class="px-2.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5">
+                                <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 4a9 9 0 0 1 0 16l-2-3.5a5 5 0 0 0 0-9z"/></svg>
+                                <span>1 сложная форма (С-дуга)</span>
                             </button>
                         </div>
                     </div>
@@ -135,30 +141,60 @@
 
                     <div id="svgDeepNestPanel" class="hidden p-3 rounded-xl bg-gradient-to-br from-indigo-50/90 via-white to-emerald-50/70 border border-indigo-200 space-y-2.5">
                         <div class="flex items-center justify-between gap-2">
-                            <span class="text-xs font-extrabold text-indigo-950">🚀 Глубокий нестинг (Ручная)</span>
+                            <span class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>Глубокий нестинг (Ручная)</span>
+                            </span>
                             <span id="svgModuleSizeBadge" class="text-[10px] font-mono-num font-bold text-indigo-800 bg-indigo-100 px-2 py-0.5 rounded-md">Модуль: —</span>
                         </div>
-                        <div class="grid grid-cols-2 gap-2">
+                        <div class="space-y-2">
                             <div>
-                                <label for="svgAngleStep" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Шаг углов</label>
-                                <select id="svgAngleStep" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-mono-num font-semibold text-xs outline-none">
-                                    <option value="15" selected>15° (24 угла)</option>
-                                    <option value="10">10° (36 углов)</option>
-                                    <option value="30">30° (12 углов)</option>
-                                    <option value="90">90°</option>
-                                </select>
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[10px] font-semibold text-slate-600">Шаг углов перебора</span>
+                                    <span class="text-[10px] font-mono-num text-indigo-700 font-bold" id="svgAngleHint">15° (24 угла)</span>
+                                </div>
+                                <div class="grid grid-cols-4 gap-1.5">
+                                    <button type="button" data-step="90" class="svg-angle-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20h16M4 20V4"/><path d="M4 12a8 8 0 0 1 8 8"/></svg>
+                                        <span>90°</span>
+                                    </button>
+                                    <button type="button" data-step="30" class="svg-angle-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 12L19.5 7.5M12 12V3"/></svg>
+                                        <span>30°</span>
+                                    </button>
+                                    <button type="button" data-step="15" class="svg-angle-btn py-1.5 px-1 rounded-lg border-2 border-indigo-600 bg-indigo-600 text-white text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition shadow-2xs">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 12L17 4.5M12 12L20.5 9.5"/></svg>
+                                        <span>15°</span>
+                                    </button>
+                                    <button type="button" data-step="10" class="svg-angle-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition">
+                                        <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2"/><path d="M12 12L15.5 3.8"/></svg>
+                                        <span>10°</span>
+                                    </button>
+                                </div>
                             </div>
                             <div>
-                                <label for="svgTargetSets" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Нужно комплектов</label>
-                                <select id="svgTargetSets" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-mono-num font-semibold text-xs outline-none"></select>
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[10px] font-semibold text-slate-600">Цель раскладки на цилиндр</span>
+                                </div>
+                                <div class="grid grid-cols-5 gap-1">
+                                    <button type="button" data-sets="0" class="svg-sets-btn py-1.5 px-1 rounded-lg border-2 border-emerald-600 bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs" title="Автоматический подбор оптимального цилиндра">
+                                        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+                                        <span>Авто</span>
+                                    </button>
+                                    <button type="button" data-sets="2" class="svg-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">2 шт</button>
+                                    <button type="button" data-sets="4" class="svg-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">4 шт</button>
+                                    <button type="button" data-sets="6" class="svg-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">6 шт</button>
+                                    <button type="button" data-sets="8" class="svg-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">8 шт</button>
+                                </div>
                             </div>
                         </div>
                         <label class="flex items-center gap-2 cursor-pointer select-none">
                             <input id="svgPairValet" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-indigo-600 cursor-pointer">
                             <span class="text-[11px] font-semibold text-slate-700">Валетом (180°) — парное сцепление для 1 формы</span>
                         </label>
-                        <button id="btnRunSvgDeepNest" type="button" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-xs font-bold transition cursor-pointer">
-                            🚀 Глубокий нестинг (Автомат + Ручная)
+                        <button id="btnRunSvgDeepNest" type="button" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span>Глубокий нестинг (Автомат + Ручная)</span>
                         </button>
                         <div id="svgProgressWrap" class="hidden space-y-1">
                             <div class="flex justify-between text-[10px] font-semibold text-indigo-800">
@@ -182,11 +218,13 @@
 
                     <div class="grid grid-cols-2 gap-2">
                         <label class="cursor-pointer flex items-center justify-center gap-1.5 bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-xs py-2.5 px-3 rounded-xl transition text-center">
-                            <span>📷 Камера</span>
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                            <span>Камера</span>
                             <input type="file" id="photoCameraInput" accept="image/*" capture="environment" class="hidden">
                         </label>
                         <label class="cursor-pointer flex items-center justify-center gap-1.5 bg-slate-800 hover:bg-slate-900 text-white font-semibold text-xs py-2.5 px-3 rounded-xl transition text-center">
-                            <span>🖼️ Галерея</span>
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+                            <span>Галерея</span>
                             <input type="file" id="photoFileInput" accept="image/*" class="hidden">
                         </label>
                     </div>
@@ -220,12 +258,18 @@
                         </div>
 
                         <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-200 space-y-2.5">
-                            <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs font-semibold text-slate-700">Режим фона</span>
-                                <select id="photoDetectMode" class="text-[11px] font-semibold bg-white border border-slate-300 rounded-lg px-2 py-1 text-slate-700 outline-none">
-                                    <option value="dark" selected>Тёмная на светлом</option>
-                                    <option value="light">Светлая на тёмном</option>
-                                </select>
+                            <div class="space-y-1">
+                                <span class="block text-xs font-semibold text-slate-700">Контраст этикетки и фона</span>
+                                <div class="grid grid-cols-2 gap-1.5">
+                                    <button type="button" data-dmode="dark" class="photo-dmode-btn py-1.5 px-2 rounded-lg border-2 border-indigo-600 bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                        <span class="w-3 h-3 rounded-xs bg-slate-900 border border-white/70 shrink-0"></span>
+                                        <span>Тёмная на светлом</span>
+                                    </button>
+                                    <button type="button" data-dmode="light" class="photo-dmode-btn py-1.5 px-2 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition">
+                                        <span class="w-3 h-3 rounded-xs bg-white border border-slate-400 shrink-0"></span>
+                                        <span>Светлая на тёмном</span>
+                                    </button>
+                                </div>
                             </div>
                             <div class="space-y-0.5">
                                 <div class="flex justify-between text-[11px]"><span class="text-slate-600">Порог контраста</span><span id="photoThreshVal" class="font-mono-num font-bold">130</span></div>
@@ -263,22 +307,51 @@
 
                         <div class="p-3 rounded-xl bg-gradient-to-br from-pink-50/70 via-white to-indigo-50/70 border border-indigo-200 space-y-2.5">
                             <div class="flex items-center justify-between gap-2">
-                                <span class="text-xs font-extrabold text-indigo-950">🚀 Нестинг контуров с фото</span>
+                                <span class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5">
+                                    <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                    <span>Нестинг контуров с фото</span>
+                                </span>
                                 <span id="photoModuleSizeBadge" class="text-[10px] font-mono-num font-bold text-indigo-800 bg-indigo-100 px-2 py-0.5 rounded-md">Модуль: —</span>
                             </div>
-                            <div class="grid grid-cols-2 gap-2">
+                            <div class="space-y-2">
                                 <div>
-                                    <label for="photoAngleStep" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Шаг углов (Ручная)</label>
-                                    <select id="photoAngleStep" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-mono-num font-semibold text-xs outline-none">
-                                        <option value="15" selected>15° (24 угла)</option>
-                                        <option value="10">10° (36 углов)</option>
-                                        <option value="30">30° (12 углов)</option>
-                                        <option value="90">90°</option>
-                                    </select>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-[10px] font-semibold text-slate-600">Шаг углов (Ручная)</span>
+                                        <span class="text-[10px] font-mono-num text-indigo-700 font-bold" id="photoAngleHint">15° (24 угла)</span>
+                                    </div>
+                                    <div class="grid grid-cols-4 gap-1.5">
+                                        <button type="button" data-step="90" class="photo-angle-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition">
+                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 20h16M4 20V4"/><path d="M4 12a8 8 0 0 1 8 8"/></svg>
+                                            <span>90°</span>
+                                        </button>
+                                        <button type="button" data-step="30" class="photo-angle-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition">
+                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 12L19.5 7.5M12 12V3"/></svg>
+                                            <span>30°</span>
+                                        </button>
+                                        <button type="button" data-step="15" class="photo-angle-btn py-1.5 px-1 rounded-lg border-2 border-indigo-600 bg-indigo-600 text-white text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition shadow-2xs">
+                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 12L17 4.5M12 12L20.5 9.5"/></svg>
+                                            <span>15°</span>
+                                        </button>
+                                        <button type="button" data-step="10" class="photo-angle-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition">
+                                            <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9" stroke-dasharray="3 2"/><path d="M12 12L15.5 3.8"/></svg>
+                                            <span>10°</span>
+                                        </button>
+                                    </div>
                                 </div>
                                 <div>
-                                    <label for="photoTargetSets" class="block text-[10px] font-semibold text-slate-600 mb-0.5">Нужно комплектов</label>
-                                    <select id="photoTargetSets" class="w-full px-2 py-1.5 rounded-lg border border-slate-300 bg-white font-mono-num font-semibold text-xs outline-none"></select>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-[10px] font-semibold text-slate-600">Цель раскладки на цилиндр</span>
+                                    </div>
+                                    <div class="grid grid-cols-5 gap-1">
+                                        <button type="button" data-sets="0" class="photo-sets-btn py-1.5 px-1 rounded-lg border-2 border-emerald-600 bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs" title="Автоматический подбор оптимального цилиндра">
+                                            <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+                                            <span>Авто</span>
+                                        </button>
+                                        <button type="button" data-sets="2" class="photo-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">2 шт</button>
+                                        <button type="button" data-sets="4" class="photo-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">4 шт</button>
+                                        <button type="button" data-sets="6" class="photo-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">6 шт</button>
+                                        <button type="button" data-sets="8" class="photo-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">8 шт</button>
+                                    </div>
                                 </div>
                             </div>
                             <label class="flex items-center gap-2 cursor-pointer select-none">
@@ -286,11 +359,13 @@
                                 <span class="text-[11px] font-semibold text-slate-700">Валетом (180°) — парное сцепление для 1 формы</span>
                             </label>
                             <div class="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                <button type="button" id="btnRunPhotoDeepNest" disabled class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white font-bold text-xs transition cursor-pointer">
-                                    🚀 Разложить контуры с фото
+                                <button type="button" id="btnRunPhotoDeepNest" disabled class="py-2.5 px-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 disabled:bg-slate-300 text-white font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                                    <span>Разложить контуры</span>
                                 </button>
-                                <button type="button" id="btnPhotoDownloadSvg" disabled class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:bg-slate-300 text-white font-bold text-xs transition cursor-pointer">
-                                    ⬇️ Скачать контур SVG
+                                <button type="button" id="btnPhotoDownloadSvg" disabled class="py-2.5 px-3 rounded-xl bg-slate-800 hover:bg-slate-900 disabled:bg-slate-300 text-white font-bold text-xs transition cursor-pointer flex items-center justify-center gap-1.5">
+                                    <svg class="w-3.5 h-3.5 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                                    <span>Скачать контур SVG</span>
                                 </button>
                             </div>
                             <div id="photoProgressWrap" class="hidden space-y-1">
@@ -452,14 +527,16 @@
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 w-full min-w-0">
+                        <button id="btnUndoFree" type="button" disabled class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] sm:text-xs font-bold cursor-pointer disabled:cursor-not-allowed transition" title="Отменить последнее действие (Ctrl+Z)">↶ Отменить</button>
                         <button id="btnFlipSelected" type="button" class="px-2.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">⇄ Отразить</button>
                         <button id="btnRenestFromFree" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer transition">🚀 Пересчитать нестинг</button>
                         <button id="btnSnapLeft" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">🧲 Прижать влево</button>
-                        <button id="btnAlignHoriz" type="button" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">↔️ Выровнять по горизонтали</button>
+                        <button id="btnDistributeEvenX" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">↔ Равномерно по раппорту</button>
+                        <button id="btnAlignHoriz" type="button" class="px-2.5 py-1.5 rounded-lg bg-teal-600 hover:bg-teal-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">↕️ Выровнять по оси Y</button>
                         <button id="btnRetileModule" type="button" class="hidden px-2.5 py-1.5 rounded-lg bg-indigo-500 hover:bg-indigo-600 text-white text-[11px] sm:text-xs font-bold cursor-pointer">🔁 Размножить 1-й модуль</button>
-                        <button id="btnFreeAdd" type="button" class="px-2 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] sm:text-xs font-bold cursor-pointer">+ Добавить</button>
-                        <button id="btnFreeDelete" type="button" class="px-2 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] sm:text-xs font-bold cursor-pointer">Удалить</button>
-                        <button id="btnFreeResetGrid" type="button" class="px-2 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-[11px] sm:text-xs font-semibold cursor-pointer">Сбросить в сетку</button>
+                        <button id="btnFreeAdd" type="button" class="px-2.5 py-1.5 rounded-lg bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 text-[11px] sm:text-xs font-bold cursor-pointer">+ Добавить</button>
+                        <button id="btnFreeDelete" type="button" class="px-2.5 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-700 border border-rose-200 text-[11px] sm:text-xs font-bold cursor-pointer">Удалить</button>
+                        <button id="btnFreeResetGrid" type="button" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 text-[11px] sm:text-xs font-semibold cursor-pointer">Сбросить в сетку</button>
                     </div>
                 </div>
             </div>
@@ -526,22 +603,22 @@
 
         let rectState = {
             width: 40, height: 60, autoStreams: 3, manualStreams: 3, selectedMode: 'auto',
-            selectedCylinderId: null, freeMove: false, freeItems: [], selectedFreeUid: null
+            selectedCylinderId: null, freeMove: false, freeItems: [], selectedFreeUid: null, freeHistory: []
         };
 
         let svgShapes = [], svgAutoNest = null, svgManualNest = null, svgFreeItems = [];
         let svgState = {
             multiMode: 'module', activeSeparateIdx: 0, autoStreams: 1, manualStreams: 1,
             selectedMode: 'auto', selectedCylinderId: null, angleStep: 15, pairValet: true,
-            targetSets: 0, summary: '', freeMove: false, selectedFreeUid: null
+            targetSets: 0, summary: '', freeMove: false, selectedFreeUid: null, freeHistory: []
         };
 
         let photoShapes = [], photoAutoNest = null, photoManualNest = null, photoFreeItems = [];
         let photoState = {
             cvLoading: false, cvReady: false, selectedIdx: 0, lastBaseCanvas: null, strokeColor: '#ff007f',
-            multiMode: 'module', activeSeparateIdx: 0, autoStreams: 1, manualStreams: 1,
+            detectMode: 'dark', multiMode: 'module', activeSeparateIdx: 0, autoStreams: 1, manualStreams: 1,
             selectedMode: 'auto', selectedCylinderId: null, angleStep: 15, pairValet: true,
-            targetSets: 0, summary: '', freeMove: false, selectedFreeUid: null
+            targetSets: 0, summary: '', freeMove: false, selectedFreeUid: null, freeHistory: []
         };
 
         let nextUid = 1, isNestRunning = false;
@@ -577,7 +654,7 @@
                     { k: 'photo',b: $('tabPhoto'),p: $('panelPhoto')}
                 ].forEach(t => {
                     const act = state.tab === t.k;
-                    if (t.b) t.b.className = `py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer truncate ${act ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'}`;
+                    if (t.b) t.b.className = `py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 truncate ${act ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'}`;
                     if (t.p) t.p.classList.toggle('hidden', !act);
                 });
                 const mod = getActiveMod();
@@ -636,11 +713,41 @@
             } catch (e) {}
         }
 
-        function populateTargetSets(id) {
-            const sel = $(id); if (!sel) return;
-            let html = '<option value="0" selected>Авто (оптимум)</option>';
-            for (let i = 1; i <= 20; i++) html += `<option value="${i}">${i} компл.</option>`;
-            sel.innerHTML = html;
+        function syncAngleButtonsUI(prefix, stepVal) {
+            const hints = { 90: '90° (ортогонально)', 30: '30° (12 углов)', 15: '15° (24 угла)', 10: '10° (36 углов)' };
+            const hintEl = $(`${prefix}AngleHint`);
+            if (hintEl) hintEl.textContent = hints[stepVal] || `${stepVal}°`;
+            document.querySelectorAll(`.${prefix}-angle-btn`).forEach(btn => {
+                const isAct = +btn.dataset.step === stepVal;
+                btn.className = isAct
+                    ? `${prefix}-angle-btn py-1.5 px-1 rounded-lg border-2 border-indigo-600 bg-indigo-600 text-white text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition shadow-2xs`
+                    : `${prefix}-angle-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition`;
+            });
+        }
+
+        function syncTargetSetsButtonsUI(prefix, setsVal) {
+            document.querySelectorAll(`.${prefix}-sets-btn`).forEach(btn => {
+                const v = +btn.dataset.sets;
+                const isAct = v === setsVal;
+                if (v === 0) {
+                    btn.className = isAct
+                        ? `${prefix}-sets-btn py-1.5 px-1 rounded-lg border-2 border-emerald-600 bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs`
+                        : `${prefix}-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition`;
+                } else {
+                    btn.className = isAct
+                        ? `${prefix}-sets-btn py-1.5 px-1 rounded-lg border-2 border-emerald-600 bg-emerald-600 text-white text-[10px] font-mono-num font-bold cursor-pointer transition shadow-2xs`
+                        : `${prefix}-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition`;
+                }
+            });
+        }
+
+        function syncDetectModeButtonsUI(modeVal) {
+            document.querySelectorAll('.photo-dmode-btn').forEach(btn => {
+                const isAct = btn.dataset.dmode === modeVal;
+                btn.className = isAct
+                    ? 'photo-dmode-btn py-1.5 px-2 rounded-lg border-2 border-indigo-600 bg-indigo-600 text-white text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition'
+                    : 'photo-dmode-btn py-1.5 px-2 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[11px] font-bold flex items-center justify-center gap-1.5 cursor-pointer transition';
+            });
         }
 
         /* =========================================================================
@@ -768,16 +875,15 @@
         /* =========================================================================
            3. СБОРКА МОДУЛЯ ДЛЯ АВТОМАТ (0°) И ГЛУБОКИЙ НЕСТИНГ ДЛЯ РУЧНОЙ
            ========================================================================= */
-        function buildAutoZeroModule(activeShapes, minGap, isSingle, sepIdx) {
+        function buildAutoZeroModule(activeShapes, minGap, isSingle, sepIdx, useBBox = false) {
             if (!activeShapes.length) return null;
             if (isSingle) {
                 const sh = activeShapes[Math.min(sepIdx, activeShapes.length - 1)];
                 const it = { shapeId: sh.id, name: sh.name, color: sh.color, cxMm: sh.widthMm / 2, cyMm: sh.heightMm / 2, wMm: sh.widthMm, hMm: sh.heightMm, rotDeg: 0, isFlipped: !!sh.isFlipped, normPoly: sh.normPoly.map(p => ({ x: p.x, y: p.y })) };
                 const area = polyArea(getWorldPoly(it));
-                const pitchX = computeModuleContourPitchX([it], sh.widthMm, minGap);
+                const pitchX = useBBox ? (sh.widthMm + minGap) : computeModuleContourPitchX([it], sh.widthMm, minGap);
                 return { widthMm: sh.widthMm, heightMm: sh.heightMm, pitchXMm: pitchX, setsPerUnit: 1, labelAreaMm2: area, items: [it] };
             }
-            // Несколько форм в 0°: раскладываем в один ряд слева направо и прижимаем по реальному контуру
             const placed = [];
             let curX = 0, totalArea = 0;
             activeShapes.forEach(sh => {
@@ -785,7 +891,7 @@
                 for (let q = 0; q < cnt; q++) {
                     const it = { uid: nextUid++, shapeId: sh.id, name: sh.name, color: sh.color, cxMm: curX + sh.widthMm / 2, cyMm: sh.heightMm / 2, wMm: sh.widthMm, hMm: sh.heightMm, rotDeg: 0, isFlipped: !!sh.isFlipped, normPoly: sh.normPoly.map(p => ({ x: p.x, y: p.y })) };
                     placed.push(it);
-                    if (placed.length > 1) snapSelectedLeft(it, placed, minGap, 600);
+                    if (placed.length > 1 && !useBBox) snapSelectedLeft(it, placed, minGap, 600);
                     const b = getPolyBounds(getWorldPoly(it));
                     curX = b.maxX + minGap;
                 }
@@ -799,44 +905,88 @@
             });
             placed.forEach(it => { it.cxMm -= mnX; it.cyMm -= mnY; });
             const modW = Math.max(1, mxX - mnX), modH = Math.max(1, mxY - mnY);
-            return { widthMm: modW, heightMm: modH, pitchXMm: computeModuleContourPitchX(placed, modW, minGap), setsPerUnit: 1, labelAreaMm2: totalArea, items: placed };
+            return { widthMm: modW, heightMm: modH, pitchXMm: useBBox ? (modW + minGap) : computeModuleContourPitchX(placed, modW, minGap), setsPerUnit: 1, labelAreaMm2: totalArea, items: placed };
         }
 
-        async function runSingleShapeDeepNest(shape, minGap, angleStep, tryPairValet, onProg) {
-            const angles = angleStep === 90 ? [0, 90] : Array.from({ length: Math.ceil(180 / angleStep) }, (_, i) => i * angleStep);
+        async function runSingleShapeDeepNest(shape, minGap, angleStep, tryPairValet, useBBox, onProg) {
+            const angles = angleStep === 90 ? [0, 90] : Array.from({ length: Math.ceil(360 / angleStep) }, (_, i) => i * angleStep);
             let best = null;
             const area1 = polyArea(getWorldPoly({ cxMm: 0, cyMm: 0, wMm: shape.widthMm, hMm: shape.heightMm, rotDeg: 0, normPoly: shape.normPoly }));
 
+            const evalCandidate = (rawItems, setsPerUnit) => {
+                let mnX = Infinity, mnY = Infinity, mxX = -Infinity, mxY = -Infinity;
+                rawItems.forEach(x => {
+                    const b = getPolyBounds(getWorldPoly(x));
+                    mnX = Math.min(mnX, b.minX); mnY = Math.min(mnY, b.minY);
+                    mxX = Math.max(mxX, b.maxX); mxY = Math.max(mxY, b.maxY);
+                });
+                const shifted = rawItems.map(x => ({ ...x, cxMm: x.cxMm - mnX, cyMm: x.cyMm - mnY }));
+                const pw = Math.max(1, mxX - mnX), ph = Math.max(1, mxY - mnY);
+                const pp = computeModuleContourPitchX(shifted, pw, minGap);
+                let totalFitScore = 0;
+                for (const cyl of CYLINDERS) {
+                    const d = computeEvenCylinderDistribution(cyl.rapport, pw, pp, minGap);
+                    totalFitScore += d.countLen * setsPerUnit;
+                }
+                const density = (area1 * setsPerUnit) / (pp * (ph + 11));
+                const score = totalFitScore * 100 + density;
+                if (!best || score > best.score) {
+                    best = { score, widthMm: pw, heightMm: ph, pitchXMm: pp, setsPerUnit, labelAreaMm2: area1 * setsPerUnit, items: shifted };
+                }
+            };
+
             for (let i = 0; i < angles.length; i++) {
                 const ang = angles[i];
-                onProg(`Угол ${ang}°...`, (i / angles.length) * 85);
+                if (typeof onProg === 'function') onProg(`Угол ${ang}°...`, (i / angles.length) * 88);
                 await yieldFrame();
+
                 const it1 = { shapeId: shape.id, name: shape.name, color: shape.color, cxMm: 0, cyMm: 0, wMm: shape.widthMm, hMm: shape.heightMm, rotDeg: ang, isFlipped: !!shape.isFlipped, normPoly: shape.normPoly.map(p => ({ x: p.x, y: p.y })) };
                 const b1 = getPolyBounds(getWorldPoly(it1));
                 const n1 = { ...it1, cxMm: -b1.minX, cyMm: -b1.minY };
-                const p1 = computeModuleContourPitchX([n1], b1.width, minGap);
-                const eff1 = area1 / (p1 * (b1.height + 11));
-                if (!best || eff1 > best.score) best = { score: eff1, widthMm: b1.width, heightMm: b1.height, pitchXMm: p1, setsPerUnit: 1, labelAreaMm2: area1, items: [n1] };
+                evalCandidate([n1], 1);
 
                 if (tryPairValet) {
-                    const it2B = { ...it1, rotDeg: (ang + 180) % 360 };
-                    const poly2B = getWorldPoly(it2B), b2B = getPolyBounds(poly2B);
-                    const poly1N = getWorldPoly(n1), b1N = getPolyBounds(poly1N);
-                    for (const yOff of [0, (b1.height - b2B.height) / 2, b1.height - b2B.height]) {
-                        const startCx = b1N.maxX + minGap - b2B.minX, minCx = -b2B.minX - b2B.width * 0.2, cy2 = yOff - b2B.minY;
-                        const testD = cx => polyMinDistance(poly1N, translatePoly(poly2B, cx, cy2));
-                        let lastSafe = startCx, hitBad = minCx, foundBad = false;
-                        for (let cx = startCx - 2.5; cx >= minCx; cx -= 2.5) { if (testD(cx) < minGap) { hitBad = cx; foundBad = true; break; } lastSafe = cx; }
-                        if (!foundBad) continue;
-                        let lo = hitBad, hi = lastSafe;
-                        for (let k = 0; k < 9; k++) { const mid = (lo + hi) / 2; if (testD(mid) >= minGap) hi = mid; else lo = mid; }
-                        const pair = [n1, { ...it2B, cxMm: hi, cyMm: cy2 }];
-                        let mnX = Infinity, mnY = Infinity, mxX = -Infinity, mxY = -Infinity;
-                        pair.forEach(x => { const b = getPolyBounds(getWorldPoly(x)); mnX = Math.min(mnX, b.minX); mnY = Math.min(mnY, b.minY); mxX = Math.max(mxX, b.maxX); mxY = Math.max(mxY, b.maxY); });
-                        const shifted = pair.map(x => ({ ...x, cxMm: x.cxMm - mnX, cyMm: x.cyMm - mnY }));
-                        const pw = mxX - mnX, ph = mxY - mnY, pp = computeModuleContourPitchX(shifted, pw, minGap);
-                        const eff2 = (area1 * 2) / (pp * (ph + 11));
-                        if (eff2 > best.score) best = { score: eff2, widthMm: pw, heightMm: ph, pitchXMm: pp, setsPerUnit: 2, labelAreaMm2: area1 * 2, items: shifted };
+                    const pairConfigs = [
+                        { rot2: (ang + 180) % 360, flip2: !!shape.isFlipped },
+                        { rot2: (180 - ang + 360) % 360, flip2: !shape.isFlipped }
+                    ];
+                    const baseNorm = shape.normPoly.map(p => ({ x: p.x, y: p.y }));
+                    const flipNorm = shape.normPoly.map(p => ({ x: -p.x, y: p.y })).reverse();
+
+                    for (const cfg of pairConfigs) {
+                        const it2B = {
+                            ...it1,
+                            rotDeg: cfg.rot2,
+                            isFlipped: cfg.flip2,
+                            normPoly: cfg.flip2 === !!shape.isFlipped ? baseNorm : flipNorm
+                        };
+                        const poly2B = getWorldPoly(it2B), b2B = getPolyBounds(poly2B);
+                        const poly1N = getWorldPoly(n1), b1N = getPolyBounds(poly1N);
+                        const yShifts = [
+                            0,
+                            (b1.height - b2B.height) * 0.25,
+                            (b1.height - b2B.height) * 0.5,
+                            (b1.height - b2B.height) * 0.75,
+                            b1.height - b2B.height
+                        ];
+                        for (const yOff of yShifts) {
+                            const startCx = b1N.maxX + minGap - b2B.minX;
+                            const minCx = -b2B.minX - b2B.width * 0.35;
+                            const cy2 = yOff - b2B.minY;
+                            const testD = cx => polyMinDistance(poly1N, translatePoly(poly2B, cx, cy2));
+                            let lastSafe = startCx, hitBad = minCx, foundBad = false;
+                            for (let cx = startCx - 1.5; cx >= minCx; cx -= 1.5) {
+                                if (testD(cx) < minGap) { hitBad = cx; foundBad = true; break; }
+                                lastSafe = cx;
+                            }
+                            if (!foundBad) continue;
+                            let lo = hitBad, hi = lastSafe;
+                            for (let k = 0; k < 10; k++) {
+                                const mid = (lo + hi) / 2;
+                                if (testD(mid) >= minGap) hi = mid; else lo = mid;
+                            }
+                            evalCandidate([n1, { ...it2B, cxMm: hi, cyMm: cy2 }], 2);
+                        }
                     }
                 }
             }
@@ -873,7 +1023,7 @@
                 let best = null;
                 for (let aIdx = 0; aIdx < testAngs.length; aIdx++) {
                     const ang = testAngs[aIdx];
-                    if (aIdx % 3 === 0) { onProg(`Укладка «${part.shape.name}» (${ang}°)...`, ((pIdx + aIdx / testAngs.length) / parts.length) * 80); await yieldFrame(); }
+                    if (aIdx % 3 === 0 && typeof onProg === 'function') { onProg(`Укладка «${part.shape.name}» (${ang}°)...`, ((pIdx + aIdx / testAngs.length) / parts.length) * 80); await yieldFrame(); }
                     const r = rast(part.shape, ang, minGap / 2);
                     const maxX = Math.min(gridW - r.w - 1, Math.max(24, curMaxX + r.w + 4)), maxY = Math.min(gridH - r.h - 1, Math.max(24, curMaxY + r.h + 4));
                     const st = pIdx === 0 ? 1 : 2;
@@ -896,7 +1046,8 @@
             }
             if (!placed.length) return null;
 
-            onProg('Точная полигональная доводка...', 88); await yieldFrame();
+            if (typeof onProg === 'function') onProg('Точная полигональная доводка...', 88);
+            await yieldFrame();
             for (let i = 1; i < placed.length; i++) snapSelectedLeft(placed[i], placed.slice(0, i + 1), minGap, 400);
 
             let mnX = Infinity, mnY = Infinity, mxX = -Infinity, mxY = -Infinity, totalArea = 0;
@@ -937,11 +1088,9 @@
                 const minGap = Math.max(0, state.minGap);
                 const isSingle = (activeShapes.length === 1 && Math.round(activeShapes[0].qtyInSet) === 1) || (activeShapes.length >= 2 && cfg.multiMode === 'separate');
 
-                // 1. АВТОМАТ (строго 0°)
                 const autoRes = buildAutoZeroModule(activeShapes, minGap, isSingle, cfg.activeSeparateIdx);
-                // 2. РУЧНАЯ (глубокий нестинг с углами и валетом)
                 const manualRes = isSingle
-                    ? await runSingleShapeDeepNest(activeShapes[Math.min(cfg.activeSeparateIdx, activeShapes.length - 1)], minGap, cfg.angleStep, cfg.pairValet, onProg)
+                    ? await runSingleShapeDeepNest(activeShapes[Math.min(cfg.activeSeparateIdx, activeShapes.length - 1)], minGap, cfg.angleStep, cfg.pairValet, false, onProg)
                     : await runMultiShapeDeepNest(activeShapes, minGap, cfg.angleStep, onProg);
 
                 if (isSvg) { svgAutoNest = autoRes; svgManualNest = manualRes; }
@@ -1208,7 +1357,7 @@
             const cv = window.cv;
             let src = cv.imread(tc), mask = new cv.Mat(), contours = new cv.MatVector(), hierarchy = new cv.Mat();
             try {
-                const mode = $('photoDetectMode').value, thresh = parseInt($('photoThreshSlider').value, 10);
+                const mode = photoState.detectMode || 'dark', thresh = parseInt($('photoThreshSlider').value, 10);
                 const sepPx = parseInt($('photoSepSlider').value, 10), epsF = parseFloat($('photoEpsSlider').value) * 0.0005, doSm = $('photoSmoothCheck').checked;
                 let gray = new cv.Mat(), blur = new cv.Mat();
                 cv.cvtColor(src, gray, cv.COLOR_RGBA2GRAY, 0);
@@ -1463,49 +1612,98 @@
             normalizeFreeVertical(items);
             if (!state.autoCylinder) return;
 
-            let mnX = Infinity, mxX = -Infinity;
+            let maxRight = 0;
             items.forEach(it => {
                 const b = getPolyBounds(getWorldPoly(it));
-                if (b.minX < mnX) mnX = b.minX;
-                if (b.maxX > mxX) mxX = b.maxX;
+                if (b.maxX > maxRight) maxRight = b.maxX;
             });
-            if (!isFinite(mnX) || !isFinite(mxX)) return;
-
-            const spanX = mxX - mnX;
-            const needed = spanX + Math.max(0, state.minGap);
-            const bestCyl = CYLINDERS.find(c => c.rapport >= needed - 0.05) || CYLINDERS[CYLINDERS.length - 1];
-
-            if (bestCyl && bestCyl.id !== mod.cfg.selectedCylinderId) {
-                mod.cfg.selectedCylinderId = bestCyl.id;
-                const shiftX = (bestCyl.rapport - spanX) / 2 - mnX;
-                items.forEach(it => { it.cxMm += shiftX; });
-                if (notify) showToast(`Авто-подбор: ${bestCyl.label} (${fmt(bestCyl.rapport, 2)} мм)`);
+            const reqRapport = maxRight + Math.max(0, state.minGap) / 2;
+            const fitCyl = CYLINDERS.find(c => c.rapport >= reqRapport - 0.05) || CYLINDERS[CYLINDERS.length - 1];
+            if (fitCyl && mod.cfg.selectedCylinderId !== fitCyl.id) {
+                mod.cfg.selectedCylinderId = fitCyl.id;
+                if (notify) showToast(`Цилиндр автоматически подобран: ${fitCyl.label}`);
             }
         }
 
-        function hasMultipleSets(items) { return items.some(it => (it.setIdx || 0) > 0 || (it.rowIdx || 0) > 0); }
+        function hasMultipleSets(items) {
+            if (!items || items.length < 2) return false;
+            return items.some(it => (it.setIdx || 0) > 0 || (it.rowIdx || 0) > 0);
+        }
 
         function syncMasterSetToClones(items, minGap) {
-            if (!state.masterSync || !items.length || !hasMultipleSets(items)) return;
-            const master = items.filter(it => (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0);
-            if (!master.length) return;
+            if (!items || !items.length) return;
+            const masters = items.filter(it => (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0);
+            if (!masters.length) return;
+            const clones = items.filter(it => (it.setIdx || 0) !== 0 || (it.rowIdx || 0) !== 0);
+            if (!clones.length) return;
+
             let mnX = Infinity, mnY = Infinity, mxX = -Infinity, mxY = -Infinity;
-            master.forEach(it => { const b = getPolyBounds(getWorldPoly(it)); mnX = Math.min(mnX, b.minX); mnY = Math.min(mnY, b.minY); mxX = Math.max(mxX, b.maxX); mxY = Math.max(mxY, b.maxY); });
-            const normM = master.map(it => ({ ...it, cxMm: it.cxMm - mnX, cyMm: it.cyMm - mnY }));
-            const pX = computeModuleContourPitchX(normM, Math.max(1, mxX - mnX), minGap), pY = Math.max(1, mxY - mnY) + Math.max(0, state.streamGap);
-            const bySlot = new Map(); normM.forEach(m => bySlot.set(m.slotIdx, m));
-            items.forEach(cl => {
-                if ((cl.setIdx || 0) === 0 && (cl.rowIdx || 0) === 0) return;
-                const s = bySlot.get(cl.slotIdx); if (!s) return;
-                cl.cxMm = mnX + (cl.setIdx || 0) * pX + s.cxMm; cl.cyMm = mnY + (cl.rowIdx || 0) * pY + s.cyMm; cl.rotDeg = s.rotDeg;
-                cl.normPoly = s.normPoly.map(p => ({ x: p.x, y: p.y }));
-                cl.isFlipped = !!s.isFlipped;
+            masters.forEach(it => {
+                const b = getPolyBounds(getWorldPoly(it));
+                mnX = Math.min(mnX, b.minX); mnY = Math.min(mnY, b.minY);
+                mxX = Math.max(mxX, b.maxX); mxY = Math.max(mxY, b.maxY);
             });
+            const norm = masters.map(it => ({ ...it, cxMm: it.cxMm - mnX, cyMm: it.cyMm - mnY }));
+            const modW = Math.max(1, mxX - mnX), modH = Math.max(1, mxY - mnY);
+            const pitchX = computeModuleContourPitchX(norm, modW, minGap);
+            const pitchY = modH + Math.max(0, state.streamGap);
+
+            clones.forEach(cl => {
+                const m = masters.find(x => x.slotIdx === cl.slotIdx) || masters[0];
+                if (!m) return;
+                const sIdx = cl.setIdx || 0, rIdx = cl.rowIdx || 0;
+                cl.cxMm = m.cxMm + sIdx * pitchX;
+                cl.cyMm = m.cyMm + rIdx * pitchY;
+                cl.rotDeg = m.rotDeg;
+                cl.isFlipped = !!m.isFlipped;
+                cl.normPoly = m.normPoly.map(p => ({ x: p.x, y: p.y }));
+            });
+        }
+
+        function cloneFreeItemsList(items) {
+            return (items || []).map(it => ({
+                ...it,
+                normPoly: it.normPoly ? it.normPoly.map(p => ({ x: p.x, y: p.y })) : []
+            }));
+        }
+
+        function pushFreeHistory(mod = getActiveMod()) {
+            if (!mod || !mod.cfg) return;
+            if (!Array.isArray(mod.cfg.freeHistory)) mod.cfg.freeHistory = [];
+            mod.cfg.freeHistory.push({
+                items: cloneFreeItemsList(mod.getFreeItems()),
+                selectedFreeUid: mod.cfg.selectedFreeUid,
+                selectedCylinderId: mod.cfg.selectedCylinderId
+            });
+            if (mod.cfg.freeHistory.length > 35) mod.cfg.freeHistory.shift();
+            updateUndoButtonUI(mod);
+        }
+
+        function updateUndoButtonUI(mod = getActiveMod()) {
+            const btn = $('btnUndoFree');
+            if (!btn) return;
+            const len = (mod && mod.cfg && Array.isArray(mod.cfg.freeHistory)) ? mod.cfg.freeHistory.length : 0;
+            btn.disabled = len === 0;
+            btn.textContent = len > 0 ? `↶ Отменить (${len})` : '↶ Отменить';
+        }
+
+        function undoLastFreeAction() {
+            const mod = getActiveMod();
+            if (!mod || !mod.cfg.freeMove) return;
+            const hist = mod.cfg.freeHistory;
+            if (!hist || !hist.length) return showToast('Нечего отменять');
+            const snap = hist.pop();
+            mod.setFreeItems(cloneFreeItemsList(snap.items));
+            mod.cfg.selectedFreeUid = snap.selectedFreeUid;
+            if (snap.selectedCylinderId) mod.cfg.selectedCylinderId = snap.selectedCylinderId;
+            updateAll();
+            showToast('Последнее действие отменено');
         }
 
         function enterFreeMode() {
             const mod = getActiveMod();
             mod.cfg.freeMove = true;
+            mod.cfg.freeHistory = [];
             if ($('chkFreeMove')) $('chkFreeMove').checked = true;
             if (window.__calc && window.__calc.activeCalc && window.__calc.activeRow) {
                 const arr = buildItemsFromCalc(window.__calc.activeCalc, window.__calc.activeRow);
@@ -1551,7 +1749,7 @@
                 if (autoRes) autoRes.items.forEach((it, i) => { it.isFlipped = !!(customShapes[i]?.isFlipped); });
 
                 const manualRes = isSingle
-                    ? await runSingleShapeDeepNest(customShapes[0], minGap, angleStep, pairValet, () => {})
+                    ? await runSingleShapeDeepNest(customShapes[0], minGap, angleStep, pairValet, false, () => {})
                     : await runMultiShapeDeepNest(customShapes, minGap, angleStep, () => {});
                 if (manualRes) {
                     manualRes.items.forEach(it => {
@@ -1565,7 +1763,6 @@
 
                 const targetNest = mod.cfg.selectedMode === 'auto' ? autoRes : manualRes;
                 if (targetNest) {
-                    const st = Math.max(1, mod.cfg.selectedMode === 'auto' ? mod.cfg.autoStreams : mod.cfg.manualStreams);
                     const evals = CYLINDERS.map(cyl => {
                         const dist = computeEvenCylinderDistribution(cyl.rapport, targetNest.widthMm, targetNest.pitchXMm, minGap);
                         return { cyl, cl: dist.countLen, iv: dist.realInterval };
@@ -1620,11 +1817,77 @@
             autoFitCylinderAndMaterial(true); updateAll();
         }
 
-        function computeFreeCollisions(items, gap, rapportMm) {
-            const col = new Set(), polys = items.map(it => { const p = getWorldPoly(it); return { uid: it.uid, p, b: getPolyBounds(p) }; });
-            for (let i = 0; i < polys.length; i++) {
-                if (polys[i].b.minX < -0.1 || polys[i].b.maxX > rapportMm + 0.1) col.add(polys[i].uid);
-                for (let j = i + 1; j < polys.length; j++) if (polysOverlapOrCloser(polys[i].p, polys[i].b, polys[j].p, polys[j].b, Math.max(0, gap - 0.15))) { col.add(polys[i].uid); col.add(polys[j].uid); }
+        function distributeEvenlyAlongRapport() {
+            const mod = getActiveMod(), items = mod.getFreeItems();
+            if (!mod.cfg.freeMove || !items.length) return;
+            const { activeRow } = window.__calc;
+            const rapportMm = activeRow ? activeRow.rapport : CYLINDERS[0].rapport;
+
+            const sorted = [...items].sort((a, b) => {
+                const ba = getPolyBounds(getWorldPoly(a));
+                const bb = getPolyBounds(getWorldPoly(b));
+                return (ba.minX + ba.maxX) / 2 - (bb.minX + bb.maxX) / 2;
+            });
+
+            if (sorted.length === 1) {
+                const b = getPolyBounds(getWorldPoly(sorted[0]));
+                sorted[0].cxMm += (rapportMm - b.width) / 2 - b.minX;
+                updateAll();
+                showToast('Деталь отцентрирована по раппорту');
+                return;
+            }
+
+            const boundsList = sorted.map(it => getPolyBounds(getWorldPoly(it)));
+            const sumWidths = boundsList.reduce((acc, b) => acc + b.width, 0);
+            const freeSpace = rapportMm - sumWidths;
+
+            if (freeSpace < 0) {
+                const minX = Math.min(...boundsList.map(b => b.minX));
+                const maxX = Math.max(...boundsList.map(b => b.maxX));
+                const curSpan = Math.max(1, maxX - minX);
+                const targetMargin = Math.max(state.minGap / 2, (rapportMm - curSpan) / 2);
+                const availSpan = Math.max(1, rapportMm - targetMargin * 2);
+                const scaleX = availSpan / curSpan;
+                sorted.forEach((it, idx) => {
+                    const b = boundsList[idx];
+                    const relCenter = (b.minX + b.maxX) / 2 - minX;
+                    const newCenter = targetMargin + relCenter * scaleX;
+                    it.cxMm += newCenter - (b.minX + b.maxX) / 2;
+                });
+            } else {
+                const equalGap = freeSpace / sorted.length;
+                let curLeft = equalGap / 2;
+                sorted.forEach((it, idx) => {
+                    const b = boundsList[idx];
+                    it.cxMm += curLeft - b.minX;
+                    curLeft += b.width + equalGap;
+                });
+            }
+
+            updateAll();
+            showToast(`Равномерно распределено по ${activeRow ? activeRow.label : 'цилиндру'}`);
+        }
+
+        function computeFreeCollisions(items, minGap, rapportMm) {
+            const col = new Set();
+            const gap = Math.max(0, minGap);
+            const wp = items.map(it => {
+                const poly = getWorldPoly(it);
+                return { it, poly, b: getPolyBounds(poly) };
+            });
+
+            for (let i = 0; i < wp.length; i++) {
+                const a = wp[i];
+                if (a.b.minX < -0.05 || a.b.maxX > rapportMm + 0.05) {
+                    col.add(a.it.uid);
+                }
+                for (let j = i + 1; j < wp.length; j++) {
+                    const b = wp[j];
+                    if (polysOverlapOrCloser(a.poly, a.b, b.poly, b.b, gap)) {
+                        col.add(a.it.uid);
+                        col.add(b.it.uid);
+                    }
+                }
             }
             return col;
         }
@@ -1657,7 +1920,6 @@
                 };
             }
 
-            // Для SVG и Фото: АВТОМАТ (0°) vs РУЧНАЯ (90° / глубокий нестинг)
             const isSvg = tabKey === 'svg', cfg = isSvg ? svgState : photoState;
             const active = isSvg ? getActiveSvgShapes() : getActivePhotoReadyShapes();
             const st = Math.max(1, Math.round(isAuto ? cfg.autoStreams : cfg.manualStreams));
@@ -1668,7 +1930,6 @@
                 if (isAuto) {
                     modObj = buildAutoZeroModule(active, mg, isSingle, cfg.activeSeparateIdx);
                 } else {
-                    // Быстрый базовый поворот 90° для Ручной до запуска глубокого нестинга
                     const baseAuto = buildAutoZeroModule(active, mg, isSingle, cfg.activeSeparateIdx);
                     if (baseAuto) {
                         const rotItems = baseAuto.items.map(it => ({ ...it, cxMm: baseAuto.heightMm - it.cyMm, cyMm: it.cxMm, rotDeg: it.rotDeg + 90 }));
@@ -1900,7 +2161,10 @@
                     $('diecutSvg').style.touchAction = isFree ? 'none' : 'auto';
                     $('diecutSvg').innerHTML = buildSvgMarkup(activeCalc, activeRow, { forExport: false, useFree: isFree });
                 }
-                if (isFree) syncRotateUI();
+                if (isFree) {
+                    syncRotateUI();
+                    updateUndoButtonUI(mod);
+                }
             } catch (err) { console.error(err); }
         }
 
@@ -1914,7 +2178,6 @@
             const clientToMm = (clientX, clientY) => {
                 const rect = svg.getBoundingClientRect();
                 if (!rect.width || !rect.height) return { mmX: 0, mmY: 0 };
-                // Учитываем preserveAspectRatio="xMidYMid meet" для viewBox 960x560
                 const vbW = 960, vbH = 560;
                 const scaleFit = Math.min(rect.width / vbW, rect.height / vbH);
                 const drawW = vbW * scaleFit, drawH = vbH * scaleFit;
@@ -1928,11 +2191,9 @@
             };
 
             const findItemAtMm = (items, mmX, mmY) => {
-                // 1) Точное попадание внутрь полигона (сверху вниз по порядку отрисовки)
                 for (let i = items.length - 1; i >= 0; i--) {
                     if (pointInPoly(mmX, mmY, getWorldPoly(items[i]))) return items[i];
                 }
-                // 2) Резервный поиск ближайшей фигуры в радиусе 6 мм (удобно для тонких С-дуг на телефоне)
                 let best = null, bestDist = 6.0;
                 for (let i = items.length - 1; i >= 0; i--) {
                     const poly = getWorldPoly(items[i]);
@@ -1962,7 +2223,18 @@
                 e.preventDefault();
                 mod.cfg.selectedFreeUid = it.uid;
                 syncRotateUI();
-                dragCtx = { uid: it.uid, offX: mmX - it.cxMm, offY: mmY - it.cyMm };
+                dragCtx = {
+                    uid: it.uid,
+                    offX: mmX - it.cxMm,
+                    offY: mmY - it.cyMm,
+                    startCx: it.cxMm,
+                    startCy: it.cyMm,
+                    snapshot: {
+                        items: cloneFreeItemsList(items),
+                        selectedFreeUid: it.uid,
+                        selectedCylinderId: mod.cfg.selectedCylinderId
+                    }
+                };
                 updateAll();
             });
 
@@ -1980,8 +2252,15 @@
             const end = () => {
                 if (!dragCtx) return;
                 const mod = getActiveMod(), items = mod.getFreeItems(), it = items.find(x => x.uid === dragCtx.uid);
+                const snap = dragCtx.snapshot;
+                const moved = it && (Math.abs(it.cxMm - dragCtx.startCx) > 0.05 || Math.abs(it.cyMm - dragCtx.startCy) > 0.05);
                 dragCtx = null;
                 if (mod.cfg.freeMove) {
+                    if (moved && snap) {
+                        if (!Array.isArray(mod.cfg.freeHistory)) mod.cfg.freeHistory = [];
+                        mod.cfg.freeHistory.push(snap);
+                        if (mod.cfg.freeHistory.length > 35) mod.cfg.freeHistory.shift();
+                    }
                     if (it && state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, window.__calc.activeCalc.minGap);
                     autoFitCylinderAndMaterial(true); updateAll();
                 }
@@ -2038,7 +2317,12 @@
         window.addEventListener('DOMContentLoaded', () => {
             try {
                 loadState(); setupInlinePwa(); setupDrag();
-                populateTargetSets('svgTargetSets'); populateTargetSets('photoTargetSets');
+                syncAngleButtonsUI('svg', svgState.angleStep);
+                syncTargetSetsButtonsUI('svg', svgState.targetSets);
+                syncAngleButtonsUI('photo', photoState.angleStep);
+                syncTargetSetsButtonsUI('photo', photoState.targetSets);
+                syncDetectModeButtonsUI(photoState.detectMode);
+
                 if ($('inputOrderName')) $('inputOrderName').value = state.orderName;
                 if ($('inputWidth')) $('inputWidth').value = rectState.width;
                 if ($('inputHeight')) $('inputHeight').value = rectState.height;
@@ -2095,8 +2379,15 @@
                 on('btnClearSvgShapes', 'click', () => { svgShapes = []; svgAutoNest = svgManualNest = null; svgFreeItems = []; $('svgDeepSummaryBadge').classList.add('hidden'); renderSvgShapesList(); updateAll(); });
                 on('btnSvgMultiModule', 'click', () => { svgState.multiMode = 'module'; svgAutoNest = svgManualNest = null; renderSvgShapesList(); updateAll(); });
                 on('btnSvgMultiSeparate', 'click', () => { svgState.multiMode = 'separate'; svgAutoNest = svgManualNest = null; renderSvgShapesList(); updateAll(); });
-                on('svgAngleStep', 'change', e => { svgState.angleStep = +e.target.value || 15; });
-                on('svgTargetSets', 'change', e => { svgState.targetSets = +e.target.value || 0; });
+
+                document.querySelectorAll('.svg-angle-btn').forEach(btn => btn.addEventListener('click', () => {
+                    svgState.angleStep = +btn.dataset.step || 15;
+                    syncAngleButtonsUI('svg', svgState.angleStep);
+                }));
+                document.querySelectorAll('.svg-sets-btn').forEach(btn => btn.addEventListener('click', () => {
+                    svgState.targetSets = +btn.dataset.sets || 0;
+                    syncTargetSetsButtonsUI('svg', svgState.targetSets);
+                }));
                 on('svgPairValet', 'change', e => { svgState.pairValet = e.target.checked; });
                 on('btnRunSvgDeepNest', 'click', () => executeDeepNestForModule('svg'));
 
@@ -2115,7 +2406,12 @@
                 on('photoRotMinus90', 'click', () => { const a = photoShapes[photoState.selectedIdx]; if (a) setPhRot((a.angleDeg || 0) - 90, true); });
                 on('photoRotReset', 'click', () => setPhRot(0, true));
                 on('photoRotPlus90', 'click', () => { const a = photoShapes[photoState.selectedIdx]; if (a) setPhRot((a.angleDeg || 0) + 90, true); });
-                on('photoDetectMode', 'change', () => { if (photoState.cvReady && $('photoHiddenImg').src) processPhotoImage(); });
+
+                document.querySelectorAll('.photo-dmode-btn').forEach(btn => btn.addEventListener('click', () => {
+                    photoState.detectMode = btn.dataset.dmode || 'dark';
+                    syncDetectModeButtonsUI(photoState.detectMode);
+                    if (photoState.cvReady && $('photoHiddenImg').src) processPhotoImage();
+                }));
                 on('photoThreshSlider', 'input', e => { $('photoThreshVal').textContent = e.target.value; if (photoState.cvReady && $('photoHiddenImg').src) processPhotoImage(); });
                 on('photoSepSlider', 'input', e => { $('photoSepVal').textContent = e.target.value + ' px'; if (photoState.cvReady && $('photoHiddenImg').src) processPhotoImage(); });
                 on('photoEpsSlider', 'input', e => { $('photoEpsVal').textContent = (e.target.value * 0.05).toFixed(2) + '%'; if (photoState.cvReady && $('photoHiddenImg').src) processPhotoImage(); });
@@ -2127,8 +2423,15 @@
                 });
                 on('btnPhotoMultiModule', 'click', () => { photoState.multiMode = 'module'; photoAutoNest = photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); });
                 on('btnPhotoMultiSeparate', 'click', () => { photoState.multiMode = 'separate'; photoAutoNest = photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); });
-                on('photoAngleStep', 'change', e => { photoState.angleStep = +e.target.value || 15; });
-                on('photoTargetSets', 'change', e => { photoState.targetSets = +e.target.value || 0; });
+
+                document.querySelectorAll('.photo-angle-btn').forEach(btn => btn.addEventListener('click', () => {
+                    photoState.angleStep = +btn.dataset.step || 15;
+                    syncAngleButtonsUI('photo', photoState.angleStep);
+                }));
+                document.querySelectorAll('.photo-sets-btn').forEach(btn => btn.addEventListener('click', () => {
+                    photoState.targetSets = +btn.dataset.sets || 0;
+                    syncTargetSetsButtonsUI('photo', photoState.targetSets);
+                }));
                 on('photoPairValet', 'change', e => { photoState.pairValet = e.target.checked; });
                 on('btnRunPhotoDeepNest', 'click', () => executeDeepNestForModule('photo'));
                 on('btnPhotoDownloadSvg', 'click', downloadActivePhotoSvg);
@@ -2146,10 +2449,24 @@
                 on('chkMagnetRotate', 'change', e => { state.magnetOnRotate = e.target.checked; });
                 on('chkAutoCylinder', 'change', e => { state.autoCylinder = e.target.checked; if (state.autoCylinder) { autoFitCylinderAndMaterial(true); updateAll(); } });
                 on('chkMasterSync', 'change', e => { state.masterSync = e.target.checked; updateAll(); });
+                on('btnUndoFree', 'click', undoLastFreeAction);
+                window.addEventListener('keydown', e => {
+                    if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z' || e.key === 'я' || e.key === 'Я')) {
+                        const tag = document.activeElement?.tagName;
+                        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+                        const mod = getActiveMod();
+                        if (mod && mod.cfg.freeMove) {
+                            e.preventDefault();
+                            undoLastFreeAction();
+                        }
+                    }
+                });
 
-                const applyRot = deg => {
+                let rotSliderSnapshotPushed = false;
+                const applyRot = (deg, saveSnap = true) => {
                     const mod = getActiveMod(), items = mod.getFreeItems(), it = items.find(x => x.uid === mod.cfg.selectedFreeUid);
                     if (!it) return;
+                    if (saveSnap) pushFreeHistory(mod);
                     it.rotDeg = deg;
                     if ($('labelRotateVal')) $('labelRotateVal').textContent = `${fmt(deg, 1)}°`;
                     const { activeCalc, activeRow } = window.__calc;
@@ -2158,11 +2475,17 @@
                     autoFitCylinderAndMaterial(false);
                     updateAll();
                 };
-                on('sliderRotate', 'input', e => applyRot(+e.target.value || 0));
-                document.querySelectorAll('.btn-quick-rot').forEach(b => b.addEventListener('click', () => { applyRot(+b.dataset.rot); syncRotateUI(); }));
+                on('sliderRotate', 'pointerdown', () => { rotSliderSnapshotPushed = false; });
+                on('sliderRotate', 'input', e => {
+                    const needSnap = !rotSliderSnapshotPushed;
+                    rotSliderSnapshotPushed = true;
+                    applyRot(+e.target.value || 0, needSnap);
+                });
+                document.querySelectorAll('.btn-quick-rot').forEach(b => b.addEventListener('click', () => { applyRot(+b.dataset.rot, true); syncRotateUI(); }));
                 on('btnFlipSelected', 'click', () => {
                     const mod = getActiveMod(), items = mod.getFreeItems(), it = items.find(x => x.uid === mod.cfg.selectedFreeUid);
                     if (!it || !it.normPoly) return;
+                    pushFreeHistory(mod);
                     it.normPoly = it.normPoly.map(p => ({ x: -p.x, y: p.y })).reverse();
                     it.isFlipped = !it.isFlipped;
                     const { activeCalc, activeRow } = window.__calc;
@@ -2177,11 +2500,13 @@
                 on('btnSnapLeft', 'click', () => {
                     const mod = getActiveMod(), items = mod.getFreeItems(), it = items.find(x => x.uid === mod.cfg.selectedFreeUid);
                     if (!it) return;
+                    pushFreeHistory(mod);
                     snapSelectedLeft(it, items, window.__calc.activeCalc.minGap, window.__calc.activeRow.rapport);
                     if (state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, window.__calc.activeCalc.minGap);
                     autoFitCylinderAndMaterial(true); updateAll();
                 });
-                on('btnAlignHoriz', 'click', alignHorizontallyAndSnap);
+                on('btnDistributeEvenX', 'click', () => { pushFreeHistory(); distributeEvenlyAlongRapport(); });
+                on('btnAlignHoriz', 'click', () => { pushFreeHistory(); alignHorizontallyAndSnap(); });
                 on('btnRetileModule', 'click', () => {
                     const mod = getActiveMod(), items = mod.getFreeItems();
                     const master = items.filter(it => (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0);
@@ -2198,16 +2523,23 @@
                 on('btnFreeAdd', 'click', () => {
                     const mod = getActiveMod(), items = mod.getFreeItems(), src = items.find(x => x.uid === mod.cfg.selectedFreeUid) || items[items.length - 1];
                     if (!src) return;
-                    const cp = { ...src, uid: nextUid++, setIdx: 99, cxMm: src.cxMm + 8, cyMm: src.cyMm + 8 };
+                    pushFreeHistory(mod);
+                    const cp = { ...src, uid: nextUid++, setIdx: 99, cxMm: src.cxMm + 8, cyMm: src.cyMm + 8, normPoly: src.normPoly.map(p => ({ x: p.x, y: p.y })) };
                     items.push(cp); mod.cfg.selectedFreeUid = cp.uid; autoFitCylinderAndMaterial(true); updateAll();
                 });
                 on('btnFreeDelete', 'click', () => {
-                    const mod = getActiveMod(), items = mod.getFreeItems().filter(x => x.uid !== mod.cfg.selectedFreeUid);
+                    const mod = getActiveMod();
+                    if (!mod.cfg.selectedFreeUid) return;
+                    pushFreeHistory(mod);
+                    const items = mod.getFreeItems().filter(x => x.uid !== mod.cfg.selectedFreeUid);
                     mod.setFreeItems(items); mod.cfg.selectedFreeUid = items[items.length - 1]?.uid || null; autoFitCylinderAndMaterial(true); updateAll();
                 });
                 on('btnFreeResetGrid', 'click', () => {
-                    const mod = getActiveMod(), arr = buildItemsFromCalc(window.__calc.activeCalc, window.__calc.activeRow);
+                    const mod = getActiveMod();
+                    pushFreeHistory(mod);
+                    const arr = buildItemsFromCalc(window.__calc.activeCalc, window.__calc.activeRow);
                     mod.setFreeItems(arr); mod.cfg.selectedFreeUid = arr[0]?.uid || null; updateAll();
+                    showToast('Сброшено в сетку (можно отменить)');
                 });
 
                 on('btnCopyParams', 'click', copySummary);
@@ -2216,9 +2548,13 @@
                 on('btnExportSvg', 'click', exportSvg1to1);
 
                 on('btnReset', 'click', () => {
-                    rectState = { width: 40, height: 60, autoStreams: 3, manualStreams: 3, selectedMode: 'auto', selectedCylinderId: null, freeMove: false, freeItems: [], selectedFreeUid: null };
+                    rectState = { width: 40, height: 60, autoStreams: 3, manualStreams: 3, selectedMode: 'auto', selectedCylinderId: null, freeMove: false, freeItems: [], selectedFreeUid: null, freeHistory: [] };
                     svgShapes = []; svgAutoNest = svgManualNest = null; svgFreeItems = [];
+                    svgState.angleStep = 15; svgState.targetSets = 0;
                     photoShapes = []; photoAutoNest = photoManualNest = null; photoFreeItems = [];
+                    photoState.angleStep = 15; photoState.targetSets = 0; photoState.detectMode = 'dark';
+                    syncAngleButtonsUI('svg', 15); syncTargetSetsButtonsUI('svg', 0);
+                    syncAngleButtonsUI('photo', 15); syncTargetSetsButtonsUI('photo', 0); syncDetectModeButtonsUI('dark');
                     state = { tab: 'rect', orderName: 'НАЗВАНИЕ', minGap: 2, globalStreams: 3, streamGap: 3, magnetOnRotate: true, autoCylinder: true, masterSync: true };
                     $('inputOrderName').value = state.orderName; $('inputWidth').value = 40; $('inputHeight').value = 60; $('inputMinGap').value = 2;
                     $('inputGlobalStreams').value = 3; $('inputStreamGap').value = 3; $('autoStreams').value = 3; $('manualStreams').value = 3;
