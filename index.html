@@ -658,6 +658,7 @@
                     if (t.p) t.p.classList.toggle('hidden', !act);
                 });
                 const mod = getActiveMod();
+                mod.cfg.selectedCylinderId = null;
                 if ($('chkFreeMove')) $('chkFreeMove').checked = !!mod.cfg.freeMove;
                 if ($('autoStreams')) $('autoStreams').value = mod.cfg.autoStreams;
                 if ($('manualStreams')) $('manualStreams').value = mod.cfg.manualStreams;
@@ -1246,15 +1247,15 @@
                 listEl.appendChild(card);
             });
 
-            const setQ = (idx, v) => { svgShapes[idx].qtyInSet = Math.max(0, Math.min(50, v)); svgAutoNest = null; svgManualNest = null; renderSvgShapesList(); updateAll(); };
+            const setQ = (idx, v) => { svgShapes[idx].qtyInSet = Math.max(0, Math.min(50, v)); svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); };
             listEl.querySelectorAll('.svg-sh-name').forEach(el => el.addEventListener('input', e => { svgShapes[+e.target.dataset.idx].name = e.target.value; }));
-            listEl.querySelectorAll('.svg-sh-w').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].widthMm = v; svgAutoNest = null; svgManualNest = null; updateAll(); } }));
-            listEl.querySelectorAll('.svg-sh-h').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].heightMm = v; svgAutoNest = null; svgManualNest = null; updateAll(); } }));
+            listEl.querySelectorAll('.svg-sh-w').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].widthMm = v; svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; updateAll(); } }));
+            listEl.querySelectorAll('.svg-sh-h').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].heightMm = v; svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; updateAll(); } }));
             listEl.querySelectorAll('.svg-sh-q').forEach(el => el.addEventListener('change', e => setQ(+e.target.dataset.idx, parseInt(e.target.value, 10) || 0)));
             listEl.querySelectorAll('.svg-sh-dec').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, (svgShapes[+e.target.dataset.idx].qtyInSet || 0) - 1)));
             listEl.querySelectorAll('.svg-sh-inc').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, (svgShapes[+e.target.dataset.idx].qtyInSet || 0) + 1)));
             listEl.querySelectorAll('.svg-sh-zero').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, 0)));
-            listEl.querySelectorAll('.svg-sh-del').forEach(el => el.addEventListener('click', e => { svgShapes.splice(+e.target.dataset.idx, 1); svgAutoNest = null; svgManualNest = null; renderSvgShapesList(); updateAll(); }));
+            listEl.querySelectorAll('.svg-sh-del').forEach(el => el.addEventListener('click', e => { svgShapes.splice(+e.target.dataset.idx, 1); svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); }));
 
             const active = getActiveSvgShapes();
             if (active.length >= 2) {
@@ -1272,7 +1273,7 @@
                         const b = document.createElement('button'); b.type = 'button';
                         b.className = `px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${i === svgState.activeSeparateIdx ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}`;
                         b.textContent = sh.name;
-                        b.addEventListener('click', () => { svgState.activeSeparateIdx = i; svgAutoNest = null; svgManualNest = null; renderSvgShapesList(); updateAll(); });
+                        b.addEventListener('click', () => { svgState.activeSeparateIdx = i; svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); });
                         sepTabs.appendChild(b);
                     });
                 }
@@ -1392,7 +1393,7 @@
                     widthMm: prev[i] ? prev[i].widthMm : '', heightMm: prev[i] ? prev[i].heightMm : '', qtyInSet: prev[i] ? prev[i].qtyInSet : 1
                 }));
                 if (photoState.selectedIdx >= photoShapes.length) photoState.selectedIdx = 0;
-                photoAutoNest = null; photoManualNest = null;
+                photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null;
                 renderPhotoSelection(); renderPhotoDetectedCards(); updateAll();
             } catch (err) { console.error(err); showToast('Ошибка обработки фото'); }
             finally { src.delete(); mask.delete(); contours.delete(); hierarchy.delete(); }
@@ -1486,7 +1487,7 @@
                         const b = document.createElement('button'); b.type = 'button';
                         b.className = `px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${i === photoState.activeSeparateIdx ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}`;
                         b.textContent = sh.name;
-                        b.addEventListener('click', () => { photoState.activeSeparateIdx = i; photoAutoNest = null; photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); });
+                        b.addEventListener('click', () => { photoState.activeSeparateIdx = i; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); });
                         sep.appendChild(b);
                     });
                 }
@@ -1518,13 +1519,13 @@
             }).join('');
             c.querySelectorAll('.ph-sel').forEach(el => el.addEventListener('click', () => { photoState.selectedIdx = +el.dataset.idx; renderPhotoSelection(); renderPhotoDetectedCards(); }));
             c.querySelectorAll('.ph-name').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].name = e.target.value; }));
-            c.querySelectorAll('.ph-w').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].widthMm = e.target.value; photoAutoNest = null; photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); }));
-            c.querySelectorAll('.ph-h').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].heightMm = e.target.value; photoAutoNest = null; photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); }));
+            c.querySelectorAll('.ph-w').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].widthMm = e.target.value; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); }));
+            c.querySelectorAll('.ph-h').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].heightMm = e.target.value; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); }));
             c.querySelectorAll('.ph-q').forEach(el => {
-                el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].qtyInSet = Math.max(0, parseInt(e.target.value, 10) || 0); photoAutoNest = null; photoManualNest = null; renderPhotoSelection(); updatePhotoButtonsAndMulti(); updateAll(); });
+                el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].qtyInSet = Math.max(0, parseInt(e.target.value, 10) || 0); photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); updatePhotoButtonsAndMulti(); updateAll(); });
                 el.addEventListener('change', () => renderPhotoDetectedCards());
             });
-            c.querySelectorAll('.ph-zero').forEach(el => el.addEventListener('click', e => { photoShapes[+e.target.dataset.idx].qtyInSet = 0; photoAutoNest = null; photoManualNest = null; renderPhotoSelection(); renderPhotoDetectedCards(); updateAll(); }));
+            c.querySelectorAll('.ph-zero').forEach(el => el.addEventListener('click', e => { photoShapes[+e.target.dataset.idx].qtyInSet = 0; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); renderPhotoDetectedCards(); updateAll(); }));
             updatePhotoButtonsAndMulti();
         }
 
@@ -2335,8 +2336,22 @@
                 on('inputOrderName', 'input', e => { state.orderName = e.target.value; saveState(); updateAll(); });
                 on('inputWidth', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.width = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
                 on('inputHeight', 'input', e => { const v = parseFloat(e.target.value) || 0; if (v >= 0) { rectState.height = v; rectState.selectedCylinderId = null; saveState(); updateAll(); } });
-                on('inputMinGap', 'input', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 0) { state.minGap = v; svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null; saveState(); updateAll(); } });
-                document.querySelectorAll('.btn-quick-gap').forEach(b => b.addEventListener('click', () => { state.minGap = +b.dataset.gap; $('inputMinGap').value = state.minGap; svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null; saveState(); updateAll(); }));
+                on('inputMinGap', 'input', e => {
+                    const v = parseFloat(e.target.value);
+                    if (isFinite(v) && v >= 0) {
+                        state.minGap = v;
+                        svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null;
+                        getActiveMod().cfg.selectedCylinderId = null;
+                        saveState(); updateAll();
+                    }
+                });
+                document.querySelectorAll('.btn-quick-gap').forEach(b => b.addEventListener('click', () => {
+                    state.minGap = +b.dataset.gap;
+                    $('inputMinGap').value = state.minGap;
+                    svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null;
+                    getActiveMod().cfg.selectedCylinderId = null;
+                    saveState(); updateAll();
+                }));
                 on('inputGlobalStreams', 'input', e => {
                     const v = Math.max(1, Math.min(100, parseInt(e.target.value, 10) || 1));
                     state.globalStreams = v;
@@ -2363,22 +2378,22 @@
                     const r = new FileReader();
                     r.onload = ev => {
                         const sh = parseSvgText(ev.target.result);
-                        if (sh.length) { svgShapes = svgShapes.concat(sh); svgAutoNest = svgManualNest = null; svgState.multiMode = getActiveSvgShapes().length >= 2 ? 'module' : 'separate'; renderSvgShapesList(); updateAll(); showToast(`Загружено форм: ${sh.length}`); }
+                        if (sh.length) { svgShapes = svgShapes.concat(sh); svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; svgState.multiMode = getActiveSvgShapes().length >= 2 ? 'module' : 'separate'; renderSvgShapesList(); updateAll(); showToast(`Загружено форм: ${sh.length}`); }
                         else showToast('В SVG не найдено фигур');
                     };
                     r.readAsText(f); e.target.value = '';
                 });
                 on('btnLoadBottleDemo', 'click', () => {
                     const sh = parseSvgText(`<svg xmlns="http://www.w3.org/2000/svg" width="240mm" height="100mm" viewBox="0 0 240 100"><polygon data-name="Фронтальная" data-qty="1" points="10,10 80,10 90,20 90,55 80,65 10,65"/><circle data-name="Круглая Ø36" data-qty="1" cx="125" cy="45" r="18"/><path data-name="Горловина (С-дуга)" data-qty="1" d="M 160,12 A 34,34 0 0 1 160,80 L 154,68 A 22,22 0 0 0 154,24 Z"/></svg>`);
-                    if (sh.length >= 3) { sh[0].widthMm = 80; sh[0].heightMm = 55; sh[1].widthMm = 36; sh[1].heightMm = 36; sh[2].widthMm = 44; sh[2].heightMm = 68; svgShapes = sh; svgAutoNest = svgManualNest = null; svgState.multiMode = 'module'; svgState.autoStreams = svgState.manualStreams = 1; renderSvgShapesList(); updateAll(); executeDeepNestForModule('svg'); }
+                    if (sh.length >= 3) { sh[0].widthMm = 80; sh[0].heightMm = 55; sh[1].widthMm = 36; sh[1].heightMm = 36; sh[2].widthMm = 44; sh[2].heightMm = 68; svgShapes = sh; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; svgState.multiMode = 'module'; svgState.autoStreams = svgState.manualStreams = 1; renderSvgShapesList(); updateAll(); executeDeepNestForModule('svg'); }
                 });
                 on('btnLoadSingleArcDemo', 'click', () => {
                     const sh = parseSvgText(`<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 100 100"><path data-name="Горловина (С-дуга)" data-qty="1" d="M 30,12 A 34,34 0 0 1 30,80 L 24,68 A 22,22 0 0 0 24,24 Z"/></svg>`);
-                    if (sh.length) { sh[0].widthMm = 44; sh[0].heightMm = 68; svgShapes = sh; svgAutoNest = svgManualNest = null; svgState.autoStreams = svgState.manualStreams = 1; renderSvgShapesList(); updateAll(); executeDeepNestForModule('svg'); }
+                    if (sh.length) { sh[0].widthMm = 44; sh[0].heightMm = 68; svgShapes = sh; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; svgState.autoStreams = svgState.manualStreams = 1; renderSvgShapesList(); updateAll(); executeDeepNestForModule('svg'); }
                 });
-                on('btnClearSvgShapes', 'click', () => { svgShapes = []; svgAutoNest = svgManualNest = null; svgFreeItems = []; $('svgDeepSummaryBadge').classList.add('hidden'); renderSvgShapesList(); updateAll(); });
-                on('btnSvgMultiModule', 'click', () => { svgState.multiMode = 'module'; svgAutoNest = svgManualNest = null; renderSvgShapesList(); updateAll(); });
-                on('btnSvgMultiSeparate', 'click', () => { svgState.multiMode = 'separate'; svgAutoNest = svgManualNest = null; renderSvgShapesList(); updateAll(); });
+                on('btnClearSvgShapes', 'click', () => { svgShapes = []; svgAutoNest = svgManualNest = null; svgFreeItems = []; svgState.selectedCylinderId = null; $('svgDeepSummaryBadge').classList.add('hidden'); renderSvgShapesList(); updateAll(); });
+                on('btnSvgMultiModule', 'click', () => { svgState.multiMode = 'module'; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); });
+                on('btnSvgMultiSeparate', 'click', () => { svgState.multiMode = 'separate'; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); });
 
                 document.querySelectorAll('.svg-angle-btn').forEach(btn => btn.addEventListener('click', () => {
                     svgState.angleStep = +btn.dataset.step || 15;
@@ -2396,12 +2411,12 @@
                     const f = e.target.files[0]; if (!f) return;
                     ensureOpenCvLoaded();
                     const r = new FileReader();
-                    r.onload = ev => { const img = $('photoHiddenImg'); img.onload = () => { photoState.selectedIdx = 0; photoShapes = []; photoAutoNest = photoManualNest = null; $('photoWorkspace').classList.remove('hidden'); if (photoState.cvReady) processPhotoImage(); }; img.src = ev.target.result; };
+                    r.onload = ev => { const img = $('photoHiddenImg'); img.onload = () => { photoState.selectedIdx = 0; photoShapes = []; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; $('photoWorkspace').classList.remove('hidden'); if (photoState.cvReady) processPhotoImage(); }; img.src = ev.target.result; };
                     r.readAsDataURL(f); e.target.value = '';
                 };
                 on('photoCameraInput', 'change', onPhUp); on('photoFileInput', 'change', onPhUp);
                 document.querySelectorAll('.photo-color-btn').forEach(b => b.addEventListener('click', () => { photoState.strokeColor = b.dataset.pcolor; renderPhotoSelection(); }));
-                const setPhRot = (deg, rb) => { const a = photoShapes[photoState.selectedIdx]; if (!a) return; a.angleDeg = deg === 180 ? 180 : ((deg + 180) % 360 + 360) % 360 - 180; photoAutoNest = photoManualNest = null; renderPhotoSelection(); if (rb) renderPhotoDetectedCards(); };
+                const setPhRot = (deg, rb) => { const a = photoShapes[photoState.selectedIdx]; if (!a) return; a.angleDeg = deg === 180 ? 180 : ((deg + 180) % 360 + 360) % 360 - 180; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); if (rb) renderPhotoDetectedCards(); };
                 on('photoRotateSlider', 'input', e => setPhRot(+e.target.value || 0, false));
                 on('photoRotMinus90', 'click', () => { const a = photoShapes[photoState.selectedIdx]; if (a) setPhRot((a.angleDeg || 0) - 90, true); });
                 on('photoRotReset', 'click', () => setPhRot(0, true));
@@ -2421,8 +2436,8 @@
                     const cv = $('photoOutputCanvas'), r = cv.getBoundingClientRect(), cx = (e.clientX - r.left) * (cv.width / r.width), cy = (e.clientY - r.top) * (cv.height / r.height);
                     for (let i = 0; i < photoShapes.length; i++) if (pointInPoly(cx, cy, photoShapes[i].pts)) { photoState.selectedIdx = i; renderPhotoSelection(); renderPhotoDetectedCards(); return; }
                 });
-                on('btnPhotoMultiModule', 'click', () => { photoState.multiMode = 'module'; photoAutoNest = photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); });
-                on('btnPhotoMultiSeparate', 'click', () => { photoState.multiMode = 'separate'; photoAutoNest = photoManualNest = null; updatePhotoButtonsAndMulti(); updateAll(); });
+                on('btnPhotoMultiModule', 'click', () => { photoState.multiMode = 'module'; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); });
+                on('btnPhotoMultiSeparate', 'click', () => { photoState.multiMode = 'separate'; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); });
 
                 document.querySelectorAll('.photo-angle-btn').forEach(btn => btn.addEventListener('click', () => {
                     photoState.angleStep = +btn.dataset.step || 15;
@@ -2517,7 +2532,7 @@
                     const mw = Math.max(1, mxX - mnX), mh = Math.max(1, mxY - mnY);
                     const newMod = { widthMm: mw, heightMm: mh, pitchXMm: computeModuleContourPitchX(norm, mw, state.minGap), setsPerUnit: 1, labelAreaMm2: area, items: norm };
                     if (mod.cfg.selectedMode === 'auto') mod.setAutoNest(newMod); else mod.setManualNest(newMod);
-                    mod.cfg.freeMove = false; $('chkFreeMove').checked = false;
+                    mod.cfg.freeMove = false; mod.cfg.selectedCylinderId = null; $('chkFreeMove').checked = false;
                     updateAll(); showToast('1-й модуль размножен');
                 });
                 on('btnFreeAdd', 'click', () => {
@@ -2550,9 +2565,9 @@
                 on('btnReset', 'click', () => {
                     rectState = { width: 40, height: 60, autoStreams: 3, manualStreams: 3, selectedMode: 'auto', selectedCylinderId: null, freeMove: false, freeItems: [], selectedFreeUid: null, freeHistory: [] };
                     svgShapes = []; svgAutoNest = svgManualNest = null; svgFreeItems = [];
-                    svgState.angleStep = 15; svgState.targetSets = 0;
+                    svgState.angleStep = 15; svgState.targetSets = 0; svgState.selectedCylinderId = null;
                     photoShapes = []; photoAutoNest = photoManualNest = null; photoFreeItems = [];
-                    photoState.angleStep = 15; photoState.targetSets = 0; photoState.detectMode = 'dark';
+                    photoState.angleStep = 15; photoState.targetSets = 0; photoState.detectMode = 'dark'; photoState.selectedCylinderId = null;
                     syncAngleButtonsUI('svg', 15); syncTargetSetsButtonsUI('svg', 0);
                     syncAngleButtonsUI('photo', 15); syncTargetSetsButtonsUI('photo', 0); syncDetectModeButtonsUI('dark');
                     state = { tab: 'rect', orderName: 'НАЗВАНИЕ', minGap: 2, globalStreams: 3, streamGap: 3, magnetOnRotate: true, autoCylinder: true, masterSync: true };
