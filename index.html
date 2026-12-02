@@ -2431,8 +2431,26 @@
                     const r = new FileReader();
                     r.onload = ev => {
                         const sh = parseSvgText(ev.target.result);
-                        if (sh.length) { svgShapes = svgShapes.concat(sh); svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; svgState.multiMode = getActiveSvgShapes().length >= 2 ? 'module' : 'separate'; renderSvgShapesList(); updateAll(); showToast(`Загружено форм: ${sh.length}`); }
-                        else showToast('В SVG не найдено фигур');
+                        if (sh.length) {
+                            svgShapes = sh;
+                            svgAutoNest = null;
+                            svgManualNest = null;
+                            svgFreeItems = [];
+                            svgState.freeMove = false;
+                            svgState.freeHistory = [];
+                            svgState.selectedFreeUid = null;
+                            svgState.activeSeparateIdx = 0;
+                            svgState.selectedCylinderId = null;
+                            svgState.summary = '';
+                            svgState.multiMode = getActiveSvgShapes().length >= 2 ? 'module' : 'separate';
+                            if ($('chkFreeMove')) $('chkFreeMove').checked = false;
+                            if ($('svgDeepSummaryBadge')) $('svgDeepSummaryBadge').classList.add('hidden');
+                            renderSvgShapesList();
+                            updateAll();
+                            showToast(`Загружен новый SVG: ${sh.length} форм`);
+                        } else {
+                            showToast('В SVG не найдено фигур');
+                        }
                     };
                     r.readAsText(f); e.target.value = '';
                 });
