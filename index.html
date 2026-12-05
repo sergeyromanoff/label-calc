@@ -23,6 +23,7 @@
         .custom-scroll::-webkit-scrollbar { width: 6px; height: 6px; }
         .custom-scroll::-webkit-scrollbar-track { background: #f1f5f9; border-radius: 4px; }
         .custom-scroll::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .custom-scroll::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
         .free-shape { cursor: grab; touch-action: none; }
         .free-shape:active { cursor: grabbing; }
     </style>
@@ -41,7 +42,7 @@
                 </div>
                 <div class="min-w-0">
                     <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight truncate">Калькулятор раскладки клише</h1>
-                    <p class="text-[11px] text-slate-400 hidden sm:block truncate">Цилиндры Z72–Z114 • Автомат / Ручная • SVG-нестинг • Контур с фото</p>
+                    <p class="text-[11px] text-slate-400 hidden sm:block truncate">Цилиндры Z72–Z114 • Прямоугольник • Сборный набор • SVG-нестинг • Контур с фото</p>
                 </div>
             </div>
             <button id="btnInstallApp" type="button" class="px-3 py-1.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition flex items-center gap-1.5 shrink-0 cursor-pointer">
@@ -56,7 +57,7 @@
         <!-- ЛЕВАЯ ПАНЕЛЬ (46% НА ПК) -->
         <aside class="w-full min-w-0 lg:w-[46%] lg:min-w-[430px] lg:h-full lg:overflow-y-auto lg:pr-1 custom-scroll space-y-3.5 flex flex-col">
 
-            <!-- БЛОК 1: ХАРАКТЕРИСТИКИ ЭТИКЕТКИ И 3 НЕЗАВИСИМЫЕ ВКЛАДКИ -->
+            <!-- БЛОК 1: ХАРАКТЕРИСТИКИ ЭТИКЕТКИ И 4 НЕЗАВИСИМЫЕ ВКЛАДКИ -->
             <section class="bg-white rounded-2xl shadow-sm border border-slate-200 p-3.5 sm:p-4 space-y-3 shrink-0">
                 <div class="flex items-center justify-between gap-2">
                     <h2 class="text-xs font-bold uppercase tracking-wider text-slate-500 flex items-center gap-2">
@@ -68,17 +69,21 @@
                     </button>
                 </div>
 
-                <!-- 3 ГЛАВНЫЕ ВКЛАДКИ С ИКОНКАМИ -->
-                <div class="grid grid-cols-3 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
-                    <button id="tabRect" type="button" onclick="window.switchMainTab('rect')" class="py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1.5 truncate">
+                <!-- 4 ГЛАВНЫЕ ВКЛАДКИ С ИКОНКАМИ -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 p-1 bg-slate-100 rounded-xl border border-slate-200 gap-1">
+                    <button id="tabRect" type="button" onclick="window.switchMainTab('rect')" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition bg-white text-slate-900 shadow-xs cursor-pointer flex items-center justify-center gap-1 truncate">
                         <svg class="w-3.5 h-3.5 text-emerald-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="4" y="5" width="16" height="14" rx="2"/></svg>
                         <span class="truncate">Прямоугольник</span>
                     </button>
-                    <button id="tabSvg" type="button" onclick="window.switchMainTab('svg')" class="py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition text-slate-500 hover:text-slate-800 cursor-pointer flex items-center justify-center gap-1.5 truncate">
+                    <button id="tabComboRect" type="button" onclick="window.switchMainTab('combo_rect')" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition text-slate-500 hover:text-slate-800 cursor-pointer flex items-center justify-center gap-1 truncate">
+                        <svg class="w-3.5 h-3.5 text-amber-600 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="10" height="10" rx="1.5"/><rect x="15" y="4" width="6" height="7" rx="1.5"/><rect x="15" y="13" width="6" height="7" rx="1.5"/><rect x="3" y="16" width="10" height="4" rx="1.5"/></svg>
+                        <span class="truncate">Сборный набор</span>
+                    </button>
+                    <button id="tabSvg" type="button" onclick="window.switchMainTab('svg')" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition text-slate-500 hover:text-slate-800 cursor-pointer flex items-center justify-center gap-1 truncate">
                         <svg class="w-3.5 h-3.5 text-indigo-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
                         <span class="truncate">Из SVG-файла</span>
                     </button>
-                    <button id="tabPhoto" type="button" onclick="window.switchMainTab('photo')" class="py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition text-slate-500 hover:text-slate-800 cursor-pointer flex items-center justify-center gap-1.5 truncate">
+                    <button id="tabPhoto" type="button" onclick="window.switchMainTab('photo')" class="py-2 px-1.5 rounded-lg text-[11px] font-bold transition text-slate-500 hover:text-slate-800 cursor-pointer flex items-center justify-center gap-1 truncate">
                         <svg class="w-3.5 h-3.5 text-pink-500 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
                         <span class="truncate">Контур с фото</span>
                     </button>
@@ -102,6 +107,97 @@
                         <label for="inputHeight" class="block text-xs font-semibold text-slate-700 mb-1">Высота (мм)</label>
                         <input id="inputHeight" type="number" step="0.1" min="0" value="60" inputmode="decimal"
                             class="w-full px-3 py-2 rounded-xl border border-amber-300/80 bg-amber-50/70 focus:bg-white focus:border-emerald-500 outline-none text-base font-mono-num font-bold text-slate-900 transition">
+                    </div>
+                </div>
+
+                <!-- МОДУЛЬ 1B: СБОРНЫЙ ПРЯМОУГОЛЬНЫЙ НАБОР НА ОДНО КЛИШЕ + УМНАЯ КОМПОНОВКА КУЧКОЙ -->
+                <div id="panelComboRect" class="hidden space-y-2.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <span id="comboSetSummary" class="text-xs font-bold text-emerald-700 font-mono-num">Всего в 1 наборе: 2 шт.</span>
+                        <div class="flex items-center gap-1.5">
+                            <button id="btnAddComboRect" type="button" class="px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold cursor-pointer transition">+ Добавить прямоугольник</button>
+                        </div>
+                    </div>
+                    <div id="comboRectList" class="space-y-2"></div>
+
+                    <!-- ПАНЕЛЬ КОМПОНОВКИ НАБОРА В КУЧКУ -->
+                    <div id="comboDeepNestPanel" class="p-3 rounded-xl bg-gradient-to-br from-amber-50/80 via-white to-indigo-50/70 border border-indigo-200 space-y-2.5">
+                        <div class="flex items-center justify-between gap-2">
+                            <span class="text-xs font-extrabold text-indigo-950 flex items-center gap-1.5">
+                                <svg class="w-4 h-4 text-indigo-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+                                <span>Укладка набора в блок (Ручная)</span>
+                            </span>
+                            <span id="comboModuleSizeBadge" class="text-[10px] font-mono-num font-bold text-indigo-800 bg-indigo-100 px-2 py-0.5 rounded-md">Модуль: —</span>
+                        </div>
+                        <div class="space-y-2">
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[10px] font-semibold text-slate-600">Форма сборки кучки</span>
+                                    <span class="text-[10px] font-mono-num text-indigo-700 font-bold" id="comboPackShapeHint">2 сверху / 1 снизу + повороты</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <button type="button" data-pshape="auto_cluster" class="combo-pshape-btn py-1.5 px-1.5 rounded-lg border-2 border-indigo-600 bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs" title="Подбирает лучшую кучку: 2 сверху и 1 снизу, столбик или сбоку, с поворотом каждой этикетки">
+                                        <span>🧩 Авто-кучка</span>
+                                    </button>
+                                    <button type="button" data-pshape="stack_col" class="combo-pshape-btn py-1.5 px-1.5 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition" title="Принудительно ставит этикетки одна над другой (в столбик), подбирая 0°/90° для ровной ширины">
+                                        <span>📚 Одна над другой</span>
+                                    </button>
+                                    <button type="button" data-pshape="stack_row" class="combo-pshape-btn py-1.5 px-1.5 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition" title="Выстраивает все этикетки набора в один ряд вдоль раппорта">
+                                        <span>↔️ В один ряд</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[10px] font-semibold text-slate-600">Поворот этикеток в наборе</span>
+                                    <span class="text-[10px] font-mono-num text-indigo-700 font-bold" id="comboNestStrategyHint">Каждую 0°/90° индивидуально</span>
+                                </div>
+                                <div class="grid grid-cols-3 gap-1.5">
+                                    <button type="button" data-nmode="free_rot" class="combo-nmode-btn py-1.5 px-1.5 rounded-lg border-2 border-indigo-600 bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs" title="Перебирает 0° и 90° для каждой этикетки отдельно ради максимальной экономии">
+                                        <span>↻ Умный 0°/90°</span>
+                                    </button>
+                                    <button type="button" data-nmode="no_rot" class="combo-nmode-btn py-1.5 px-1.5 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition" title="Запретить поворот (оставить все этикетки как задано, 0°)">
+                                        <span>— Без поворота</span>
+                                    </button>
+                                    <button type="button" data-nmode="valet" class="combo-nmode-btn py-1.5 px-1.5 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition" title="Умный подбор 0°/90° + разворот собранного модуля целиком на 90°">
+                                        <span>⇄ С поворотом блока</span>
+                                    </button>
+                                </div>
+                            </div>
+                            <div>
+                                <div class="flex items-center justify-between mb-1">
+                                    <span class="text-[10px] font-semibold text-slate-600">Цель раскладки на цилиндр</span>
+                                </div>
+                                <div class="grid grid-cols-5 gap-1">
+                                    <button type="button" data-sets="0" class="combo-sets-btn py-1.5 px-1 rounded-lg border-2 border-emerald-600 bg-emerald-600 text-white text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs" title="Автоматический подбор оптимального цилиндра">
+                                        <svg class="w-3 h-3 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 2v4m0 12v4M4.93 4.93l2.83 2.83m8.48 8.48l2.83 2.83M2 12h4m12 0h4M4.93 19.07l2.83-2.83m8.48-8.48l2.83-2.83"/></svg>
+                                        <span>Авто</span>
+                                    </button>
+                                    <button type="button" data-sets="2" class="combo-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">2 шт</button>
+                                    <button type="button" data-sets="4" class="combo-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">4 шт</button>
+                                    <button type="button" data-sets="6" class="combo-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">6 шт</button>
+                                    <button type="button" data-sets="8" class="combo-sets-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-emerald-400 text-slate-700 text-[10px] font-mono-num font-bold cursor-pointer transition">8 шт</button>
+                                </div>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer select-none pt-0.5">
+                            <input id="chkComboEvenSpread" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-indigo-600 cursor-pointer">
+                            <span class="text-[11px] font-semibold text-slate-700">↔ Равномерно раздвигать все этикетки по раппорту</span>
+                        </label>
+                        <button id="btnRunComboDeepNest" type="button" class="w-full py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 disabled:bg-indigo-400 text-white text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5">
+                            <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                            <span>Подобрать лучший цилиндр и укладку</span>
+                        </button>
+                        <div id="comboProgressWrap" class="hidden space-y-1">
+                            <div class="flex justify-between text-[10px] font-semibold text-indigo-800">
+                                <span id="comboProgressLabel">Укладка деталей...</span>
+                                <span id="comboProgressPct" class="font-mono-num">0%</span>
+                            </div>
+                            <div class="w-full h-1.5 bg-indigo-100 rounded-full overflow-hidden">
+                                <div id="comboProgressBar" class="h-full bg-indigo-600 transition-all duration-100 rounded-full" style="width:0%"></div>
+                            </div>
+                        </div>
+                        <div id="comboDeepSummaryBadge" class="hidden p-2 rounded-lg bg-emerald-50 border border-emerald-300 text-[11px] font-mono-num font-bold text-emerald-900 leading-relaxed"></div>
                     </div>
                 </div>
 
@@ -300,7 +396,7 @@
                         <div id="photoMultiBox" class="hidden p-2 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
                             <div class="grid grid-cols-2 gap-1.5">
                                 <button id="btnPhotoMultiModule" type="button" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition bg-emerald-600 text-white border-emerald-600 cursor-pointer">Наборами на одно клише</button>
-                                <button id="btnPhotoMultiSeparate" type="button" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition bg-white text-slate-700 border-slate-300 hover:bg-slate-100 cursor-pointer">Каждую на отдельное клише</button>
+                                <button id="btnPhotoMultiSeparate" type="button" class="py-1.5 px-2 rounded-lg text-xs font-bold border transition bg-white text-slate-700 border-slate-300 cursor-pointer">Каждую на отдельное клише</button>
                             </div>
                             <div id="photoSeparateTabsBox" class="hidden flex flex-wrap gap-1.5"></div>
                         </div>
@@ -314,6 +410,23 @@
                                 <span id="photoModuleSizeBadge" class="text-[10px] font-mono-num font-bold text-indigo-800 bg-indigo-100 px-2 py-0.5 rounded-md">Модуль: —</span>
                             </div>
                             <div class="space-y-2">
+                                <div>
+                                    <div class="flex items-center justify-between mb-1">
+                                        <span class="text-[10px] font-semibold text-slate-600">Режим нестинга (Ручная)</span>
+                                        <span class="text-[10px] font-mono-num text-indigo-700 font-bold" id="photoNestStrategyHint">С поворотами + плотный</span>
+                                    </div>
+                                    <div class="grid grid-cols-3 gap-1.5">
+                                        <button type="button" data-nmode="free_rot" class="photo-nmode-btn py-1.5 px-1.5 rounded-lg border-2 border-indigo-600 bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs" title="Полноценный 2D-нестинг с поворотами (включая верх/низ и разные углы)">
+                                            <span>↻ С поворотами</span>
+                                        </button>
+                                        <button type="button" data-nmode="no_rot" class="photo-nmode-btn py-1.5 px-1.5 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition" title="Компактная укладка без поворота (0°): крупная сверху, мелкие внизу">
+                                            <span>— Без поворота</span>
+                                        </button>
+                                        <button type="button" data-nmode="valet" class="photo-nmode-btn py-1.5 px-1.5 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition" title="Парное сцепление валетом (180°) + повороты">
+                                            <span>⇄ Валетом 180°</span>
+                                        </button>
+                                    </div>
+                                </div>
                                 <div>
                                     <div class="flex items-center justify-between mb-1">
                                         <span class="text-[10px] font-semibold text-slate-600">Шаг углов (Ручная)</span>
@@ -455,7 +568,7 @@
                     <div class="bg-slate-700 text-white px-3 py-2 flex items-center justify-between gap-2">
                         <div class="min-w-0">
                             <h3 class="text-xs sm:text-sm font-bold truncate">РУЧНАЯ поклейка</h3>
-                            <p class="text-[10px] text-slate-200 truncate">Поворот / нестинг: <span id="manualDimLabel" class="font-mono-num font-semibold">60 × 40 мм</span></p>
+                            <p class="text-[10px] text-slate-200 truncate">Поворот / кучка: <span id="manualDimLabel" class="font-mono-num font-semibold">60 × 40 мм</span></p>
                         </div>
                         <button type="button" id="btnSelectManualOptimal" class="px-2 py-1 rounded-lg bg-white/15 hover:bg-white/25 text-[11px] font-semibold shrink-0 cursor-pointer">На чертёж</button>
                     </div>
@@ -526,6 +639,10 @@
                         <input id="chkMasterSync" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-emerald-600 cursor-pointer shrink-0">
                         <span class="text-[11px] font-bold text-emerald-900">🔗 Мастер-набор (синхрон.)</span>
                     </label>
+                    <label id="trimOverflowToggleWrap" class="hidden inline-flex items-center gap-1.5 cursor-pointer select-none bg-rose-50 border border-rose-200 px-2 py-1 rounded-lg" title="Автоматически убирать правые колонки комплектов, которые при повороте перестали помещаться в раппорт цилиндра">
+                        <input id="chkTrimOverflow" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-rose-600 cursor-pointer shrink-0">
+                        <span class="text-[11px] font-bold text-rose-900">✂️ Отсекать выходящие за цилиндр</span>
+                    </label>
                     <span id="collisionBadge" class="hidden px-2 py-0.5 rounded-lg bg-rose-100 border border-rose-300 text-rose-700 text-[11px] font-bold">⚠ Пересечение / выход за раппорт</span>
                 </div>
 
@@ -547,6 +664,10 @@
                     <div class="flex flex-wrap items-center gap-1.5 w-full min-w-0">
                         <button id="btnUndoFree" type="button" disabled class="px-2.5 py-1.5 rounded-lg bg-slate-700 hover:bg-slate-800 disabled:bg-slate-200 disabled:text-slate-400 text-white text-[11px] sm:text-xs font-bold cursor-pointer disabled:cursor-not-allowed transition" title="Отменить последнее действие (Ctrl+Z)">↶ Отменить</button>
                         <button id="btnFlipSelected" type="button" class="px-2.5 py-1.5 rounded-lg bg-violet-600 hover:bg-violet-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">⇄ Отразить</button>
+                        <label class="inline-flex items-center gap-1.5 cursor-pointer select-none bg-indigo-50 border border-indigo-200 px-2 py-1 rounded-lg" title="При нажатии «Пересчитать нестинг» не крутить фигуры обратно, а сохранить их текущие углы и отражения">
+                            <input id="chkKeepAngleRenest" type="checkbox" checked class="w-3.5 h-3.5 rounded accent-indigo-600 cursor-pointer shrink-0">
+                            <span class="text-[11px] font-bold text-indigo-900">🔒 Сохранять угол</span>
+                        </label>
                         <button id="btnRenestFromFree" type="button" class="px-2.5 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer transition">🚀 Пересчитать нестинг</button>
                         <button id="btnSnapLeft" type="button" class="px-2.5 py-1.5 rounded-lg bg-sky-600 hover:bg-sky-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">🧲 Прижать влево</button>
                         <button id="btnDistributeEvenX" type="button" class="px-2.5 py-1.5 rounded-lg bg-amber-600 hover:bg-amber-700 text-white text-[11px] sm:text-xs font-bold cursor-pointer">↔ Равномерно по раппорту</button>
@@ -595,7 +716,7 @@
 
     <script>
         /* =========================================================================
-           1. ГЛОБАЛЬНЫЕ КОНСТАНТЫ И СОСТОЯНИЯ 3 НЕЗАВИСИМЫХ МОДУЛЕЙ
+           1. ГЛОБАЛЬНЫЕ КОНСТАНТЫ И СОСТОЯНИЯ 4 НЕЗАВИСИМЫХ ВКЛАДОК
            ========================================================================= */
         const $ = id => document.getElementById(id);
         const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
@@ -612,16 +733,27 @@
         ];
         const SHAPE_COLORS = ['#10b981', '#0ea5e9', '#f59e0b', '#8b5cf6', '#ec4899', '#14b8a6'];
         const RECT_NORM_POLY = [{ x: -0.5, y: -0.5 }, { x: 0.5, y: -0.5 }, { x: 0.5, y: 0.5 }, { x: -0.5, y: 0.5 }];
-        const STORAGE_KEY = 'flexo_3modules_v3';
+        const STORAGE_KEY = 'flexo_4tabs_v3';
 
         let state = {
             tab: 'rect', orderName: 'НАЗВАНИЕ', minGap: 2, globalStreams: 3, streamGap: 3,
-            magnetOnRotate: true, autoCylinder: true, masterSync: true
+            magnetOnRotate: true, autoCylinder: true, masterSync: true, keepAngleOnRenest: true, trimOverflowInFree: true
         };
 
         let rectState = {
             width: 40, height: 60, autoStreams: 3, manualStreams: 3, selectedMode: 'auto',
             selectedCylinderId: null, freeMove: false, freeItems: [], selectedFreeUid: null, freeHistory: []
+        };
+
+        let comboShapes = [
+            { id: 'crect_1', name: 'Этикетка A', color: SHAPE_COLORS[0], widthMm: 60, heightMm: 80, qtyInSet: 1, rotLock: 'auto', normPoly: RECT_NORM_POLY.map(p => ({ ...p })) },
+            { id: 'crect_2', name: 'Этикетка B', color: SHAPE_COLORS[1], widthMm: 35, heightMm: 60, qtyInSet: 1, rotLock: 'auto', normPoly: RECT_NORM_POLY.map(p => ({ ...p })) }
+        ];
+        let comboAutoNest = null, comboManualNest = null, comboFreeItems = [];
+        let comboState = {
+            autoStreams: 1, manualStreams: 1, selectedMode: 'auto', selectedCylinderId: null,
+            packShape: 'auto_cluster', nestStrategy: 'free_rot', evenSpread: true, angleStep: 90, targetSets: 0, summary: '',
+            freeMove: false, selectedFreeUid: null, freeHistory: []
         };
 
         let svgShapes = [], svgAutoNest = null, svgManualNest = null, svgFreeItems = [];
@@ -634,15 +766,22 @@
         let photoShapes = [], photoAutoNest = null, photoManualNest = null, photoFreeItems = [];
         let photoState = {
             cvLoading: false, cvReady: false, selectedIdx: 0, lastBaseCanvas: null, strokeColor: '#ff007f',
-            detectMode: 'dark', multiMode: 'module', activeSeparateIdx: 0, autoStreams: 1, manualStreams: 1,
-            selectedMode: 'auto', selectedCylinderId: null, angleStep: 15, pairValet: true,
-            targetSets: 0, summary: '', freeMove: false, selectedFreeUid: null, freeHistory: []
+            detectMode: 'dark', nestStrategy: 'free_rot', multiMode: 'module', activeSeparateIdx: 0,
+            autoStreams: 1, manualStreams: 1, selectedMode: 'auto', selectedCylinderId: null,
+            angleStep: 15, pairValet: true, targetSets: 0, summary: '',
+            freeMove: false, selectedFreeUid: null, freeHistory: []
         };
 
         let nextUid = 1, isNestRunning = false;
         let lastBlueprintMeta = { webX: 105, webY: 64, webW: 700, webH: 400, scale: 2, rapportMm: 247.65, matWidthMm: 197 };
 
         function getActiveMod() {
+            if (state.tab === 'combo_rect') return {
+                key: 'combo_rect', cfg: comboState,
+                getFreeItems: () => comboFreeItems, setFreeItems: a => { comboFreeItems = a; },
+                getAutoNest: () => comboAutoNest, setAutoNest: r => { comboAutoNest = r; },
+                getManualNest: () => comboManualNest, setManualNest: r => { comboManualNest = r; }
+            };
             if (state.tab === 'svg') return {
                 key: 'svg', cfg: svgState,
                 getFreeItems: () => svgFreeItems, setFreeItems: a => { svgFreeItems = a; },
@@ -665,14 +804,15 @@
 
         window.switchMainTab = function(tabName) {
             try {
-                state.tab = (tabName === 'svg' || tabName === 'photo') ? tabName : 'rect';
+                state.tab = ['rect', 'combo_rect', 'svg', 'photo'].includes(tabName) ? tabName : 'rect';
                 [
-                    { k: 'rect', b: $('tabRect'), p: $('panelRect') },
-                    { k: 'svg',  b: $('tabSvg'),  p: $('panelSvg')  },
-                    { k: 'photo',b: $('tabPhoto'),p: $('panelPhoto')}
+                    { k: 'rect',       b: $('tabRect'),      p: $('panelRect')      },
+                    { k: 'combo_rect', b: $('tabComboRect'), p: $('panelComboRect') },
+                    { k: 'svg',        b: $('tabSvg'),       p: $('panelSvg')       },
+                    { k: 'photo',      b: $('tabPhoto'),     p: $('panelPhoto')     }
                 ].forEach(t => {
                     const act = state.tab === t.k;
-                    if (t.b) t.b.className = `py-2 px-1.5 rounded-lg text-[11px] sm:text-xs font-bold transition cursor-pointer flex items-center justify-center gap-1.5 truncate ${act ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'}`;
+                    if (t.b) t.b.className = `py-2 px-1.5 rounded-lg text-[11px] font-bold transition cursor-pointer flex items-center justify-center gap-1 truncate ${act ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-500 hover:text-slate-800'}`;
                     if (t.p) t.p.classList.toggle('hidden', !act);
                 });
                 const mod = getActiveMod();
@@ -680,6 +820,7 @@
                 if ($('chkFreeMove')) $('chkFreeMove').checked = !!mod.cfg.freeMove;
                 if ($('autoStreams')) $('autoStreams').value = mod.cfg.autoStreams;
                 if ($('manualStreams')) $('manualStreams').value = mod.cfg.manualStreams;
+                if (state.tab === 'combo_rect') renderComboRectList();
                 if (state.tab === 'svg') renderSvgShapesList();
                 if (state.tab === 'photo') ensureOpenCvLoaded();
                 updateAll();
@@ -711,7 +852,9 @@
             try {
                 localStorage.setItem(STORAGE_KEY, JSON.stringify({
                     orderName: state.orderName, minGap: state.minGap, globalStreams: state.globalStreams, streamGap: state.streamGap,
-                    width: rectState.width, height: rectState.height, autoStreams: rectState.autoStreams, manualStreams: rectState.manualStreams
+                    width: rectState.width, height: rectState.height, autoStreams: rectState.autoStreams, manualStreams: rectState.manualStreams,
+                    comboPackShape: comboState.packShape, comboNestStrategy: comboState.nestStrategy,
+                    comboShapes: comboShapes.map(s => ({ id: s.id, name: s.name, widthMm: s.widthMm, heightMm: s.heightMm, qtyInSet: s.qtyInSet, rotLock: s.rotLock || 'auto' }))
                 }));
             } catch (e) {}
         }
@@ -729,6 +872,20 @@
                 if (isFinite(p.height)) rectState.height = p.height;
                 if (isFinite(p.autoStreams)) rectState.autoStreams = p.autoStreams;
                 if (isFinite(p.manualStreams)) rectState.manualStreams = p.manualStreams;
+                if (['auto_cluster', 'stack_col', 'stack_row'].includes(p.comboPackShape)) comboState.packShape = p.comboPackShape;
+                if (['free_rot', 'no_rot', 'valet'].includes(p.comboNestStrategy)) comboState.nestStrategy = p.comboNestStrategy;
+                if (Array.isArray(p.comboShapes) && p.comboShapes.length) {
+                    comboShapes = p.comboShapes.map((s, idx) => ({
+                        id: s.id || `crect_${idx + 1}`,
+                        name: s.name || `Этикетка ${String.fromCharCode(65 + idx)}`,
+                        color: SHAPE_COLORS[idx % SHAPE_COLORS.length],
+                        widthMm: Math.max(2, parseFloat(s.widthMm) || 50),
+                        heightMm: Math.max(2, parseFloat(s.heightMm) || 50),
+                        qtyInSet: Math.max(0, parseInt(s.qtyInSet, 10) || 0),
+                        rotLock: ['auto', '0', '90'].includes(s.rotLock) ? s.rotLock : 'auto',
+                        normPoly: RECT_NORM_POLY.map(pt => ({ ...pt }))
+                    }));
+                }
             } catch (e) {}
         }
 
@@ -741,6 +898,42 @@
                 btn.className = isAct
                     ? `${prefix}-angle-btn py-1.5 px-1 rounded-lg border-2 border-indigo-600 bg-indigo-600 text-white text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition shadow-2xs`
                     : `${prefix}-angle-btn py-1.5 px-1 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[11px] font-mono-num font-bold flex flex-col items-center gap-0.5 cursor-pointer transition`;
+            });
+        }
+
+        function syncPackShapeUI(shapeVal) {
+            const hints = {
+                auto_cluster: '2 сверху / 1 снизу + повороты',
+                stack_col: 'Строго в столбик (одна над другой)',
+                stack_row: 'Строго в один ряд по длине'
+            };
+            const hintEl = $('comboPackShapeHint');
+            if (hintEl) hintEl.textContent = hints[shapeVal] || 'Авто-кучка';
+            document.querySelectorAll('.combo-pshape-btn').forEach(btn => {
+                const isAct = btn.dataset.pshape === shapeVal;
+                btn.className = isAct
+                    ? 'combo-pshape-btn py-1.5 px-1.5 rounded-lg border-2 border-indigo-600 bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs'
+                    : 'combo-pshape-btn py-1.5 px-1.5 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition';
+            });
+        }
+
+        function syncNestStrategyUI(prefix, modeVal) {
+            const hints = prefix === 'combo' ? {
+                free_rot: 'Каждую 0°/90° индивидуально',
+                no_rot: 'Без поворота (0°)',
+                valet: 'Индив. 0°/90° + разворот блока'
+            } : {
+                free_rot: 'С поворотами + плотный',
+                no_rot: 'Без поворота (0°)',
+                valet: 'Валетом (180°) + повороты'
+            };
+            const hintEl = $(`${prefix}NestStrategyHint`);
+            if (hintEl) hintEl.textContent = hints[modeVal] || 'С поворотами';
+            document.querySelectorAll(`.${prefix}-nmode-btn`).forEach(btn => {
+                const isAct = btn.dataset.nmode === modeVal;
+                btn.className = isAct
+                    ? `${prefix}-nmode-btn py-1.5 px-1.5 rounded-lg border-2 border-indigo-600 bg-indigo-600 text-white text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition shadow-2xs`
+                    : `${prefix}-nmode-btn py-1.5 px-1.5 rounded-lg border border-slate-300 bg-white hover:border-indigo-400 text-slate-700 text-[10px] font-bold flex items-center justify-center gap-1 cursor-pointer transition`;
             });
         }
 
@@ -892,8 +1085,303 @@
         }
 
         /* =========================================================================
-           3. СБОРКА МОДУЛЯ ДЛЯ АВТОМАТ (0°) И ГЛУБОКИЙ НЕСТИНГ ДЛЯ РУЧНОЙ
+           3. СБОРКА МОДУЛЕЙ ДЛЯ СБОРНОГО НАБОРА ПРЯМОУГОЛЬНИКОВ (УМНАЯ КУЧКА) И SVG/ФОТО
            ========================================================================= */
+        function getActiveComboShapes() {
+            return comboShapes.filter(s => s.widthMm > 0 && s.heightMm > 0 && (s.qtyInSet || 0) > 0);
+        }
+
+        function packRectsIntoCluster(rects, minGap, packShape) {
+            const n = rects.length;
+            if (!n) return [];
+            const candidates = [];
+
+            // 1. Строго в столбик (одна над другой)
+            if (packShape === 'stack_col' || packShape === 'auto_cluster') {
+                const orders = [
+                    [...rects].sort((a, b) => (b.w - a.w) || (b.h - a.h)),
+                    [...rects].sort((a, b) => (b.h - a.h) || (b.w - a.w))
+                ];
+                for (const ord of orders) {
+                    let curY = 0, maxW = 0;
+                    const placed = ord.map(r => {
+                        const item = { ...r, x: 0, y: curY };
+                        curY += r.h + minGap;
+                        if (r.w > maxW) maxW = r.w;
+                        return item;
+                    });
+                    candidates.push({ modW: maxW, modH: Math.max(1, curY - minGap), placed });
+                }
+            }
+
+            // 2. Строго в один ряд (одна за другой)
+            if (packShape === 'stack_row' || packShape === 'auto_cluster') {
+                const orders = [
+                    [...rects].sort((a, b) => (b.h - a.h) || (b.w - a.w)),
+                    [...rects].sort((a, b) => (b.w - a.w) || (b.h - a.h))
+                ];
+                for (const ord of orders) {
+                    let curX = 0, maxH = 0;
+                    const placed = ord.map(r => {
+                        const item = { ...r, x: curX, y: 0 };
+                        curX += r.w + minGap;
+                        if (r.h > maxH) maxH = r.h;
+                        return item;
+                    });
+                    candidates.push({ modW: Math.max(1, curX - minGap), modH: maxH, placed });
+                }
+            }
+
+            // 3. Многополочная кучка (позволяет 2 сверху + 1 снизу, 1 сверху + 2 снизу, столбики и карманы)
+            if (packShape === 'auto_cluster') {
+                const sumW = rects.reduce((s, r) => s + r.w, 0) + minGap * (n - 1);
+                const sumH = rects.reduce((s, r) => s + r.h, 0) + minGap * (n - 1);
+                const maxW = Math.max(...rects.map(r => r.w));
+                const maxH = Math.max(...rects.map(r => r.h));
+
+                const widthLimits = new Set([maxW]);
+                for (let i = 0; i < n; i++) {
+                    for (let j = i + 1; j < n; j++) {
+                        widthLimits.add(rects[i].w + minGap + rects[j].w);
+                    }
+                }
+                for (let k = 1; k <= 5; k++) {
+                    widthLimits.add(maxW + ((sumW - maxW) * k) / 5);
+                }
+
+                const sortOrders = [
+                    [...rects].sort((a, b) => (b.h - a.h) || (b.w - a.w)),
+                    [...rects].sort((a, b) => (b.w - a.w) || (b.h - a.h)),
+                    [...rects].sort((a, b) => (b.w * b.h) - (a.w * a.h))
+                ];
+
+                // Горизонтальные полки (ряды друг под другом -> легко даёт 2 сверху, 1 снизу и наоборот)
+                for (const limitW of widthLimits) {
+                    if (limitW < maxW - 1e-6) continue;
+                    for (const ord of sortOrders) {
+                        const shelves = [];
+                        let ok = true;
+                        for (const r of ord) {
+                            if (r.w > limitW + 1e-6) { ok = false; break; }
+                            let targetShelf = null;
+                            for (const sh of shelves) {
+                                const needX = sh.curX === 0 ? r.w : (sh.curX + minGap + r.w);
+                                if (needX <= limitW + 1e-6 && r.h <= sh.h + 1e-6) {
+                                    targetShelf = sh;
+                                    break;
+                                }
+                            }
+                            if (!targetShelf) {
+                                for (const sh of shelves) {
+                                    const needX = sh.curX === 0 ? r.w : (sh.curX + minGap + r.w);
+                                    if (needX <= limitW + 1e-6) {
+                                        targetShelf = sh;
+                                        break;
+                                    }
+                                }
+                            }
+                            if (targetShelf) {
+                                const x = targetShelf.curX === 0 ? 0 : targetShelf.curX + minGap;
+                                targetShelf.items.push({ ...r, x, relY: 0 });
+                                targetShelf.curX = x + r.w;
+                                targetShelf.h = Math.max(targetShelf.h, r.h);
+                            } else {
+                                shelves.push({ curX: r.w, h: r.h, items: [{ ...r, x: 0, relY: 0 }] });
+                            }
+                        }
+                        if (!ok) continue;
+                        let curY = 0;
+                        const placed = [];
+                        for (const sh of shelves) {
+                            for (const it of sh.items) {
+                                placed.push({ ...it, y: curY + it.relY });
+                            }
+                            curY += sh.h + minGap;
+                        }
+                        const modW = Math.max(...placed.map(p => p.x + p.w));
+                        const modH = Math.max(1, curY - minGap);
+                        candidates.push({ modW, modH, placed });
+                    }
+                }
+
+                // Вертикальные колонки (рядом со стоящей этикеткой кладутся 2 друг под друга)
+                const heightLimits = new Set([maxH]);
+                for (let i = 0; i < n; i++) {
+                    for (let j = i + 1; j < n; j++) {
+                        heightLimits.add(rects[i].h + minGap + rects[j].h);
+                    }
+                }
+                for (let k = 1; k <= 5; k++) {
+                    heightLimits.add(maxH + ((sumH - maxH) * k) / 5);
+                }
+
+                for (const limitH of heightLimits) {
+                    if (limitH < maxH - 1e-6) continue;
+                    for (const ord of sortOrders) {
+                        const cols = [];
+                        let ok = true;
+                        for (const r of ord) {
+                            if (r.h > limitH + 1e-6) { ok = false; break; }
+                            let targetCol = null;
+                            for (const col of cols) {
+                                const needY = col.curY === 0 ? r.h : (col.curY + minGap + r.h);
+                                if (needY <= limitH + 1e-6 && r.w <= col.w + 1e-6) {
+                                    targetCol = col;
+                                    break;
+                                }
+                            }
+                            if (!targetCol) {
+                                for (const col of cols) {
+                                    const needY = col.curY === 0 ? r.h : (col.curY + minGap + r.h);
+                                    if (needY <= limitH + 1e-6) {
+                                        targetCol = col;
+                                        break;
+                                    }
+                                }
+                            }
+                            if (targetCol) {
+                                const y = targetCol.curY === 0 ? 0 : targetCol.curY + minGap;
+                                targetCol.items.push({ ...r, relX: 0, y });
+                                targetCol.curY = y + r.h;
+                                targetCol.w = Math.max(targetCol.w, r.w);
+                            } else {
+                                cols.push({ curY: r.h, w: r.w, items: [{ ...r, relX: 0, y: 0 }] });
+                            }
+                        }
+                        if (!ok) continue;
+                        let curX = 0;
+                        const placed = [];
+                        for (const col of cols) {
+                            for (const it of col.items) {
+                                placed.push({ ...it, x: curX + it.relX });
+                            }
+                            curX += col.w + minGap;
+                        }
+                        const modW = Math.max(1, curX - minGap);
+                        const modH = Math.max(...placed.map(p => p.y + p.h));
+                        candidates.push({ modW, modH, placed });
+                    }
+                }
+            }
+
+            return candidates;
+        }
+
+        function buildComboRectModule(activeShapes, minGap, opts = {}) {
+            if (!activeShapes.length) return null;
+            // Совместимость со старым вызовом boolean
+            if (typeof opts === 'boolean') {
+                opts = { allowIndividualRot: opts, packShape: 'auto_cluster', rotateBlock90: opts, streams: 1, streamGap: 3 };
+            }
+            const allowIndividualRot = opts.allowIndividualRot !== false;
+            const packShape = opts.packShape || 'auto_cluster';
+            const rotateBlock90 = !!opts.rotateBlock90;
+            const streams = Math.max(1, opts.streams || 1);
+            const streamGap = Math.max(0, isFinite(opts.streamGap) ? opts.streamGap : 3);
+            const targetSets = opts.targetSets || 0;
+
+            const expanded = [];
+            activeShapes.forEach(sh => {
+                const cnt = Math.max(0, Math.round(sh.qtyInSet || 0));
+                for (let q = 0; q < cnt; q++) {
+                    expanded.push({ shape: sh, lock: sh.rotLock || 'auto' });
+                }
+            });
+            if (!expanded.length) return null;
+
+            const totalArea = expanded.reduce((acc, e) => acc + e.shape.widthMm * e.shape.heightMm, 0);
+
+            // Определяем, какие экземпляры можно крутить независимо (до 9 штук = 512 комбинаций, < 3 мс)
+            const freeIndices = [];
+            expanded.forEach((e, idx) => {
+                if (e.lock === 'auto' && allowIndividualRot) freeIndices.push(idx);
+            });
+
+            const maxCombos = freeIndices.length <= 9 ? (1 << freeIndices.length) : 64;
+            let bestEval = null;
+
+            const evaluateLayout = (modW, modH, placedItems) => {
+                const pitchX = modW + minGap;
+                const matW = (modH * streams) + (streamGap * (streams - 1)) + 11;
+                const boxArea = modW * modH;
+                const compactness = totalArea / Math.max(1, boxArea);
+
+                let bestCylScore = -1e9;
+                for (const cyl of CYLINDERS) {
+                    const dist = computeEvenCylinderDistribution(cyl.rapport, modW, pitchX, minGap);
+                    if (dist.countLen <= 0) continue;
+                    const totalSets = dist.countLen * streams;
+                    const fillPct = ((dist.countLen * streams * totalArea) / (cyl.rapport * matW)) * 100;
+                    const setsBonus = (targetSets > 0 && totalSets >= targetSets) ? 2500 : 0;
+                    // Главный приоритет: высокий процент заполнения полотна (минимум отходов и узкая ширина), компактность кучки и больше комплектов
+                    const sc = setsBonus + fillPct * 120 + compactness * 45 - matW * 0.25 + dist.countLen * 2;
+                    if (sc > bestCylScore) bestCylScore = sc;
+                }
+                // Если модуль длиннее самого большого цилиндра, оцениваем по минимальной площади и ширине
+                if (bestCylScore <= -1e8) {
+                    bestCylScore = compactness * 100 - matW * 2 - modW;
+                }
+                if (!bestEval || bestCylScore > bestEval.score) {
+                    bestEval = { score: bestCylScore, modW, modH, pitchX, placed: placedItems };
+                }
+            };
+
+            for (let mask = 0; mask < maxCombos; mask++) {
+                const rects = expanded.map((e, idx) => {
+                    let rot90 = false;
+                    if (e.lock === '90') rot90 = true;
+                    else if (e.lock === '0') rot90 = false;
+                    else if (allowIndividualRot) {
+                        const fPos = freeIndices.indexOf(idx);
+                        if (fPos >= 0) {
+                            rot90 = freeIndices.length <= 9 ? Boolean((mask >> fPos) & 1) : ((mask + fPos) % 2 === 1);
+                        }
+                    }
+                    return {
+                        shape: e.shape,
+                        w: rot90 ? e.shape.heightMm : e.shape.widthMm,
+                        h: rot90 ? e.shape.widthMm : e.shape.heightMm,
+                        rotDeg: rot90 ? 90 : 0
+                    };
+                });
+
+                const packCandidates = packRectsIntoCluster(rects, minGap, packShape);
+                for (const cand of packCandidates) {
+                    evaluateLayout(cand.modW, cand.modH, cand.placed);
+
+                    // Если разрешён поворот собранного блока целиком — проверяем и его (кроме строгого режима "Одна над другой")
+                    if (rotateBlock90 && packShape !== 'stack_col' && packShape !== 'stack_row') {
+                        const rotPlaced = cand.placed.map(p => ({
+                            shape: p.shape,
+                            x: cand.modH - (p.y + p.h),
+                            y: p.x,
+                            w: p.h,
+                            h: p.w,
+                            rotDeg: (p.rotDeg + 90) % 180
+                        }));
+                        evaluateLayout(cand.modH, cand.modW, rotPlaced);
+                    }
+                }
+            }
+
+            if (!bestEval) return null;
+
+            const items = bestEval.placed.map(p => ({
+                shapeId: p.shape.id, name: p.shape.name, color: p.shape.color,
+                cxMm: p.x + p.w / 2, cyMm: p.y + p.h / 2, wMm: p.shape.widthMm, hMm: p.shape.heightMm,
+                rotDeg: p.rotDeg, isFlipped: false, normPoly: RECT_NORM_POLY.map(pt => ({ ...pt }))
+            }));
+
+            return {
+                widthMm: bestEval.modW,
+                heightMm: bestEval.modH,
+                pitchXMm: bestEval.pitchX,
+                setsPerUnit: 1,
+                labelAreaMm2: totalArea,
+                items
+            };
+        }
+
         function buildAutoZeroModule(activeShapes, minGap, isSingle, sepIdx, useBBox = false) {
             if (!activeShapes.length) return null;
             if (isSingle) {
@@ -927,8 +1415,10 @@
             return { widthMm: modW, heightMm: modH, pitchXMm: useBBox ? (modW + minGap) : computeModuleContourPitchX(placed, modW, minGap), setsPerUnit: 1, labelAreaMm2: totalArea, items: placed };
         }
 
-        async function runSingleShapeDeepNest(shape, minGap, angleStep, tryPairValet, useBBox, onProg) {
-            const angles = angleStep === 90 ? [0, 90] : Array.from({ length: Math.ceil(360 / angleStep) }, (_, i) => i * angleStep);
+        async function runSingleShapeDeepNest(shape, minGap, angleStep, tryPairValet, useBBox, onProg, lockedAngleDeg = null) {
+            const angles = (lockedAngleDeg !== null && isFinite(lockedAngleDeg))
+                ? [lockedAngleDeg]
+                : (angleStep === 90 ? [0, 90] : Array.from({ length: Math.ceil(360 / angleStep) }, (_, i) => i * angleStep));
             let best = null;
             const area1 = polyArea(getWorldPoly({ cxMm: 0, cyMm: 0, wMm: shape.widthMm, hMm: shape.heightMm, rotDeg: 0, normPoly: shape.normPoly }));
 
@@ -965,29 +1455,24 @@
                 evalCandidate([n1], 1);
 
                 if (tryPairValet) {
-                    const pairConfigs = [
-                        { rot2: (ang + 180) % 360, flip2: !!shape.isFlipped },
-                        { rot2: (180 - ang + 360) % 360, flip2: !shape.isFlipped }
-                    ];
+                    const pairConfigs = (lockedAngleDeg !== null && isFinite(lockedAngleDeg))
+                        ? [{ rot2: ang, flip2: !!shape.isFlipped }, { rot2: (ang + 180) % 360, flip2: !!shape.isFlipped }]
+                        : [
+                            { rot2: (ang + 180) % 360, flip2: !!shape.isFlipped },
+                            { rot2: (180 - ang + 360) % 360, flip2: !!shape.isFlipped }
+                        ];
                     const baseNorm = shape.normPoly.map(p => ({ x: p.x, y: p.y }));
-                    const flipNorm = shape.normPoly.map(p => ({ x: -p.x, y: p.y })).reverse();
 
                     for (const cfg of pairConfigs) {
                         const it2B = {
                             ...it1,
                             rotDeg: cfg.rot2,
                             isFlipped: cfg.flip2,
-                            normPoly: cfg.flip2 === !!shape.isFlipped ? baseNorm : flipNorm
+                            normPoly: baseNorm
                         };
                         const poly2B = getWorldPoly(it2B), b2B = getPolyBounds(poly2B);
                         const poly1N = getWorldPoly(n1), b1N = getPolyBounds(poly1N);
-                        const yShifts = [
-                            0,
-                            (b1.height - b2B.height) * 0.25,
-                            (b1.height - b2B.height) * 0.5,
-                            (b1.height - b2B.height) * 0.75,
-                            b1.height - b2B.height
-                        ];
+                        const yShifts = [0, (b1.height - b2B.height) * 0.25, (b1.height - b2B.height) * 0.5, (b1.height - b2B.height) * 0.75, b1.height - b2B.height];
                         for (const yOff of yShifts) {
                             const startCx = b1N.maxX + minGap - b2B.minX;
                             const minCx = -b2B.minX - b2B.width * 0.35;
@@ -1012,13 +1497,27 @@
             return best;
         }
 
-        async function runMultiShapeDeepNest(activeShapes, minGap, angleStep, onProg) {
+        async function runMultiShapeDeepNest(activeShapes, minGap, angleStep, onProg, strategy = 'free_rot') {
             const parts = [];
-            activeShapes.forEach(sh => { for (let i = 0; i < Math.max(0, Math.round(sh.qtyInSet || 0)); i++) parts.push({ shape: sh, area: sh.widthMm * sh.heightMm }); });
+            activeShapes.forEach(sh => {
+                for (let i = 0; i < Math.max(0, Math.round(sh.qtyInSet || 0)); i++) {
+                    parts.push({ shape: sh, area: sh.widthMm * sh.heightMm });
+                }
+            });
             parts.sort((a, b) => b.area - a.area);
             if (!parts.length) return null;
 
-            const cell = 1.0, angles = angleStep === 90 ? [0, 90, 180, 270] : Array.from({ length: Math.ceil(360 / angleStep) }, (_, i) => i * angleStep);
+            const cell = 1.0;
+            let angles;
+            if (strategy === 'no_rot') {
+                angles = [0];
+            } else if (strategy === 'valet') {
+                const baseAngs = angleStep === 90 ? [0, 90] : Array.from({ length: Math.ceil(360 / angleStep) }, (_, i) => i * angleStep);
+                angles = Array.from(new Set([...baseAngs, ...baseAngs.map(a => (a + 180) % 360)]));
+            } else {
+                angles = angleStep === 90 ? [0, 90, 180, 270] : Array.from({ length: Math.ceil(360 / angleStep) }, (_, i) => i * angleStep);
+            }
+
             const rast = (sh, rotDeg, padMm) => {
                 const poly = getWorldPoly({ cxMm: 0, cyMm: 0, wMm: sh.widthMm, hMm: sh.heightMm, rotDeg, normPoly: sh.normPoly });
                 const b = getPolyBounds(poly), pad = Math.ceil(padMm / cell) + 2;
@@ -1034,64 +1533,143 @@
                 return { w, h, pad, b, pts };
             };
 
-            const gridW = 360, gridH = 260, board = new Uint8Array(gridW * gridH), placed = [];
-            let curMaxX = 0, curMaxY = 0;
+            const packWithOrder = async (orderedParts, reportBase) => {
+                const gridW = 360, gridH = 260, board = new Uint8Array(gridW * gridH), placed = [];
+                let curMaxX = 0, curMaxY = 0;
 
-            for (let pIdx = 0; pIdx < parts.length; pIdx++) {
-                const part = parts[pIdx], testAngs = pIdx === 0 ? [0, 90] : angles;
-                let best = null;
-                for (let aIdx = 0; aIdx < testAngs.length; aIdx++) {
-                    const ang = testAngs[aIdx];
-                    if (aIdx % 3 === 0 && typeof onProg === 'function') { onProg(`Укладка «${part.shape.name}» (${ang}°)...`, ((pIdx + aIdx / testAngs.length) / parts.length) * 80); await yieldFrame(); }
-                    const r = rast(part.shape, ang, minGap / 2);
-                    const maxX = Math.min(gridW - r.w - 1, Math.max(24, curMaxX + r.w + 4)), maxY = Math.min(gridH - r.h - 1, Math.max(24, curMaxY + r.h + 4));
-                    const st = pIdx === 0 ? 1 : 2;
-                    for (let y = 0; y <= maxY; y += st) {
-                        for (let x = 0; x <= maxX; x += st) {
-                            let ok = true;
-                            for (let k = 0; k < r.pts.length; k++) if (board[(y + r.pts[k][1]) * gridW + (x + r.pts[k][0])]) { ok = false; break; }
-                            if (!ok) continue;
-                            const nX = Math.max(curMaxX, x + r.w), nY = Math.max(curMaxY, y + r.h);
-                            const sc = nY * 100000 + (nX * nY) * 10 + nX * 500 + y * 5 + x;
-                            if (!best || sc < best.sc) best = { x, y, ang, r, sc };
+                for (let pIdx = 0; pIdx < orderedParts.length; pIdx++) {
+                    const part = orderedParts[pIdx];
+                    const testAngs = strategy === 'no_rot' ? [0] : angles;
+                    let best = null;
+                    for (let aIdx = 0; aIdx < testAngs.length; aIdx++) {
+                        const ang = testAngs[aIdx];
+                        if (aIdx % 4 === 0 && typeof onProg === 'function') {
+                            onProg(`Укладка «${part.shape.name}» (${ang}°)...`, reportBase + ((pIdx + aIdx / testAngs.length) / orderedParts.length) * 38);
+                            await yieldFrame();
+                        }
+                        const r = rast(part.shape, ang, minGap / 2);
+                        const maxX = Math.min(gridW - r.w - 1, Math.max(24, curMaxX + r.w + 4));
+                        const maxY = Math.min(gridH - r.h - 1, Math.max(24, curMaxY + r.h + 4));
+                        const st = 1;
+                        for (let y = 0; y <= maxY; y += st) {
+                            for (let x = 0; x <= maxX; x += st) {
+                                let ok = true;
+                                for (let k = 0; k < r.pts.length; k++) if (board[(y + r.pts[k][1]) * gridW + (x + r.pts[k][0])]) { ok = false; break; }
+                                if (!ok) continue;
+                                const nX = Math.max(curMaxX, x + r.w), nY = Math.max(curMaxY, y + r.h);
+                                const boxArea = nX * nY;
+                                const sc = strategy === 'no_rot'
+                                    ? (nX * 100000 + boxArea * 12 + nY * 400 + x * 5 + y)
+                                    : (boxArea * 40 + nY * 900 + nX * 700 + y * 5 + x);
+                                if (!best || sc < best.sc) best = { x, y, ang, r, sc };
+                            }
                         }
                     }
+                    if (best) {
+                        for (let k = 0; k < best.r.pts.length; k++) board[(best.y + best.r.pts[k][1]) * gridW + (best.x + best.r.pts[k][0])] = 1;
+                        curMaxX = Math.max(curMaxX, best.x + best.r.w); curMaxY = Math.max(curMaxY, best.y + best.r.h);
+                        placed.push({
+                            uid: nextUid++, shapeId: part.shape.id, name: part.shape.name, color: part.shape.color,
+                            cxMm: (best.x + best.r.pad) * cell - best.r.b.minX,
+                            cyMm: (best.y + best.r.pad) * cell - best.r.b.minY,
+                            wMm: part.shape.widthMm, hMm: part.shape.heightMm,
+                            rotDeg: best.ang, isFlipped: !!part.shape.isFlipped,
+                            normPoly: part.shape.normPoly.map(p => ({ x: p.x, y: p.y }))
+                        });
+                    }
                 }
-                if (best) {
-                    for (let k = 0; k < best.r.pts.length; k++) board[(best.y + best.r.pts[k][1]) * gridW + (best.x + best.r.pts[k][0])] = 1;
-                    curMaxX = Math.max(curMaxX, best.x + best.r.w); curMaxY = Math.max(curMaxY, best.y + best.r.h);
-                    placed.push({ uid: nextUid++, shapeId: part.shape.id, name: part.shape.name, color: part.shape.color, cxMm: (best.x + best.r.pad) * cell - best.r.b.minX, cyMm: (best.y + best.r.pad) * cell - best.r.b.minY, wMm: part.shape.widthMm, hMm: part.shape.heightMm, rotDeg: best.ang, isFlipped: !!part.shape.isFlipped, normPoly: part.shape.normPoly.map(p => ({ x: p.x, y: p.y })) });
+                if (!placed.length) return null;
+
+                for (let i = 1; i < placed.length; i++) snapSelectedLeft(placed[i], placed.slice(0, i + 1), minGap, 400);
+
+                let mnX = Infinity, mnY = Infinity, mxX = -Infinity, mxY = -Infinity, totalArea = 0;
+                placed.forEach(it => {
+                    const p = getWorldPoly(it); totalArea += polyArea(p);
+                    const b = getPolyBounds(p);
+                    mnX = Math.min(mnX, b.minX); mnY = Math.min(mnY, b.minY); mxX = Math.max(mxX, b.maxX); mxY = Math.max(mxY, b.maxY);
+                });
+                placed.forEach(it => { it.cxMm -= mnX; it.cyMm -= mnY; });
+                const modW = Math.max(1, mxX - mnX), modH = Math.max(1, mxY - mnY);
+
+                const baseMod = {
+                    widthMm: modW, heightMm: modH,
+                    pitchXMm: computeModuleContourPitchX(placed, modW, minGap),
+                    setsPerUnit: 1, labelAreaMm2: totalArea, items: placed
+                };
+
+                // Проверяем также поворот собранного модуля целиком на 90° (если разрешены повороты)
+                if (strategy !== 'no_rot') {
+                    const rotItems = placed.map(it => ({
+                        ...it,
+                        cxMm: modH - it.cyMm,
+                        cyMm: it.cxMm,
+                        rotDeg: it.rotDeg + 90
+                    }));
+                    const rotMod = {
+                        widthMm: modH, heightMm: modW,
+                        pitchXMm: computeModuleContourPitchX(rotItems, modH, minGap),
+                        setsPerUnit: 1, labelAreaMm2: totalArea, items: rotItems
+                    };
+                    const scoreMod = m => {
+                        let s = 0;
+                        for (const cyl of CYLINDERS) {
+                            const d = computeEvenCylinderDistribution(cyl.rapport, m.widthMm, m.pitchXMm, minGap);
+                            const mw = m.heightMm + 11;
+                            s += d.countLen * 120 + (d.countLen > 0 ? ((d.countLen * totalArea) / (cyl.rapport * mw)) * 80 : 0);
+                        }
+                        return s - (m.heightMm + 11) * 1.5;
+                    };
+                    if (scoreMod(rotMod) > scoreMod(baseMod)) return rotMod;
                 }
-            }
-            if (!placed.length) return null;
+
+                return baseMod;
+            };
 
             if (typeof onProg === 'function') onProg('Точная полигональная доводка...', 88);
             await yieldFrame();
-            for (let i = 1; i < placed.length; i++) snapSelectedLeft(placed[i], placed.slice(0, i + 1), minGap, 400);
 
-            let mnX = Infinity, mnY = Infinity, mxX = -Infinity, mxY = -Infinity, totalArea = 0;
-            placed.forEach(it => {
-                const p = getWorldPoly(it); totalArea += polyArea(p);
-                const b = getPolyBounds(p);
-                mnX = Math.min(mnX, b.minX); mnY = Math.min(mnY, b.minY); mxX = Math.max(mxX, b.maxX); mxY = Math.max(mxY, b.maxY);
-            });
-            placed.forEach(it => { it.cxMm -= mnX; it.cyMm -= mnY; });
-            const modW = Math.max(1, mxX - mnX), modH = Math.max(1, mxY - mnY);
-            return { widthMm: modW, heightMm: modH, pitchXMm: computeModuleContourPitchX(placed, modW, minGap), setsPerUnit: 1, labelAreaMm2: totalArea, items: placed };
+            // Пробуем два порядка укладки: от крупного к мелкому и «вложение мелких в выемки крупных»
+            const orderA = [...parts].sort((a, b) => b.area - a.area);
+            const orderB = parts.length >= 3
+                ? [orderA[0], orderA[orderA.length - 1], ...orderA.slice(1, -1)]
+                : [...orderA].reverse();
+
+            const modA = await packWithOrder(orderA, 8);
+            const modB = await packWithOrder(orderB, 48);
+
+            const rateResult = m => {
+                if (!m) return -1e9;
+                let totalFit = 0, bestFill = 0;
+                for (const cyl of CYLINDERS) {
+                    const d = computeEvenCylinderDistribution(cyl.rapport, m.widthMm, m.pitchXMm, minGap);
+                    totalFit += d.countLen;
+                    if (d.countLen > 0) {
+                        const mw = m.heightMm + 11;
+                        const fill = ((d.countLen * m.labelAreaMm2) / (cyl.rapport * mw)) * 100;
+                        if (fill > bestFill) bestFill = fill;
+                    }
+                }
+                return totalFit * 100 + bestFill * 40 - (m.heightMm + 11) * 2;
+            };
+
+            return rateResult(modB) > rateResult(modA) ? modB : modA;
         }
 
         async function executeDeepNestForModule(targetKey) {
             if (isNestRunning) return;
-            const isSvg = targetKey === 'svg', cfg = isSvg ? svgState : photoState;
-            const activeShapes = isSvg ? getActiveSvgShapes() : getActivePhotoReadyShapes();
+            const isCombo = targetKey === 'combo_rect';
+            const isSvg = targetKey === 'svg';
+            const cfg = isCombo ? comboState : (isSvg ? svgState : photoState);
+            const activeShapes = isCombo ? getActiveComboShapes() : (isSvg ? getActiveSvgShapes() : getActivePhotoReadyShapes());
             if (!activeShapes.length) return showToast('Нет активных форм с размерами');
 
             isNestRunning = true;
-            const btn = $(isSvg ? 'btnRunSvgDeepNest' : 'btnRunPhotoDeepNest');
-            const pWrap = $(isSvg ? 'svgProgressWrap' : 'photoProgressWrap');
-            const pLabel = $(isSvg ? 'svgProgressLabel' : 'photoProgressLabel');
-            const pPct = $(isSvg ? 'svgProgressPct' : 'photoProgressPct');
-            const pBar = $(isSvg ? 'svgProgressBar' : 'photoProgressBar');
+            const prefix = isCombo ? 'combo' : (isSvg ? 'svg' : 'photo');
+            const btn = $(isCombo ? 'btnRunComboDeepNest' : (isSvg ? 'btnRunSvgDeepNest' : 'btnRunPhotoDeepNest'));
+            const pWrap = $(`${prefix}ProgressWrap`);
+            const pLabel = $(`${prefix}ProgressLabel`);
+            const pPct = $(`${prefix}ProgressPct`);
+            const pBar = $(`${prefix}ProgressBar`);
             const origHtml = btn ? btn.innerHTML : '';
             if (btn) { btn.disabled = true; btn.innerHTML = '⏳ Расчёт...'; }
 
@@ -1105,14 +1683,44 @@
             onProg('Сборка Автомат (0°)...', 5); await yieldFrame();
             try {
                 const minGap = Math.max(0, state.minGap);
-                const isSingle = (activeShapes.length === 1 && Math.round(activeShapes[0].qtyInSet) === 1) || (activeShapes.length >= 2 && cfg.multiMode === 'separate');
+                const isSingle = isCombo
+                    ? (activeShapes.length === 1 && Math.round(activeShapes[0].qtyInSet) === 1)
+                    : ((activeShapes.length === 1 && Math.round(activeShapes[0].qtyInSet) === 1) || (activeShapes.length >= 2 && cfg.multiMode === 'separate'));
+                const strategy = isSvg ? (cfg.pairValet ? 'valet' : 'free_rot') : (cfg.nestStrategy || 'free_rot');
+                const allowValet = isSvg ? cfg.pairValet : (cfg.nestStrategy === 'valet' || cfg.pairValet);
 
-                const autoRes = buildAutoZeroModule(activeShapes, minGap, isSingle, cfg.activeSeparateIdx);
-                const manualRes = isSingle
-                    ? await runSingleShapeDeepNest(activeShapes[Math.min(cfg.activeSeparateIdx, activeShapes.length - 1)], minGap, cfg.angleStep, cfg.pairValet, false, onProg)
-                    : await runMultiShapeDeepNest(activeShapes, minGap, cfg.angleStep, onProg);
+                const autoRes = isCombo
+                    ? buildComboRectModule(activeShapes, minGap, {
+                        allowIndividualRot: false,
+                        packShape: 'auto_cluster',
+                        rotateBlock90: false,
+                        streams: cfg.autoStreams,
+                        streamGap: state.streamGap,
+                        targetSets: cfg.targetSets
+                    })
+                    : buildAutoZeroModule(activeShapes, minGap, isSingle, cfg.activeSeparateIdx || 0);
 
-                if (isSvg) { svgAutoNest = autoRes; svgManualNest = manualRes; }
+                let manualRes;
+                if (isCombo) {
+                    onProg('Перебор ориентаций и форм кучки...', 45);
+                    await yieldFrame();
+                    const strat = cfg.nestStrategy || 'free_rot';
+                    manualRes = buildComboRectModule(activeShapes, minGap, {
+                        allowIndividualRot: strat !== 'no_rot',
+                        packShape: cfg.packShape || 'auto_cluster',
+                        rotateBlock90: strat === 'valet',
+                        streams: cfg.manualStreams,
+                        streamGap: state.streamGap,
+                        targetSets: cfg.targetSets
+                    });
+                } else {
+                    manualRes = isSingle
+                        ? await runSingleShapeDeepNest(activeShapes[Math.min(cfg.activeSeparateIdx || 0, activeShapes.length - 1)], minGap, strategy === 'no_rot' ? 360 : cfg.angleStep, allowValet, false, onProg)
+                        : await runMultiShapeDeepNest(activeShapes, minGap, cfg.angleStep, onProg, strategy);
+                }
+
+                if (isCombo) { comboAutoNest = autoRes; comboManualNest = manualRes; }
+                else if (isSvg) { svgAutoNest = autoRes; svgManualNest = manualRes; }
                 else { photoAutoNest = autoRes; photoManualNest = manualRes; }
 
                 cfg.freeMove = false;
@@ -1125,7 +1733,7 @@
                         const cl = dist.countLen;
                         return {
                             cyl, cl,
-                            totalSets: cl * manualRes.setsPerUnit * st,
+                            totalSets: cl * (manualRes.setsPerUnit || 1) * st,
                             realInterval: dist.realInterval,
                             fillPct: cl > 0 ? ((cl * st * manualRes.labelAreaMm2) / (cyl.rapport * matW)) * 100 : 0
                         };
@@ -1146,7 +1754,7 @@
                     const savedPct = manualRes.widthMm + minGap > 0 ? Math.max(0, (((manualRes.widthMm + minGap) - manualRes.pitchXMm) / (manualRes.widthMm + minGap)) * 100) : 0;
                     const fillTxt = chosen.cl > 0 ? ` • Зап. ${chosen.fillPct.toFixed(1)}%` : '';
                     cfg.summary = `Ручная: ${chosen.cyl.id} • ${chosen.totalSets} компл. • Ширина ${fmt(matW, 1)} мм${fillTxt}${savedPct >= 1 ? ` (−${savedPct.toFixed(0)}%)` : ''}`;
-                    const badge = $(isSvg ? 'svgDeepSummaryBadge' : 'photoDeepSummaryBadge');
+                    const badge = $(`${prefix}DeepSummaryBadge`);
                     if (badge) { badge.textContent = cfg.summary; badge.classList.remove('hidden'); }
                     showToast(`Готово: ${chosen.cyl.label} (${chosen.totalSets} компл., зап. ${chosen.fillPct.toFixed(1)}%)`);
                 }
@@ -1162,7 +1770,75 @@
         }
 
         /* =========================================================================
-           4. МОДУЛЬ 2: ИЗ SVG-ФАЙЛА
+           4. МОДУЛЬ 1B: СБОРНЫЙ ПРЯМОУГОЛЬНЫЙ НАБОР НА ОДНО КЛИШЕ
+           ========================================================================= */
+        function renderComboRectList() {
+            const listEl = $('comboRectList'), sumEl = $('comboSetSummary');
+            if (!listEl) return;
+            const totalInSet = comboShapes.reduce((a, s) => a + Math.max(0, parseInt(s.qtyInSet, 10) || 0), 0);
+            if (sumEl) sumEl.textContent = `Всего в 1 наборе: ${totalInSet} шт.`;
+
+            listEl.innerHTML = '';
+            comboShapes.forEach((sh, idx) => {
+                const q = Math.max(0, parseInt(sh.qtyInSet, 10) || 0), isExcl = q === 0;
+                const lock = sh.rotLock || 'auto';
+                const lockLabel = lock === 'auto' ? '↻ Авто' : (lock === '90' ? '↻ 90°' : '— 0°');
+                const lockCls = lock === 'auto'
+                    ? 'bg-indigo-50 border-indigo-300 text-indigo-800 hover:bg-indigo-100'
+                    : (lock === '90'
+                        ? 'bg-amber-100 border-amber-400 text-amber-900 hover:bg-amber-200'
+                        : 'bg-slate-100 border-slate-300 text-slate-700 hover:bg-slate-200');
+                const card = document.createElement('div');
+                card.className = `p-2.5 rounded-xl border ${isExcl ? 'bg-slate-50 border-slate-200 opacity-55' : 'bg-white border-slate-200 shadow-2xs'} space-y-2`;
+                card.innerHTML = `
+                    <div class="flex items-center gap-1.5">
+                        <span class="w-3.5 h-3.5 rounded-sm shrink-0 border border-black/15" style="background:${sh.color}"></span>
+                        <input type="text" value="${sh.name.replace(/"/g, '&quot;')}" data-idx="${idx}" class="c-sh-name flex-1 min-w-0 text-xs font-bold text-slate-800 bg-transparent border-b border-transparent focus:border-emerald-500 outline-none truncate">
+                        <button type="button" data-idx="${idx}" class="c-sh-rot px-2 py-0.5 rounded border text-[10px] font-mono-num font-bold cursor-pointer shrink-0 transition ${lockCls}" title="Ориентация в Ручной укладке: Авто (0°/90°) / Только 0° / Только 90°">${lockLabel}</button>
+                        <button type="button" data-idx="${idx}" class="c-sh-zero px-2 py-0.5 rounded bg-slate-100 hover:bg-rose-100 text-[10px] font-mono-num font-bold text-slate-600 cursor-pointer shrink-0">0</button>
+                        ${comboShapes.length > 1 ? `<button type="button" data-idx="${idx}" class="c-sh-del w-5 h-5 rounded hover:bg-rose-100 text-slate-400 hover:text-rose-600 text-xs font-bold shrink-0 cursor-pointer">✕</button>` : ''}
+                    </div>
+                    <div class="grid grid-cols-3 gap-2">
+                        <div><label class="block text-[10px] text-slate-500 font-semibold mb-0.5">Ширина (мм)</label><input type="number" step="0.1" min="2" value="${sh.widthMm}" data-idx="${idx}" class="c-sh-w w-full px-2 py-1 rounded-lg border border-amber-300 bg-amber-50/60 text-xs font-mono-num font-bold outline-none"></div>
+                        <div><label class="block text-[10px] text-slate-500 font-semibold mb-0.5">Высота (мм)</label><input type="number" step="0.1" min="2" value="${sh.heightMm}" data-idx="${idx}" class="c-sh-h w-full px-2 py-1 rounded-lg border border-amber-300 bg-amber-50/60 text-xs font-mono-num font-bold outline-none"></div>
+                        <div><label class="block text-[10px] text-slate-500 font-semibold mb-0.5">В наборе (шт)</label>
+                            <div class="flex items-center gap-0.5">
+                                <button type="button" data-idx="${idx}" class="c-sh-dec w-6 h-6 rounded-lg bg-slate-100 border border-slate-300 font-bold text-slate-700 cursor-pointer shrink-0">−</button>
+                                <input type="number" step="1" min="0" max="50" value="${q}" data-idx="${idx}" class="c-sh-q w-full py-0.5 rounded-lg border ${isExcl ? 'border-rose-300 text-rose-600' : 'border-emerald-300 bg-emerald-50/70 text-slate-900'} text-xs font-mono-num font-bold text-center outline-none">
+                                <button type="button" data-idx="${idx}" class="c-sh-inc w-6 h-6 rounded-lg bg-slate-100 border border-slate-300 font-bold text-slate-700 cursor-pointer shrink-0">+</button>
+                            </div>
+                        </div>
+                    </div>`;
+                listEl.appendChild(card);
+            });
+
+            const resetComboCache = () => {
+                comboAutoNest = comboManualNest = null;
+                comboState.selectedCylinderId = null;
+                $('comboDeepSummaryBadge')?.classList.add('hidden');
+            };
+            const setQ = (idx, v) => { comboShapes[idx].qtyInSet = Math.max(0, Math.min(50, v)); resetComboCache(); saveState(); renderComboRectList(); updateAll(); };
+            listEl.querySelectorAll('.c-sh-name').forEach(el => el.addEventListener('input', e => { comboShapes[+e.target.dataset.idx].name = e.target.value; saveState(); }));
+            listEl.querySelectorAll('.c-sh-rot').forEach(el => el.addEventListener('click', e => {
+                const idx = +e.target.dataset.idx;
+                const cur = comboShapes[idx].rotLock || 'auto';
+                comboShapes[idx].rotLock = cur === 'auto' ? '0' : (cur === '0' ? '90' : 'auto');
+                resetComboCache();
+                saveState();
+                renderComboRectList();
+                updateAll();
+            }));
+            listEl.querySelectorAll('.c-sh-w').forEach(el => el.addEventListener('input', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { comboShapes[+e.target.dataset.idx].widthMm = v; resetComboCache(); saveState(); updateAll(); } }));
+            listEl.querySelectorAll('.c-sh-h').forEach(el => el.addEventListener('input', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { comboShapes[+e.target.dataset.idx].heightMm = v; resetComboCache(); saveState(); updateAll(); } }));
+            listEl.querySelectorAll('.c-sh-q').forEach(el => el.addEventListener('change', e => setQ(+e.target.dataset.idx, parseInt(e.target.value, 10) || 0)));
+            listEl.querySelectorAll('.c-sh-dec').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, (comboShapes[+e.target.dataset.idx].qtyInSet || 0) - 1)));
+            listEl.querySelectorAll('.c-sh-inc').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, (comboShapes[+e.target.dataset.idx].qtyInSet || 0) + 1)));
+            listEl.querySelectorAll('.c-sh-zero').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, 0)));
+            listEl.querySelectorAll('.c-sh-del').forEach(el => el.addEventListener('click', e => { comboShapes.splice(+e.target.dataset.idx, 1); resetComboCache(); saveState(); renderComboRectList(); updateAll(); }));
+        }
+
+        /* =========================================================================
+           5. МОДУЛЬ 2: ИЗ SVG-ФАЙЛА
            ========================================================================= */
         function parseUnitToMm(s) {
             if (!s) return null;
@@ -1265,15 +1941,15 @@
                 listEl.appendChild(card);
             });
 
-            const setQ = (idx, v) => { svgShapes[idx].qtyInSet = Math.max(0, Math.min(50, v)); svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); };
+            const setQ = (idx, v) => { svgShapes[idx].qtyInSet = Math.max(0, Math.min(50, v)); svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); };
             listEl.querySelectorAll('.svg-sh-name').forEach(el => el.addEventListener('input', e => { svgShapes[+e.target.dataset.idx].name = e.target.value; }));
-            listEl.querySelectorAll('.svg-sh-w').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].widthMm = v; svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; updateAll(); } }));
-            listEl.querySelectorAll('.svg-sh-h').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].heightMm = v; svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; updateAll(); } }));
+            listEl.querySelectorAll('.svg-sh-w').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].widthMm = v; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; updateAll(); } }));
+            listEl.querySelectorAll('.svg-sh-h').forEach(el => el.addEventListener('change', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 2) { svgShapes[+e.target.dataset.idx].heightMm = v; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; updateAll(); } }));
             listEl.querySelectorAll('.svg-sh-q').forEach(el => el.addEventListener('change', e => setQ(+e.target.dataset.idx, parseInt(e.target.value, 10) || 0)));
             listEl.querySelectorAll('.svg-sh-dec').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, (svgShapes[+e.target.dataset.idx].qtyInSet || 0) - 1)));
             listEl.querySelectorAll('.svg-sh-inc').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, (svgShapes[+e.target.dataset.idx].qtyInSet || 0) + 1)));
             listEl.querySelectorAll('.svg-sh-zero').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, 0)));
-            listEl.querySelectorAll('.svg-sh-del').forEach(el => el.addEventListener('click', e => { svgShapes.splice(+e.target.dataset.idx, 1); svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); }));
+            listEl.querySelectorAll('.svg-sh-del').forEach(el => el.addEventListener('click', e => { svgShapes.splice(+e.target.dataset.idx, 1); svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); }));
 
             const active = getActiveSvgShapes();
             if (active.length >= 2) {
@@ -1291,7 +1967,7 @@
                         const b = document.createElement('button'); b.type = 'button';
                         b.className = `px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${i === svgState.activeSeparateIdx ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}`;
                         b.textContent = sh.name;
-                        b.addEventListener('click', () => { svgState.activeSeparateIdx = i; svgAutoNest = null; svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); });
+                        b.addEventListener('click', () => { svgState.activeSeparateIdx = i; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); });
                         sepTabs.appendChild(b);
                     });
                 }
@@ -1299,7 +1975,7 @@
         }
 
         /* =========================================================================
-           5. МОДУЛЬ 3: КОНТУР С ФОТО (OPENCV)
+           6. МОДУЛЬ 3: КОНТУР С ФОТО (OPENCV)
            ========================================================================= */
         function setPhotoCvStatus(txt, type) {
             const el = $('photoCvStatus'); if (!el) return;
@@ -1351,7 +2027,11 @@
             const rad = ((sh.angleDeg || 0) * Math.PI) / 180, cos = Math.cos(rad), sin = Math.sin(rad);
             const rot = !sh.angleDeg ? sh.pts.map(p => ({ x: p.x, y: p.y })) : sh.pts.map(p => ({ x: cx + (p.x - cx) * cos - (p.y - cy) * sin, y: cy + (p.x - cx) * sin + (p.y - cy) * cos }));
             const b = getPolyBounds(rot), bw = Math.max(1, b.width), bh = Math.max(1, b.height);
-            return { rotatedPts: rot, bbox: { minX: b.minX, minY: b.minY, boxW: bw, boxH: bh }, normPts: rot.map(p => ({ x: (p.x - b.minX) / bw, y: (p.y - b.minY) / bh })) };
+            let normPts = rot.map(p => ({ x: (p.x - b.minX) / bw, y: (p.y - b.minY) / bh }));
+            if (sh.isFlipped) {
+                normPts = normPts.map(p => ({ x: 1 - p.x, y: p.y })).reverse();
+            }
+            return { rotatedPts: rot, bbox: { minX: b.minX, minY: b.minY, boxW: bw, boxH: bh }, normPts };
         }
 
         function getActivePhotoReadyShapes() {
@@ -1360,6 +2040,7 @@
                 .map((sh, i) => ({
                     id: `ph_${sh.id}`, name: (sh.name || `С фото #${sh.id}`).trim(), color: sh.color || SHAPE_COLORS[i % SHAPE_COLORS.length],
                     widthMm: parseFloat(sh.widthMm), heightMm: parseFloat(sh.heightMm), qtyInSet: parseInt(sh.qtyInSet, 10) || 1,
+                    isFlipped: !!sh.isFlipped,
                     normPoly: getAlignedPhotoData(sh).normPts.map(p => ({ x: p.x - 0.5, y: p.y - 0.5 }))
                 }));
         }
@@ -1408,10 +2089,11 @@
                 photoShapes = raw.map((sh, i) => ({
                     id: i + 1, name: prev[i] ? prev[i].name : `С фото #${i + 1}`, color: SHAPE_COLORS[i % SHAPE_COLORS.length],
                     pts: sh.pts, area: sh.area, bbox: sh.bbox, angleDeg: prev[i] ? prev[i].angleDeg : 0,
+                    isFlipped: prev[i] ? !!prev[i].isFlipped : false,
                     widthMm: prev[i] ? prev[i].widthMm : '', heightMm: prev[i] ? prev[i].heightMm : '', qtyInSet: prev[i] ? prev[i].qtyInSet : 1
                 }));
                 if (photoState.selectedIdx >= photoShapes.length) photoState.selectedIdx = 0;
-                photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null;
+                photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null;
                 renderPhotoSelection(); renderPhotoDetectedCards(); updateAll();
             } catch (err) { console.error(err); showToast('Ошибка обработки фото'); }
             finally { src.delete(); mask.delete(); contours.delete(); hierarchy.delete(); }
@@ -1505,7 +2187,7 @@
                         const b = document.createElement('button'); b.type = 'button';
                         b.className = `px-2 py-1 rounded-lg text-[11px] font-bold border cursor-pointer ${i === photoState.activeSeparateIdx ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-300'}`;
                         b.textContent = sh.name;
-                        b.addEventListener('click', () => { photoState.activeSeparateIdx = i; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); });
+                        b.addEventListener('click', () => { photoState.activeSeparateIdx = i; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); });
                         sep.appendChild(b);
                     });
                 }
@@ -1519,7 +2201,7 @@
                 const q = parseInt(sh.qtyInSet, 10) || 0, ex = q === 0, hasD = parseFloat(sh.widthMm) > 0 && parseFloat(sh.heightMm) > 0;
                 if (i !== photoState.selectedIdx) {
                     return `<div class="ph-sel rounded-xl border border-slate-200 bg-white px-2.5 py-2 flex items-center justify-between gap-2 cursor-pointer ${ex ? 'opacity-55' : ''}" data-idx="${i}">
-                        <div class="flex items-center gap-1.5 min-w-0"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono-num font-bold text-white" style="background:${sh.color}">#${sh.id}</span><span class="text-xs font-semibold truncate">${sh.name}</span></div>
+                        <div class="flex items-center gap-1.5 min-w-0"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono-num font-bold text-white" style="background:${sh.color}">#${sh.id}</span><span class="text-xs font-semibold truncate">${sh.name}${sh.isFlipped ? ' ⇄' : ''}</span></div>
                         <span class="text-[10px] font-mono-num font-bold ${ex ? 'text-slate-400' : hasD ? 'text-emerald-700' : 'text-amber-700'}">${ex ? '0 шт' : hasD ? `${sh.widthMm}×${sh.heightMm} • ${q}шт` : 'размер?'}</span>
                     </div>`;
                 }
@@ -1537,13 +2219,13 @@
             }).join('');
             c.querySelectorAll('.ph-sel').forEach(el => el.addEventListener('click', () => { photoState.selectedIdx = +el.dataset.idx; renderPhotoSelection(); renderPhotoDetectedCards(); }));
             c.querySelectorAll('.ph-name').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].name = e.target.value; }));
-            c.querySelectorAll('.ph-w').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].widthMm = e.target.value; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); }));
-            c.querySelectorAll('.ph-h').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].heightMm = e.target.value; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); }));
+            c.querySelectorAll('.ph-w').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].widthMm = e.target.value; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); }));
+            c.querySelectorAll('.ph-h').forEach(el => el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].heightMm = e.target.value; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); }));
             c.querySelectorAll('.ph-q').forEach(el => {
-                el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].qtyInSet = Math.max(0, parseInt(e.target.value, 10) || 0); photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); updatePhotoButtonsAndMulti(); updateAll(); });
+                el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].qtyInSet = Math.max(0, parseInt(e.target.value, 10) || 0); photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); updatePhotoButtonsAndMulti(); updateAll(); });
                 el.addEventListener('change', () => renderPhotoDetectedCards());
             });
-            c.querySelectorAll('.ph-zero').forEach(el => el.addEventListener('click', e => { photoShapes[+e.target.dataset.idx].qtyInSet = 0; photoAutoNest = null; photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); renderPhotoDetectedCards(); updateAll(); }));
+            c.querySelectorAll('.ph-zero').forEach(el => el.addEventListener('click', e => { photoShapes[+e.target.dataset.idx].qtyInSet = 0; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); renderPhotoDetectedCards(); updateAll(); }));
             updatePhotoButtonsAndMulti();
         }
 
@@ -1559,7 +2241,7 @@
         }
 
         /* =========================================================================
-           6. СВОБОДНОЕ ПЕРЕМЕЩЕНИЕ, МАГНИТ, АВТО-ЦИЛИНДР, МАСТЕР-НАБОР
+           7. СВОБОДНОЕ ПЕРЕМЕЩЕНИЕ, МАГНИТ, АВТО-ЦИЛИНДР, МАСТЕР-НАБОР
            ========================================================================= */
         function normalizeFreeVertical(items) {
             if (!items || !items.length) return null;
@@ -1598,9 +2280,9 @@
 
             let startCx = target.cxMm;
             if (!isSafeAt(startCx)) {
-                const maxCx = Math.max(startCx + 20, (rapportMm || 400) + baseB.width);
+                const maxMicroShift = startCx + 4.0;
                 let found = false;
-                for (let cx = startCx + 1.5; cx <= maxCx; cx += 1.5) {
+                for (let cx = startCx + 0.5; cx <= maxMicroShift; cx += 0.5) {
                     if (isSafeAt(cx)) { startCx = cx; found = true; break; }
                 }
                 if (!found) return;
@@ -1631,6 +2313,11 @@
             normalizeFreeVertical(items);
             if (!state.autoCylinder) return;
 
+            const curCyl = CYLINDERS.find(c => c.id === mod.cfg.selectedCylinderId) || CYLINDERS[0];
+            if (state.trimOverflowInFree && state.masterSync) {
+                syncMasterSetToClones(items, state.minGap, curCyl.rapport);
+            }
+
             let maxRight = 0;
             items.forEach(it => {
                 const b = getPolyBounds(getWorldPoly(it));
@@ -1649,12 +2336,10 @@
             return items.some(it => (it.setIdx || 0) > 0 || (it.rowIdx || 0) > 0);
         }
 
-        function syncMasterSetToClones(items, minGap) {
+        function syncMasterSetToClones(items, minGap, rapportMm = null) {
             if (!items || !items.length) return;
             const masters = items.filter(it => (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0);
             if (!masters.length) return;
-            const clones = items.filter(it => (it.setIdx || 0) !== 0 || (it.rowIdx || 0) !== 0);
-            if (!clones.length) return;
 
             let mnX = Infinity, mnY = Infinity, mxX = -Infinity, mxY = -Infinity;
             masters.forEach(it => {
@@ -1667,6 +2352,7 @@
             const pitchX = computeModuleContourPitchX(norm, modW, minGap);
             const pitchY = modH + Math.max(0, state.streamGap);
 
+            const clones = items.filter(it => (it.setIdx || 0) !== 0 || (it.rowIdx || 0) !== 0);
             clones.forEach(cl => {
                 const m = masters.find(x => x.slotIdx === cl.slotIdx) || masters[0];
                 if (!m) return;
@@ -1677,6 +2363,59 @@
                 cl.isFlipped = !!m.isFlipped;
                 cl.normPoly = m.normPoly.map(p => ({ x: p.x, y: p.y }));
             });
+
+            // Если включена обрезка выходящих за цилиндр (✂️), отсеиваем лишние колонки справа (и возвращаем их при обратном развороте!)
+            if (state.trimOverflowInFree && isFinite(rapportMm) && rapportMm > 0) {
+                const maxAllowedX = rapportMm - Math.max(0, minGap) / 2 + 0.05;
+                // Определяем число ручьёв по текущей раскладке или активному расчёту
+                const rowSet = new Set(items.map(it => it.rowIdx || 0));
+                const numRows = Math.max(1, rowSet.size);
+                // Сколько полных колонок (комплектов вдоль длины) помещается в раппорт
+                let maxFitCols = 1;
+                for (let c = 1; c < 60; c++) {
+                    const rightEdge = mxX + c * pitchX;
+                    if (rightEdge <= maxAllowedX) {
+                        maxFitCols = c + 1;
+                    } else {
+                        break;
+                    }
+                }
+
+                // Удаляем всё, что относится к колонкам >= maxFitCols (кроме колонки 0 — мастер-набора)
+                for (let i = items.length - 1; i >= 0; i--) {
+                    const sIdx = items[i].setIdx || 0;
+                    if (sIdx >= maxFitCols && sIdx !== 99) {
+                        items.splice(i, 1);
+                    }
+                }
+
+                // Если после обратного поворота освободилось место под дополнительные колонки — достраиваем их обратно!
+                const existingSetKeys = new Set(items.map(it => `${it.rowIdx || 0}_${it.setIdx || 0}`));
+                for (let r = 0; r < numRows; r++) {
+                    for (let c = 1; c < maxFitCols; c++) {
+                        if (existingSetKeys.has(`${r}_${c}`)) continue;
+                        masters.forEach((m, idx) => {
+                            const sIdx = m.slotIdx !== undefined ? m.slotIdx : idx;
+                            items.push({
+                                uid: nextUid++,
+                                setIdx: c,
+                                rowIdx: r,
+                                slotIdx: sIdx,
+                                shapeId: m.shapeId,
+                                name: m.name,
+                                color: m.color,
+                                cxMm: m.cxMm + c * pitchX,
+                                cyMm: m.cyMm + r * pitchY,
+                                wMm: m.wMm,
+                                hMm: m.hMm,
+                                rotDeg: m.rotDeg,
+                                isFlipped: !!m.isFlipped,
+                                normPoly: m.normPoly.map(p => ({ x: p.x, y: p.y }))
+                            });
+                        });
+                    }
+                }
+            }
         }
 
         function cloneFreeItemsList(items) {
@@ -1742,16 +2481,23 @@
             const baseItems = hasM ? items.filter(it => (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) : items;
             if (!baseItems.length) return;
 
-            const customShapes = baseItems.map((it, idx) => ({
-                id: `${it.shapeId || 'sh'}_${idx}`,
-                name: it.name || `Форма #${idx + 1}`,
-                color: it.color || SHAPE_COLORS[idx % SHAPE_COLORS.length],
-                widthMm: it.wMm,
-                heightMm: it.hMm,
-                qtyInSet: 1,
-                isFlipped: !!it.isFlipped,
-                normPoly: it.normPoly.map(p => ({ x: p.x, y: p.y }))
-            }));
+            const keepAng = !!state.keepAngleOnRenest;
+            const customShapes = baseItems.map((it, idx) => {
+                const normDeg = (((it.rotDeg || 0) % 360) + 360) % 360;
+                const lockStr = keepAng ? (Math.abs(normDeg - 90) < 1 || Math.abs(normDeg - 270) < 1 ? '90' : '0') : 'auto';
+                return {
+                    id: `${it.shapeId || 'sh'}_${idx}`,
+                    name: it.name || `Форма #${idx + 1}`,
+                    color: it.color || SHAPE_COLORS[idx % SHAPE_COLORS.length],
+                    widthMm: it.wMm,
+                    heightMm: it.hMm,
+                    qtyInSet: 1,
+                    rotLock: lockStr,
+                    lockedRotDeg: keepAng ? (it.rotDeg || 0) : null,
+                    isFlipped: !!it.isFlipped,
+                    normPoly: it.normPoly.map(p => ({ x: p.x, y: p.y }))
+                };
+            });
 
             isNestRunning = true;
             const btn = $('btnRenestFromFree');
@@ -1760,16 +2506,25 @@
 
             try {
                 const minGap = Math.max(0, state.minGap);
-                const angleStep = state.tab === 'photo' ? photoState.angleStep : (state.tab === 'svg' ? svgState.angleStep : 15);
+                const angleStep = state.tab === 'combo_rect' ? comboState.angleStep : (state.tab === 'photo' ? photoState.angleStep : (state.tab === 'svg' ? svgState.angleStep : 15));
                 const pairValet = state.tab === 'photo' ? photoState.pairValet : (state.tab === 'svg' ? svgState.pairValet : true);
                 const isSingle = customShapes.length === 1;
 
-                const autoRes = buildAutoZeroModule(customShapes, minGap, isSingle, 0);
-                if (autoRes) autoRes.items.forEach((it, i) => { it.isFlipped = !!(customShapes[i]?.isFlipped); });
+                const autoRes = state.tab === 'combo_rect'
+                    ? buildComboRectModule(customShapes, minGap, { allowIndividualRot: false, packShape: 'auto_cluster', rotateBlock90: false, streams: comboState.autoStreams, streamGap: state.streamGap, targetSets: comboState.targetSets })
+                    : buildAutoZeroModule(customShapes, minGap, isSingle, 0);
+                if (autoRes) {
+                    autoRes.items.forEach(it => {
+                        const src = customShapes.find(s => s.id === it.shapeId);
+                        it.isFlipped = !!(src && src.isFlipped);
+                    });
+                }
 
-                const manualRes = isSingle
-                    ? await runSingleShapeDeepNest(customShapes[0], minGap, angleStep, pairValet, false, () => {})
-                    : await runMultiShapeDeepNest(customShapes, minGap, angleStep, () => {});
+                const manualRes = state.tab === 'combo_rect'
+                    ? buildComboRectModule(customShapes, minGap, { allowIndividualRot: !keepAng && comboState.nestStrategy !== 'no_rot', packShape: comboState.packShape || 'auto_cluster', rotateBlock90: !keepAng && comboState.nestStrategy === 'valet', streams: comboState.manualStreams, streamGap: state.streamGap, targetSets: comboState.targetSets })
+                    : (isSingle
+                        ? await runSingleShapeDeepNest(customShapes[0], minGap, angleStep, pairValet, false, () => {}, customShapes[0].lockedRotDeg)
+                        : await runMultiShapeDeepNest(customShapes, minGap, keepAng ? 360 : angleStep, () => {}, keepAng ? 'no_rot' : 'free_rot'));
                 if (manualRes) {
                     manualRes.items.forEach(it => {
                         const src = customShapes.find(s => s.id === it.shapeId);
@@ -1777,7 +2532,8 @@
                     });
                 }
 
-                if (state.tab === 'svg') { svgAutoNest = autoRes; svgManualNest = manualRes; }
+                if (state.tab === 'combo_rect') { comboAutoNest = autoRes; comboManualNest = manualRes; }
+                else if (state.tab === 'svg') { svgAutoNest = autoRes; svgManualNest = manualRes; }
                 else if (state.tab === 'photo') { photoAutoNest = autoRes; photoManualNest = manualRes; }
 
                 const targetNest = mod.cfg.selectedMode === 'auto' ? autoRes : manualRes;
@@ -1803,7 +2559,7 @@
                     updateAll();
                 }
                 if (btn) btn.classList.remove('ring-2', 'ring-amber-400');
-                showToast('Нестинг пересчитан с учётом отражений');
+                showToast('Нестинг пересчитан');
             } catch (err) {
                 console.error(err);
                 showToast('Ошибка пересчёта нестинга');
@@ -1835,55 +2591,93 @@
                     fixed.push(it);
                 }
             });
-            if (useM) syncMasterSetToClones(items, gap);
+            if (useM) syncMasterSetToClones(items, gap, window.__calc?.activeRow?.rapport);
             autoFitCylinderAndMaterial(true); updateAll();
         }
 
         function distributeEvenlyAlongRapport() {
             const mod = getActiveMod(), items = mod.getFreeItems();
             if (!mod.cfg.freeMove || !items.length) return;
-            const { activeRow } = window.__calc;
+            const { activeRow, activeCalc } = window.__calc;
             const rapportMm = activeRow ? activeRow.rapport : CYLINDERS[0].rapport;
+            const gap = Math.max(0, activeCalc ? activeCalc.minGap : state.minGap);
+            const edgePad = Math.min(rapportMm * 0.15, gap / 2);
+            const usableSpan = Math.max(1, rapportMm - edgePad * 2);
 
-            const sorted = [...items].sort((a, b) => {
-                const ba = getPolyBounds(getWorldPoly(a));
-                const bb = getPolyBounds(getWorldPoly(b));
-                return (ba.minX + ba.maxX) / 2 - (bb.minX + bb.maxX) / 2;
-            });
+            // Группируем детали по колонкам вдоль оси X (с допуском 1.5 мм по центру/левому краю),
+            // чтобы многорядная сетка (например, 3 колонки x 4 ряда = 12 шт.) распределялась колонками от края до края без «пустот» слева/справа!
+            const withMeta = items.map(it => {
+                const b = getPolyBounds(getWorldPoly(it));
+                return { it, b, cx: (b.minX + b.maxX) / 2 };
+            }).sort((a, b) => a.cx - b.cx);
 
-            if (sorted.length === 1) {
-                const b = getPolyBounds(getWorldPoly(sorted[0]));
-                sorted[0].cxMm += (rapportMm - b.width) / 2 - b.minX;
-                updateAll();
-                showToast('Деталь отцентрирована по раппорту');
-                return;
+            const columns = [];
+            for (const entry of withMeta) {
+                let targetCol = null;
+                for (const col of columns) {
+                    if (Math.abs(entry.cx - col.avgCx) <= Math.max(2.5, col.maxW * 0.25)) {
+                        targetCol = col;
+                        break;
+                    }
+                }
+                if (targetCol) {
+                    targetCol.entries.push(entry);
+                    targetCol.minX = Math.min(targetCol.minX, entry.b.minX);
+                    targetCol.maxX = Math.max(targetCol.maxX, entry.b.maxX);
+                    targetCol.maxW = Math.max(targetCol.maxW, entry.b.width);
+                    targetCol.avgCx = targetCol.entries.reduce((s, e) => s + e.cx, 0) / targetCol.entries.length;
+                } else {
+                    columns.push({
+                        entries: [entry],
+                        minX: entry.b.minX,
+                        maxX: entry.b.maxX,
+                        maxW: entry.b.width,
+                        avgCx: entry.cx
+                    });
+                }
             }
 
-            const boundsList = sorted.map(it => getPolyBounds(getWorldPoly(it)));
-            const sumWidths = boundsList.reduce((acc, b) => acc + b.width, 0);
-            const freeSpace = rapportMm - sumWidths;
+            columns.sort((a, b) => a.avgCx - b.avgCx);
 
-            if (freeSpace < 0) {
-                const minX = Math.min(...boundsList.map(b => b.minX));
-                const maxX = Math.max(...boundsList.map(b => b.maxX));
-                const curSpan = Math.max(1, maxX - minX);
-                const targetMargin = Math.max(state.minGap / 2, (rapportMm - curSpan) / 2);
-                const availSpan = Math.max(1, rapportMm - targetMargin * 2);
-                const scaleX = availSpan / curSpan;
-                sorted.forEach((it, idx) => {
-                    const b = boundsList[idx];
-                    const relCenter = (b.minX + b.maxX) / 2 - minX;
-                    const newCenter = targetMargin + relCenter * scaleX;
-                    it.cxMm += newCenter - (b.minX + b.maxX) / 2;
-                });
+            if (columns.length === 1) {
+                const col = columns[0];
+                const colW = col.maxX - col.minX;
+                const targetMinX = edgePad + (usableSpan - colW) / 2;
+                const dx = targetMinX - col.minX;
+                col.entries.forEach(e => { e.it.cxMm += dx; });
             } else {
-                const equalGap = freeSpace / sorted.length;
-                let curLeft = equalGap / 2;
-                sorted.forEach((it, idx) => {
-                    const b = boundsList[idx];
-                    it.cxMm += curLeft - b.minX;
-                    curLeft += b.width + equalGap;
-                });
+                const colWidths = columns.map(c => Math.max(0.5, c.maxX - c.minX));
+                const sumColW = colWidths.reduce((s, w) => s + w, 0);
+                const freeInUsable = usableSpan - sumColW;
+
+                if (freeInUsable >= 0) {
+                    // Равномерно распределяем все колонки от edgePad до (rapportMm - edgePad)
+                    const betweenGap = columns.length > 1 ? (freeInUsable / (columns.length - 1)) : 0;
+                    let curLeft = edgePad;
+                    columns.forEach((col, idx) => {
+                        const dx = curLeft - col.minX;
+                        col.entries.forEach(e => { e.it.cxMm += dx; });
+                        curLeft += colWidths[idx] + betweenGap;
+                    });
+                } else {
+                    // Если колонки по габаритам шире полезного пролёта — равномерно расставляем их центры по usableSpan
+                    const step = usableSpan / columns.length;
+                    columns.forEach((col, idx) => {
+                        const targetCenter = edgePad + step * (idx + 0.5);
+                        const curCenter = (col.minX + col.maxX) / 2;
+                        const dx = targetCenter - curCenter;
+                        col.entries.forEach(e => { e.it.cxMm += dx; });
+                    });
+                }
+            }
+
+            if (state.trimOverflowInFree && activeRow) {
+                // Не обрезаем только что равномерно разложенные детали, если они поместились в раппорт
+                const maxRight = Math.max(...items.map(it => getPolyBounds(getWorldPoly(it)).maxX));
+                if (maxRight > rapportMm + 0.05) {
+                    const shiftLeft = maxRight - rapportMm;
+                    items.forEach(it => { it.cxMm -= shiftLeft; });
+                }
             }
 
             updateAll();
@@ -1915,7 +2709,7 @@
         }
 
         /* =========================================================================
-           7. РАСЧЁТ ЦИЛИНДРОВ (АВТОМАТ И РУЧНАЯ) ДЛЯ ВСЕХ 3 ВКЛАДОК
+           8. РАСЧЁТ ЦИЛИНДРОВ (АВТОМАТ И РУЧНАЯ) ДЛЯ ВСЕХ 4 ВКЛАДОК
            ========================================================================= */
         function calcModeData(tabKey, mode) {
             const isAuto = mode === 'auto', mg = Math.max(0, state.minGap), sg = Math.max(0, state.streamGap);
@@ -1943,6 +2737,59 @@
                 };
             }
 
+            if (tabKey === 'combo_rect') {
+                const active = getActiveComboShapes();
+                const st = Math.max(1, Math.round(isAuto ? comboState.autoStreams : comboState.manualStreams));
+                let modObj = isAuto ? comboAutoNest : comboManualNest;
+                if (!modObj && active.length) {
+                    if (isAuto) {
+                        modObj = buildComboRectModule(active, mg, {
+                            allowIndividualRot: false,
+                            packShape: 'auto_cluster',
+                            rotateBlock90: false,
+                            streams: st,
+                            streamGap: sg,
+                            targetSets: comboState.targetSets
+                        });
+                    } else {
+                        const strat = comboState.nestStrategy || 'free_rot';
+                        modObj = buildComboRectModule(active, mg, {
+                            allowIndividualRot: strat !== 'no_rot',
+                            packShape: comboState.packShape || 'auto_cluster',
+                            rotateBlock90: strat === 'valet',
+                            streams: st,
+                            streamGap: sg,
+                            targetSets: comboState.targetSets
+                        });
+                    }
+                    if (isAuto) comboAutoNest = modObj; else comboManualNest = modObj;
+                }
+                if (!modObj) {
+                    const emptyRows = CYLINDERS.map(c => ({ id: c.id, label: c.label, rapport: c.rapport, countLength: 0, totalLabels: 0, interval: null, fillPct: null, pitchX: 0, startX: 0, useExactPitch: true }));
+                    return { tab: 'combo_rect', mode, showFillCol: true, labelW: 0, labelH: 0, streams: st, streamGap: sg, minGap: mg, materialWidth: 11, optimalCylinderId: CYLINDERS[0].id, rows: emptyRows, unit: { type: 'empty', w: 0, h: 0, pitchX: 0, setsPerUnit: 1, items: [] } };
+                }
+                const matW = (modObj.heightMm * st) + (sg * (st - 1)) + 11;
+                const unitArea = modObj.labelAreaMm2 || modObj.items.reduce((acc, it) => acc + polyArea(getWorldPoly(it)), 0);
+                let maxFill = -1, optId = CYLINDERS[0].id;
+                const rows = CYLINDERS.map(c => {
+                    const dist = computeEvenCylinderDistribution(c.rapport, modObj.widthMm, modObj.pitchXMm, mg);
+                    const cl = dist.countLen;
+                    const totalLabels = cl * modObj.items.length * st;
+                    const iv = dist.realInterval;
+                    const fillPct = (cl > 0 && unitArea > 0) ? ((cl * st * unitArea) / (c.rapport * matW)) * 100 : null;
+                    if (cl > 0 && fillPct !== null && fillPct > maxFill) { maxFill = fillPct; optId = c.id; }
+                    return {
+                        id: c.id, label: c.label, rapport: c.rapport,
+                        countLength: cl, totalLabels,
+                        interval: iv, fillPct, pitchX: dist.evenPitchX, startX: dist.startX, useExactPitch: true
+                    };
+                });
+                return {
+                    tab: 'combo_rect', mode, showFillCol: true, labelW: modObj.widthMm, labelH: modObj.heightMm, streams: st, streamGap: sg, minGap: mg, materialWidth: matW, optimalCylinderId: optId, rows,
+                    unit: { type: 'module', w: modObj.widthMm, h: modObj.heightMm, pitchX: modObj.pitchXMm, setsPerUnit: 1, items: modObj.items }
+                };
+            }
+
             const isSvg = tabKey === 'svg', cfg = isSvg ? svgState : photoState;
             const active = isSvg ? getActiveSvgShapes() : getActivePhotoReadyShapes();
             const st = Math.max(1, Math.round(isAuto ? cfg.autoStreams : cfg.manualStreams));
@@ -1953,11 +2800,16 @@
                 if (isAuto) {
                     modObj = buildAutoZeroModule(active, mg, isSingle, cfg.activeSeparateIdx);
                 } else {
-                    const baseAuto = buildAutoZeroModule(active, mg, isSingle, cfg.activeSeparateIdx);
-                    if (baseAuto) {
-                        const rotItems = baseAuto.items.map(it => ({ ...it, cxMm: baseAuto.heightMm - it.cyMm, cyMm: it.cxMm, rotDeg: it.rotDeg + 90 }));
-                        const rw = baseAuto.heightMm, rh = baseAuto.widthMm;
-                        modObj = { widthMm: rw, heightMm: rh, pitchXMm: computeModuleContourPitchX(rotItems, rw, mg), setsPerUnit: baseAuto.setsPerUnit, labelAreaMm2: baseAuto.labelAreaMm2, items: rotItems };
+                    const strat = isSvg ? (cfg.pairValet ? 'valet' : 'free_rot') : (cfg.nestStrategy || 'free_rot');
+                    if (!isSingle && active.length >= 2 && strat === 'no_rot') {
+                        modObj = buildComboRectModule(active, mg, { allowIndividualRot: false, packShape: 'auto_cluster', rotateBlock90: false, streams: st, streamGap: sg });
+                    } else {
+                        const baseAuto = buildAutoZeroModule(active, mg, isSingle, cfg.activeSeparateIdx);
+                        if (baseAuto) {
+                            const rotItems = baseAuto.items.map(it => ({ ...it, cxMm: baseAuto.heightMm - it.cyMm, cyMm: it.cxMm, rotDeg: it.rotDeg + 90 }));
+                            const rw = baseAuto.heightMm, rh = baseAuto.widthMm;
+                            modObj = { widthMm: rw, heightMm: rh, pitchXMm: computeModuleContourPitchX(rotItems, rw, mg), setsPerUnit: baseAuto.setsPerUnit, labelAreaMm2: baseAuto.labelAreaMm2, items: rotItems };
+                        }
                     }
                 }
             }
@@ -1999,10 +2851,11 @@
 
             for (let r = 0; r < calc.streams; r++) {
                 const bY = 5.5 + r * (uH + calc.streamGap);
+                const rowItems = [];
                 for (let c = 0; c < row.countLength; c++) {
                     const bX = startX + c * pitchX;
                     calc.unit.items.forEach((src, slotIdx) => {
-                        out.push({
+                        rowItems.push({
                             uid: nextUid++, setIdx: c, rowIdx: r, slotIdx, shapeId: src.shapeId, name: src.name, color: src.color,
                             cxMm: bX + src.cxMm, cyMm: bY + src.cyMm, wMm: src.wMm, hMm: src.hMm,
                             rotDeg: ((src.rotDeg + 180) % 360 + 360) % 360 - 180,
@@ -2011,6 +2864,32 @@
                         });
                     });
                 }
+
+                // Для Сборного набора: если включено равномерное распределение и элементы в ряду не перекрываются по горизонтали (идут друг за другом),
+                // распределяем весь свободный остаток раппорта поровну между всеми этикетками, чтобы не было слипшихся пар с широкими дырами!
+                if (calc.tab === 'combo_rect' && comboState.evenSpread && rowItems.length >= 2) {
+                    const sorted = [...rowItems].sort((a, b) => getPolyBounds(getWorldPoly(a)).minX - getPolyBounds(getWorldPoly(b)).minX);
+                    const bList = sorted.map(it => getPolyBounds(getWorldPoly(it)));
+                    let strictlyDisjointX = true;
+                    for (let i = 1; i < bList.length; i++) {
+                        if (bList[i].minX < bList[i - 1].maxX - 0.05) { strictlyDisjointX = false; break; }
+                    }
+                    if (strictlyDisjointX) {
+                        const sumW = bList.reduce((acc, b) => acc + b.width, 0);
+                        const freeSpace = row.rapport - sumW;
+                        if (freeSpace >= 0) {
+                            const equalGap = freeSpace / sorted.length;
+                            let curLeft = equalGap / 2;
+                            sorted.forEach((it, idx) => {
+                                const b = bList[idx];
+                                it.cxMm += curLeft - b.minX;
+                                curLeft += b.width + equalGap;
+                            });
+                        }
+                    }
+                }
+
+                out.push(...rowItems);
             }
             return out;
         }
@@ -2048,11 +2927,25 @@
             const showM = useFree && !forExport && state.masterSync && hasMultipleSets(items);
             let shapes = '', selM = '', gapM = '';
 
+            const hexToRgba = (hex, alpha) => {
+                if (!hex || typeof hex !== 'string' || !hex.startsWith('#')) return null;
+                let h = hex.slice(1).trim();
+                if (h.length === 3) h = h.split('').map(c => c + c).join('');
+                if (h.length !== 6) return null;
+                const num = parseInt(h, 16);
+                if (isNaN(num)) return null;
+                return `rgba(${(num >> 16) & 255},${(num >> 8) & 255},${num & 255},${alpha})`;
+            };
+            const isMultiColorTab = calc.tab === 'combo_rect' || calc.tab === 'svg' || calc.tab === 'photo';
+
             wp.forEach(({ it, poly }, idx) => {
                 const pts = poly.map(p => `${(webX + p.x * scale).toFixed(2)},${(webY + p.y * scale).toFixed(2)}`).join(' ');
                 const isCol = colSet.has(it.uid), isSel = useFree && !forExport && it.uid === mod.cfg.selectedFreeUid, isM = showM && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0;
-                const fillCol = isCol ? 'rgba(239,68,68,0.16)' : isM ? 'rgba(16,185,129,0.12)' : 'rgba(255,255,255,0.96)';
-                shapes += `<g class="${useFree ? 'free-item-group free-shape' : ''}" data-free-idx="${idx}" data-uid="${it.uid}" style="${useFree ? 'cursor: grab; pointer-events: all;' : ''}"><polygon points="${pts}" fill="${fillCol}" stroke="${isCol ? '#ef4444' : isM ? '#059669' : '#39e639'}" stroke-width="${(isCol ? sw * 1.4 : sw).toFixed(2)}" stroke-linejoin="round" pointer-events="all"/></g>`;
+                const shapeColor = it.color || '#10b981';
+                const tintedFill = hexToRgba(shapeColor, isMultiColorTab ? (isM ? 0.30 : 0.22) : (isM ? 0.22 : 0.14)) || 'rgba(16,185,129,0.18)';
+                const fillCol = isCol ? 'rgba(239,68,68,0.24)' : tintedFill;
+                const strokeCol = isCol ? '#ef4444' : isM ? '#059669' : (isMultiColorTab ? shapeColor : '#16a34a');
+                shapes += `<g class="${useFree ? 'free-item-group free-shape' : ''}" data-free-idx="${idx}" data-uid="${it.uid}" style="${useFree ? 'cursor: grab; pointer-events: all;' : ''}"><polygon points="${pts}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${(isCol ? sw * 1.45 : sw * 1.15).toFixed(2)}" stroke-linejoin="round" pointer-events="all"/></g>`;
                 if (isM) { const b = getPolyBounds(poly), mx = webX + b.minX * scale + 3, my = webY + b.minY * scale + 3; selM += `<g pointer-events="none"><rect x="${mx.toFixed(1)}" y="${my.toFixed(1)}" width="13" height="13" rx="3" fill="#059669"/><text x="${(mx + 6.5).toFixed(1)}" y="${(my + 9.5).toFixed(1)}" fill="#fff" font-size="8.5" font-weight="800" text-anchor="middle">M</text></g>`; }
                 if (useFree && !forExport && it.isFlipped) {
                     const b = getPolyBounds(poly), fx = webX + b.maxX * scale - 16, fy = webY + b.minY * scale + 3;
@@ -2181,8 +3074,9 @@
 
                 const activeRow = activeCalc.rows.find(r => r.id === mod.cfg.selectedCylinderId) || activeCalc.rows[0];
 
-                if (state.tab !== 'rect') {
-                    const mNest = mod.getManualNest(), bId = state.tab === 'svg' ? 'svgModuleSizeBadge' : 'photoModuleSizeBadge';
+                if (state.tab === 'combo_rect' || state.tab === 'svg' || state.tab === 'photo') {
+                    const mNest = mod.getManualNest();
+                    const bId = state.tab === 'combo_rect' ? 'comboModuleSizeBadge' : (state.tab === 'svg' ? 'svgModuleSizeBadge' : 'photoModuleSizeBadge');
                     if ($(bId)) $(bId).textContent = mNest ? `Модуль: ${fmt(mNest.widthMm, 1)}×${fmt(mNest.heightMm, 1)} (шаг ${fmt(mNest.pitchXMm, 1)})` : 'Модуль: —';
                 }
 
@@ -2204,8 +3098,9 @@
                 if ($('freeControlsBar')) $('freeControlsBar').classList.toggle('hidden', !isFree);
                 if ($('magnetToggleWrap')) $('magnetToggleWrap').classList.toggle('hidden', !isFree);
                 if ($('autoCylToggleWrap')) $('autoCylToggleWrap').classList.toggle('hidden', !isFree);
-                if ($('masterSyncToggleWrap')) $('masterSyncToggleWrap').classList.toggle('hidden', !(isFree && hasMultipleSets(fItems)));
-                if ($('btnRetileModule')) $('btnRetileModule').classList.toggle('hidden', !(isFree && state.tab !== 'rect'));
+                if ($('masterSyncToggleWrap')) $('masterSyncToggleWrap').classList.toggle('hidden', !isFree);
+                if ($('trimOverflowToggleWrap')) $('trimOverflowToggleWrap').classList.toggle('hidden', !isFree);
+                if ($('btnRetileModule')) $('btnRetileModule').classList.toggle('hidden', !(isFree && (state.tab === 'combo_rect' || state.tab === 'svg' || state.tab === 'photo')));
 
                 window.__calc = { autoCalc, manualCalc, activeCalc, activeRow };
                 if ($('diecutSvg')) {
@@ -2220,7 +3115,7 @@
         }
 
         /* =========================================================================
-           8. ПЕРЕТАСКИВАНИЕ И ЭКСПОРТ
+           9. ПЕРЕТАСКИВАНИЕ И ЭКСПОРТ
            ========================================================================= */
         let dragCtx = null;
         function setupDrag() {
@@ -2296,7 +3191,7 @@
                 it.cxMm = mmX - dragCtx.offX;
                 it.cyMm = mmY - dragCtx.offY;
                 const { activeCalc, activeRow } = window.__calc;
-                if (state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, activeCalc.minGap);
+                if (state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, activeCalc.minGap, activeRow.rapport);
                 svg.innerHTML = buildSvgMarkup(activeCalc, activeRow, { forExport: false, useFree: true });
             });
 
@@ -2312,7 +3207,7 @@
                         mod.cfg.freeHistory.push(snap);
                         if (mod.cfg.freeHistory.length > 35) mod.cfg.freeHistory.shift();
                     }
-                    if (it && state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, window.__calc.activeCalc.minGap);
+                    if (it && state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, window.__calc.activeCalc.minGap, window.__calc.activeRow.rapport);
                     autoFitCylinderAndMaterial(true); updateAll();
                 }
             };
@@ -2366,13 +3261,17 @@
         }
 
         /* =========================================================================
-           9. ИНИЦИАЛИЗАЦИЯ
+           10. ИНИЦИАЛИЗАЦИЯ
            ========================================================================= */
         window.addEventListener('DOMContentLoaded', () => {
             try {
                 loadState(); setupInlinePwa(); setupDrag();
+                syncPackShapeUI(comboState.packShape);
+                syncNestStrategyUI('combo', comboState.nestStrategy);
+                syncTargetSetsButtonsUI('combo', comboState.targetSets);
                 syncAngleButtonsUI('svg', svgState.angleStep);
                 syncTargetSetsButtonsUI('svg', svgState.targetSets);
+                syncNestStrategyUI('photo', photoState.nestStrategy);
                 syncAngleButtonsUI('photo', photoState.angleStep);
                 syncTargetSetsButtonsUI('photo', photoState.targetSets);
                 syncDetectModeButtonsUI(photoState.detectMode);
@@ -2393,7 +3292,7 @@
                     const v = parseFloat(e.target.value);
                     if (isFinite(v) && v >= 0) {
                         state.minGap = v;
-                        svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null;
+                        comboAutoNest = comboManualNest = svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null;
                         getActiveMod().cfg.selectedCylinderId = null;
                         saveState(); updateAll();
                     }
@@ -2401,7 +3300,7 @@
                 document.querySelectorAll('.btn-quick-gap').forEach(b => b.addEventListener('click', () => {
                     state.minGap = +b.dataset.gap;
                     $('inputMinGap').value = state.minGap;
-                    svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null;
+                    comboAutoNest = comboManualNest = svgAutoNest = svgManualNest = photoAutoNest = photoManualNest = null;
                     getActiveMod().cfg.selectedCylinderId = null;
                     saveState(); updateAll();
                 }));
@@ -2410,20 +3309,91 @@
                     state.globalStreams = v;
                     const m = getActiveMod(); m.cfg.autoStreams = m.cfg.manualStreams = v;
                     $('autoStreams').value = $('manualStreams').value = v;
+                    if (state.tab === 'combo_rect') { comboAutoNest = comboManualNest = null; }
                     saveState(); updateAll();
                 });
-                on('inputStreamGap', 'input', e => { const v = parseFloat(e.target.value); if (isFinite(v) && v >= 0) { state.streamGap = v; saveState(); updateAll(); } });
-                on('autoStreams', 'input', e => { const m = getActiveMod(); m.cfg.autoStreams = Math.max(1, parseInt(e.target.value, 10) || 1); saveState(); updateAll(); });
-                on('manualStreams', 'input', e => { const m = getActiveMod(); m.cfg.manualStreams = Math.max(1, parseInt(e.target.value, 10) || 1); saveState(); updateAll(); });
+                on('inputStreamGap', 'input', e => {
+                    const v = parseFloat(e.target.value);
+                    if (isFinite(v) && v >= 0) {
+                        state.streamGap = v;
+                        if (state.tab === 'combo_rect') { comboAutoNest = comboManualNest = null; }
+                        saveState(); updateAll();
+                    }
+                });
+                on('autoStreams', 'input', e => {
+                    const m = getActiveMod(); m.cfg.autoStreams = Math.max(1, parseInt(e.target.value, 10) || 1);
+                    if (state.tab === 'combo_rect') comboAutoNest = null;
+                    saveState(); updateAll();
+                });
+                on('manualStreams', 'input', e => {
+                    const m = getActiveMod(); m.cfg.manualStreams = Math.max(1, parseInt(e.target.value, 10) || 1);
+                    if (state.tab === 'combo_rect') comboManualNest = null;
+                    saveState(); updateAll();
+                });
                 document.querySelectorAll('[data-action]').forEach(b => b.addEventListener('click', () => {
                     const d = b.dataset.action === 'inc-streams' ? 1 : -1, m = getActiveMod();
-                    if (b.dataset.mode === 'auto') { m.cfg.autoStreams = Math.max(1, m.cfg.autoStreams + d); $('autoStreams').value = m.cfg.autoStreams; }
-                    else { m.cfg.manualStreams = Math.max(1, m.cfg.manualStreams + d); $('manualStreams').value = m.cfg.manualStreams; }
+                    if (b.dataset.mode === 'auto') {
+                        m.cfg.autoStreams = Math.max(1, m.cfg.autoStreams + d);
+                        $('autoStreams').value = m.cfg.autoStreams;
+                        if (state.tab === 'combo_rect') comboAutoNest = null;
+                    } else {
+                        m.cfg.manualStreams = Math.max(1, m.cfg.manualStreams + d);
+                        $('manualStreams').value = m.cfg.manualStreams;
+                        if (state.tab === 'combo_rect') comboManualNest = null;
+                    }
                     saveState(); updateAll();
                 }));
 
                 on('btnSelectAutoOptimal', 'click', () => { const m = getActiveMod(); m.cfg.selectedMode = 'auto'; m.cfg.selectedCylinderId = window.__calc.autoCalc.optimalCylinderId; updateAll(); });
                 on('btnSelectManualOptimal', 'click', () => { const m = getActiveMod(); m.cfg.selectedMode = 'manual'; m.cfg.selectedCylinderId = window.__calc.manualCalc.optimalCylinderId; updateAll(); });
+
+                // Сборный набор прямоугольников + умная кучка
+                on('btnAddComboRect', 'click', () => {
+                    const idx = comboShapes.length;
+                    const letter = String.fromCharCode(65 + (idx % 26));
+                    comboShapes.push({
+                        id: `crect_${Date.now()}_${idx}`,
+                        name: `Этикетка ${letter}`,
+                        color: SHAPE_COLORS[idx % SHAPE_COLORS.length],
+                        widthMm: 45,
+                        heightMm: 55,
+                        qtyInSet: 1,
+                        rotLock: 'auto',
+                        normPoly: RECT_NORM_POLY.map(pt => ({ ...pt }))
+                    });
+                    comboAutoNest = comboManualNest = null;
+                    comboState.selectedCylinderId = null;
+                    $('comboDeepSummaryBadge')?.classList.add('hidden');
+                    saveState();
+                    renderComboRectList();
+                    updateAll();
+                });
+
+                document.querySelectorAll('.combo-pshape-btn').forEach(btn => btn.addEventListener('click', () => {
+                    comboState.packShape = btn.dataset.pshape || 'auto_cluster';
+                    syncPackShapeUI(comboState.packShape);
+                    comboManualNest = null;
+                    comboState.selectedMode = 'manual';
+                    comboState.selectedCylinderId = null;
+                    saveState();
+                    updateAll();
+                }));
+                document.querySelectorAll('.combo-nmode-btn').forEach(btn => btn.addEventListener('click', () => {
+                    comboState.nestStrategy = btn.dataset.nmode || 'free_rot';
+                    syncNestStrategyUI('combo', comboState.nestStrategy);
+                    comboManualNest = null;
+                    comboState.selectedMode = 'manual';
+                    comboState.selectedCylinderId = null;
+                    saveState();
+                    updateAll();
+                }));
+                document.querySelectorAll('.combo-sets-btn').forEach(btn => btn.addEventListener('click', () => {
+                    comboState.targetSets = +btn.dataset.sets || 0;
+                    syncTargetSetsButtonsUI('combo', comboState.targetSets);
+                    comboManualNest = null;
+                    updateAll();
+                }));
+                on('btnRunComboDeepNest', 'click', () => executeDeepNestForModule('combo_rect'));
 
                 // SVG-модуль
                 on('svgFileInput', 'change', e => {
@@ -2510,6 +3480,14 @@
                 on('btnPhotoMultiModule', 'click', () => { photoState.multiMode = 'module'; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); });
                 on('btnPhotoMultiSeparate', 'click', () => { photoState.multiMode = 'separate'; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; updatePhotoButtonsAndMulti(); updateAll(); });
 
+                document.querySelectorAll('.photo-nmode-btn').forEach(btn => btn.addEventListener('click', () => {
+                    photoState.nestStrategy = btn.dataset.nmode || 'free_rot';
+                    if (photoState.nestStrategy === 'valet') photoState.pairValet = true;
+                    if ($('photoPairValet')) $('photoPairValet').checked = !!photoState.pairValet;
+                    syncNestStrategyUI('photo', photoState.nestStrategy);
+                    photoManualNest = null;
+                    updateAll();
+                }));
                 document.querySelectorAll('.photo-angle-btn').forEach(btn => btn.addEventListener('click', () => {
                     photoState.angleStep = +btn.dataset.step || 15;
                     syncAngleButtonsUI('photo', photoState.angleStep);
@@ -2523,6 +3501,13 @@
                 on('btnPhotoDownloadSvg', 'click', downloadActivePhotoSvg);
 
                 // Свободное перемещение
+                on('chkComboEvenSpread', 'change', e => {
+                    comboState.evenSpread = e.target.checked;
+                    updateAll();
+                });
+                on('chkKeepAngleRenest', 'change', e => {
+                    state.keepAngleOnRenest = e.target.checked;
+                });
                 on('chkFreeMove', 'change', e => {
                     const mod = getActiveMod();
                     if (e.target.checked) {
@@ -2535,6 +3520,14 @@
                 on('chkMagnetRotate', 'change', e => { state.magnetOnRotate = e.target.checked; });
                 on('chkAutoCylinder', 'change', e => { state.autoCylinder = e.target.checked; if (state.autoCylinder) { autoFitCylinderAndMaterial(true); updateAll(); } });
                 on('chkMasterSync', 'change', e => { state.masterSync = e.target.checked; updateAll(); });
+                on('chkTrimOverflow', 'change', e => {
+                    state.trimOverflowInFree = e.target.checked;
+                    if (state.trimOverflowInFree && window.__calc?.activeRow) {
+                        const mod = getActiveMod(), items = mod.getFreeItems();
+                        syncMasterSetToClones(items, window.__calc.activeCalc.minGap, window.__calc.activeRow.rapport);
+                    }
+                    updateAll();
+                });
                 on('btnUndoFree', 'click', undoLastFreeAction);
                 window.addEventListener('keydown', e => {
                     if ((e.ctrlKey || e.metaKey) && !e.shiftKey && (e.key === 'z' || e.key === 'Z' || e.key === 'я' || e.key === 'Я')) {
@@ -2556,9 +3549,13 @@
                     it.rotDeg = deg;
                     if ($('labelRotateVal')) $('labelRotateVal').textContent = `${fmt(deg, 1)}°`;
                     const { activeCalc, activeRow } = window.__calc;
-                    if (state.magnetOnRotate) snapSelectedLeft(it, items, activeCalc.minGap, activeRow.rapport);
-                    if (state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, activeCalc.minGap);
-                    autoFitCylinderAndMaterial(false);
+                    if (state.magnetOnRotate) {
+                        const scopeItems = (state.masterSync && hasMultipleSets(items) && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0)
+                            ? items.filter(x => (x.setIdx || 0) === 0 && (x.rowIdx || 0) === 0)
+                            : items;
+                        snapSelectedLeft(it, scopeItems, activeCalc.minGap, activeRow.rapport);
+                    }
+                    if (state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, activeCalc.minGap, activeRow.rapport);
                     updateAll();
                 };
                 on('sliderRotate', 'pointerdown', () => { rotSliderSnapshotPushed = false; });
@@ -2574,13 +3571,34 @@
                     pushFreeHistory(mod);
                     it.normPoly = it.normPoly.map(p => ({ x: -p.x, y: p.y })).reverse();
                     it.isFlipped = !it.isFlipped;
+
+                    if (state.tab === 'svg') {
+                        const srcSh = svgShapes.find(s => s.id === it.shapeId);
+                        if (srcSh) {
+                            srcSh.normPoly = it.normPoly.map(p => ({ x: p.x, y: p.y }));
+                            srcSh.isFlipped = !!it.isFlipped;
+                            renderSvgShapesList();
+                        }
+                    } else if (state.tab === 'photo') {
+                        const rawId = String(it.shapeId || '').replace(/^ph_/, '');
+                        const srcPh = photoShapes.find(s => String(s.id) === rawId);
+                        if (srcPh) {
+                            srcPh.isFlipped = !!it.isFlipped;
+                            renderPhotoDetectedCards();
+                        }
+                    }
+
                     const { activeCalc, activeRow } = window.__calc;
-                    if (state.magnetOnRotate) snapSelectedLeft(it, items, activeCalc.minGap, activeRow.rapport);
-                    if (state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, activeCalc.minGap);
+                    if (state.magnetOnRotate) {
+                        const scopeItems = (state.masterSync && hasMultipleSets(items) && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0)
+                            ? items.filter(x => (x.setIdx || 0) === 0 && (x.rowIdx || 0) === 0)
+                            : items;
+                        snapSelectedLeft(it, scopeItems, activeCalc.minGap, activeRow.rapport);
+                    }
+                    if (state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, activeCalc.minGap, activeRow.rapport);
                     if ($('btnRenestFromFree')) $('btnRenestFromFree').classList.add('ring-2', 'ring-amber-400');
-                    autoFitCylinderAndMaterial(true);
                     updateAll();
-                    showToast('Фигура отражена — можно нажать «Пересчитать нестинг»');
+                    showToast('Фигура отражена — нажмите «Пересчитать нестинг»');
                 });
                 on('btnRenestFromFree', 'click', renestFromFreeItems);
                 on('btnSnapLeft', 'click', () => {
@@ -2588,7 +3606,7 @@
                     if (!it) return;
                     pushFreeHistory(mod);
                     snapSelectedLeft(it, items, window.__calc.activeCalc.minGap, window.__calc.activeRow.rapport);
-                    if (state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, window.__calc.activeCalc.minGap);
+                    if (state.masterSync && (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) syncMasterSetToClones(items, window.__calc.activeCalc.minGap, window.__calc.activeRow.rapport);
                     autoFitCylinderAndMaterial(true); updateAll();
                 });
                 on('btnDistributeEvenX', 'click', () => { pushFreeHistory(); distributeEvenlyAlongRapport(); });
@@ -2635,12 +3653,20 @@
 
                 on('btnReset', 'click', () => {
                     rectState = { width: 40, height: 60, autoStreams: 3, manualStreams: 3, selectedMode: 'auto', selectedCylinderId: null, freeMove: false, freeItems: [], selectedFreeUid: null, freeHistory: [] };
+                    comboShapes = [
+                        { id: 'crect_1', name: 'Этикетка A', color: SHAPE_COLORS[0], widthMm: 60, heightMm: 80, qtyInSet: 1, rotLock: 'auto', normPoly: RECT_NORM_POLY.map(p => ({ ...p })) },
+                        { id: 'crect_2', name: 'Этикетка B', color: SHAPE_COLORS[1], widthMm: 35, heightMm: 60, qtyInSet: 1, rotLock: 'auto', normPoly: RECT_NORM_POLY.map(p => ({ ...p })) }
+                    ];
+                    comboAutoNest = comboManualNest = null; comboFreeItems = [];
+                    comboState = { autoStreams: 1, manualStreams: 1, selectedMode: 'auto', selectedCylinderId: null, packShape: 'auto_cluster', nestStrategy: 'free_rot', angleStep: 90, targetSets: 0, summary: '', freeMove: false, selectedFreeUid: null, freeHistory: [] };
                     svgShapes = []; svgAutoNest = svgManualNest = null; svgFreeItems = [];
                     svgState.angleStep = 15; svgState.targetSets = 0; svgState.selectedCylinderId = null;
                     photoShapes = []; photoAutoNest = photoManualNest = null; photoFreeItems = [];
-                    photoState.angleStep = 15; photoState.targetSets = 0; photoState.detectMode = 'dark'; photoState.selectedCylinderId = null;
+                    photoState.nestStrategy = 'free_rot'; photoState.angleStep = 15; photoState.targetSets = 0; photoState.detectMode = 'dark'; photoState.selectedCylinderId = null;
+                    syncPackShapeUI('auto_cluster'); syncNestStrategyUI('combo', 'free_rot'); syncTargetSetsButtonsUI('combo', 0);
                     syncAngleButtonsUI('svg', 15); syncTargetSetsButtonsUI('svg', 0);
-                    syncAngleButtonsUI('photo', 15); syncTargetSetsButtonsUI('photo', 0); syncDetectModeButtonsUI('dark');
+                    syncNestStrategyUI('photo', 'free_rot'); syncAngleButtonsUI('photo', 15); syncTargetSetsButtonsUI('photo', 0); syncDetectModeButtonsUI('dark');
+                    $('comboDeepSummaryBadge')?.classList.add('hidden');
                     state = { tab: 'rect', orderName: 'НАЗВАНИЕ', minGap: 2, globalStreams: 3, streamGap: 3, magnetOnRotate: true, autoCylinder: true, masterSync: true };
                     $('inputOrderName').value = state.orderName; $('inputWidth').value = 40; $('inputHeight').value = 60; $('inputMinGap').value = 2;
                     $('inputGlobalStreams').value = 3; $('inputStreamGap').value = 3; $('autoStreams').value = 3; $('manualStreams').value = 3;
