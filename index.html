@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-title" content="Раскладка клише">
     <meta name="theme-color" content="#0f172a">
     <link id="pwaManifestLink" rel="manifest" href="">
-    <title>Калькулятор раскладки клише</title>
+    <title>Калькулятор раскладки клише · V28</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -212,7 +212,7 @@
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
                             <button id="btnLoadBottleDemo" type="button" class="px-2.5 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5">
                                 <svg class="w-3.5 h-3.5 text-emerald-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1"/><circle cx="17.5" cy="6.5" r="3.5"/><path d="M14 15a5 5 0 0 1 7 0v5h-7z"/></svg>
-                                <span>Набор бутылка (3 формы)</span>
+                                <span>Тестовый набор (3 формы)</span>
                             </button>
                             <button id="btnLoadSingleArcDemo" type="button" class="px-2.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-semibold transition cursor-pointer flex items-center justify-center gap-1.5">
                                 <svg class="w-3.5 h-3.5 text-amber-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 4a9 9 0 0 1 0 16l-2-3.5a5 5 0 0 0 0-9z"/></svg>
@@ -647,18 +647,18 @@
                 </div>
 
                 <div id="freeControlsBar" class="hidden flex flex-col gap-2 pt-1.5 border-t border-slate-100 w-full min-w-0">
-                    <div class="flex flex-wrap items-center gap-1.5 bg-slate-50 border border-slate-200 rounded-xl px-2 py-1.5 w-full min-w-0">
-                        <div class="flex items-center gap-1.5 flex-1 min-w-[150px]">
+                    <div class="flex flex-col sm:flex-row sm:items-center gap-2 bg-slate-50 border border-slate-200 rounded-xl px-2.5 py-2 w-full min-w-0">
+                        <div class="flex items-center gap-2 flex-1 min-w-0">
                             <span class="text-[11px] font-semibold text-slate-500 shrink-0">Угол:</span>
                             <input id="sliderRotate" type="range" min="-180" max="180" step="0.5" value="0" class="flex-1 min-w-[60px] accent-emerald-600 cursor-pointer">
-                            <span id="labelRotateVal" class="text-xs font-mono-num font-bold text-slate-900 w-11 text-right shrink-0">0°</span>
-                            <span id="badgeFlipped" class="hidden px-1.5 py-0.5 rounded bg-violet-100 border border-violet-300 text-violet-800 text-[10px] font-bold shrink-0">Отражена ⇄</span>
+                            <span id="labelRotateVal" class="text-xs font-mono-num font-bold text-slate-900 w-12 text-right shrink-0">0°</span>
+                            <span id="badgeFlipped" class="hidden px-1.5 py-0.5 rounded bg-violet-100 border border-violet-300 text-violet-800 text-[10px] font-bold shrink-0 whitespace-nowrap">⇄ Отраж.</span>
                         </div>
-                        <div class="flex flex-wrap items-center gap-1">
-                            <button type="button" data-rot="-90" class="btn-quick-rot px-2 py-0.5 rounded bg-white border border-slate-300 text-[11px] font-mono-num font-bold cursor-pointer">-90°</button>
-                            <button type="button" data-rot="0" class="btn-quick-rot px-2 py-0.5 rounded bg-white border border-slate-300 text-[11px] font-mono-num font-bold cursor-pointer">0°</button>
-                            <button type="button" data-rot="90" class="btn-quick-rot px-2 py-0.5 rounded bg-white border border-slate-300 text-[11px] font-mono-num font-bold cursor-pointer">+90°</button>
-                            <button type="button" data-rot="180" class="btn-quick-rot px-2 py-0.5 rounded bg-white border border-slate-300 text-[11px] font-mono-num font-bold cursor-pointer">180°</button>
+                        <div class="flex items-center gap-1 shrink-0 flex-wrap">
+                            <button type="button" data-rot="-90" class="btn-quick-rot px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-mono-num font-bold cursor-pointer">-90°</button>
+                            <button type="button" data-rot="0" class="btn-quick-rot px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-mono-num font-bold cursor-pointer">0°</button>
+                            <button type="button" data-rot="90" class="btn-quick-rot px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-mono-num font-bold cursor-pointer">+90°</button>
+                            <button type="button" data-rot="180" class="btn-quick-rot px-2 py-1 rounded-lg bg-white hover:bg-slate-100 border border-slate-300 text-[11px] font-mono-num font-bold cursor-pointer">180°</button>
                         </div>
                     </div>
                     <div class="flex flex-wrap items-center gap-1.5 w-full min-w-0">
@@ -1497,14 +1497,74 @@
             return best;
         }
 
-        async function runMultiShapeDeepNest(activeShapes, minGap, angleStep, onProg, strategy = 'free_rot') {
+        // SVG v27: repeatable column with opposing copies, contour-checked.
+        let svgValetColumnCache = null;
+        function buildSvgValetColumn(shapes, minGap) {
+            const key = JSON.stringify([minGap, shapes]);
+            if (svgValetColumnCache && svgValetColumnCache.key === key) return svgValetColumnCache.value;
+            const value = computeSvgValetColumn(shapes, minGap);
+            svgValetColumnCache = {key,value};
+            return value;
+        }
+        function computeSvgValetColumn(shapes, minGap) {
+            if (!shapes.some(sh => Math.round(sh.qtyInSet || 0) >= 2)) return null;
+            const gap = Math.max(0.001, minGap) + 0.025;
+            const items = [];
+            let y = 0;
+            const make = (sh, angle) => {
+                const it = { shapeId: sh.id, name: sh.name, color: sh.color, cxMm: 0, cyMm: 0,
+                    wMm: sh.widthMm, hMm: sh.heightMm, rotDeg: angle, isFlipped: !!sh.isFlipped, normPoly: sh.normPoly };
+                const b = getPolyBounds(getWorldPoly(it));
+                it.cxMm -= b.minX; it.cyMm -= b.minY;
+                return it;
+            };
+            for (const sh of shapes) {
+                const a = make(sh, 90), b = make(sh, -90);
+                const pa = getWorldPoly(a), pb = getWorldPoly(b), ba = getPolyBounds(pa), bb = getPolyBounds(pb);
+                let best = null;
+                if (sh.qtyInSet >= 2) {
+                    // Keep the pair within the width of one repeat; search both vertical orders.
+                    for (const [first, second, p1, p2, b1, b2] of [[a,b,pa,pb,ba,bb],[b,a,pb,pa,bb,ba]]) {
+                        const dx = (b1.width - b2.width) / 2;
+                        const safe = dy => polyMinDistance(p1, translatePoly(p2, dx, dy)) >= gap;
+                        let hi = b1.height + gap, lo = hi;
+                        for (let t = hi - 0.5; t >= 0; t -= 0.5) {
+                            if (!safe(t)) { lo = t; break; }
+                            hi = t; lo = t;
+                        }
+                        for (let k=0; k<14; k++) { const mid=(lo+hi)/2; if(safe(mid)) hi=mid; else lo=mid; }
+                        const h = Math.max(b1.height, hi+b2.height);
+                        if (!best || h < best.h) best = { first, second, dx, dy:hi, h };
+                    }
+                }
+                let n = Math.round(sh.qtyInSet || 0);
+                while (n >= 2 && best) {
+                    items.push({...best.first, uid:nextUid++, cyMm:best.first.cyMm+y},
+                        {...best.second, uid:nextUid++, cxMm:best.second.cxMm+best.dx, cyMm:best.second.cyMm+y+best.dy});
+                    y += best.h + gap; n -= 2;
+                }
+                while (n-- > 0) { items.push({...a, uid:nextUid++, cyMm:a.cyMm+y}); y += ba.height+gap; }
+            }
+            if (!items.length) return null;
+            const polys=items.map(getWorldPoly), bounds=polys.map(getPolyBounds);
+            for(let i=0;i<items.length;i++) for(let j=0;j<i;j++) {
+                if(polyMinDistance(polys[i],polys[j]) < gap-0.001) return null;
+            }
+            const widthMm=Math.max(...bounds.map(b=>b.maxX)), heightMm=Math.max(...bounds.map(b=>b.maxY));
+            return {widthMm,heightMm,pitchXMm:widthMm+gap,setsPerUnit:1,labelAreaMm2:polys.reduce((s,p)=>s+polyArea(p),0),items};
+        }
+
+        async function runMultiShapeDeepNest(activeShapes, minGap, angleStep, onProg, strategy = 'free_rot', allowExplicitPairs = true) {
             const parts = [];
             activeShapes.forEach(sh => {
                 for (let i = 0; i < Math.max(0, Math.round(sh.qtyInSet || 0)); i++) {
                     parts.push({ shape: sh, area: sh.widthMm * sh.heightMm });
                 }
             });
-            parts.sort((a, b) => b.area - a.area);
+            const hasAnyMirror = activeShapes.some(s => s.isMirrorCopy);
+            if (!hasAnyMirror) {
+                parts.sort((a, b) => b.area - a.area);
+            }
             if (!parts.length) return null;
 
             const cell = 1.0;
@@ -1533,53 +1593,8 @@
                 return { w, h, pad, b, pts };
             };
 
-            const packWithOrder = async (orderedParts, reportBase) => {
-                const gridW = 360, gridH = 260, board = new Uint8Array(gridW * gridH), placed = [];
-                let curMaxX = 0, curMaxY = 0;
-
-                for (let pIdx = 0; pIdx < orderedParts.length; pIdx++) {
-                    const part = orderedParts[pIdx];
-                    const testAngs = strategy === 'no_rot' ? [0] : angles;
-                    let best = null;
-                    for (let aIdx = 0; aIdx < testAngs.length; aIdx++) {
-                        const ang = testAngs[aIdx];
-                        if (aIdx % 4 === 0 && typeof onProg === 'function') {
-                            onProg(`Укладка «${part.shape.name}» (${ang}°)...`, reportBase + ((pIdx + aIdx / testAngs.length) / orderedParts.length) * 38);
-                            await yieldFrame();
-                        }
-                        const r = rast(part.shape, ang, minGap / 2);
-                        const maxX = Math.min(gridW - r.w - 1, Math.max(24, curMaxX + r.w + 4));
-                        const maxY = Math.min(gridH - r.h - 1, Math.max(24, curMaxY + r.h + 4));
-                        const st = 1;
-                        for (let y = 0; y <= maxY; y += st) {
-                            for (let x = 0; x <= maxX; x += st) {
-                                let ok = true;
-                                for (let k = 0; k < r.pts.length; k++) if (board[(y + r.pts[k][1]) * gridW + (x + r.pts[k][0])]) { ok = false; break; }
-                                if (!ok) continue;
-                                const nX = Math.max(curMaxX, x + r.w), nY = Math.max(curMaxY, y + r.h);
-                                const boxArea = nX * nY;
-                                const sc = strategy === 'no_rot'
-                                    ? (nX * 100000 + boxArea * 12 + nY * 400 + x * 5 + y)
-                                    : (boxArea * 40 + nY * 900 + nX * 700 + y * 5 + x);
-                                if (!best || sc < best.sc) best = { x, y, ang, r, sc };
-                            }
-                        }
-                    }
-                    if (best) {
-                        for (let k = 0; k < best.r.pts.length; k++) board[(best.y + best.r.pts[k][1]) * gridW + (best.x + best.r.pts[k][0])] = 1;
-                        curMaxX = Math.max(curMaxX, best.x + best.r.w); curMaxY = Math.max(curMaxY, best.y + best.r.h);
-                        placed.push({
-                            uid: nextUid++, shapeId: part.shape.id, name: part.shape.name, color: part.shape.color,
-                            cxMm: (best.x + best.r.pad) * cell - best.r.b.minX,
-                            cyMm: (best.y + best.r.pad) * cell - best.r.b.minY,
-                            wMm: part.shape.widthMm, hMm: part.shape.heightMm,
-                            rotDeg: best.ang, isFlipped: !!part.shape.isFlipped,
-                            normPoly: part.shape.normPoly.map(p => ({ x: p.x, y: p.y }))
-                        });
-                    }
-                }
-                if (!placed.length) return null;
-
+            const finalizeModule = (placed, allowBlockRot90 = true) => {
+                if (!placed || !placed.length) return null;
                 for (let i = 1; i < placed.length; i++) snapSelectedLeft(placed[i], placed.slice(0, i + 1), minGap, 400);
 
                 let mnX = Infinity, mnY = Infinity, mxX = -Infinity, mxY = -Infinity, totalArea = 0;
@@ -1597,8 +1612,7 @@
                     setsPerUnit: 1, labelAreaMm2: totalArea, items: placed
                 };
 
-                // Проверяем также поворот собранного модуля целиком на 90° (если разрешены повороты)
-                if (strategy !== 'no_rot') {
+                if (allowBlockRot90 && strategy !== 'no_rot') {
                     const rotItems = placed.map(it => ({
                         ...it,
                         cxMm: modH - it.cyMm,
@@ -1615,7 +1629,8 @@
                         for (const cyl of CYLINDERS) {
                             const d = computeEvenCylinderDistribution(cyl.rapport, m.widthMm, m.pitchXMm, minGap);
                             const mw = m.heightMm + 11;
-                            s += d.countLen * 120 + (d.countLen > 0 ? ((d.countLen * totalArea) / (cyl.rapport * mw)) * 80 : 0);
+                            const fill = d.countLen > 0 ? ((d.countLen * totalArea) / (cyl.rapport * mw)) * 100 : 0;
+                            s += d.countLen * 140 + fill * 120;
                         }
                         return s - (m.heightMm + 11) * 1.5;
                     };
@@ -1625,34 +1640,421 @@
                 return baseMod;
             };
 
+            const packWithOrder = async (orderedParts, reportBase, compactBias = false) => {
+                const gridW = 360, gridH = 260, board = new Uint8Array(gridW * gridH), placed = [];
+                let curMaxX = 0, curMaxY = 0;
+
+                for (let pIdx = 0; pIdx < orderedParts.length; pIdx++) {
+                    const part = orderedParts[pIdx];
+                    const testAngs = strategy === 'no_rot' ? [0] : angles;
+                    let best = null;
+                    const partFixedAng = (strategy === 'no_rot' && part.shape.lockedRotDeg !== null && isFinite(part.shape.lockedRotDeg))
+                        ? [part.shape.lockedRotDeg]
+                        : testAngs;
+                    for (let aIdx = 0; aIdx < partFixedAng.length; aIdx++) {
+                        const ang = partFixedAng[aIdx];
+                        if (aIdx % 4 === 0 && typeof onProg === 'function') {
+                            onProg(`Укладка «${part.shape.name}» (${ang}°)...`, reportBase + ((pIdx + aIdx / partFixedAng.length) / orderedParts.length) * 35);
+                            await yieldFrame();
+                        }
+                        const r = rast(part.shape, ang, minGap / 2);
+                        const maxX = Math.min(gridW - r.w - 1, Math.max(24, curMaxX + r.w + 4));
+                        const maxY = Math.min(gridH - r.h - 1, Math.max(24, curMaxY + r.h + 4));
+                        const st = 1;
+                        for (let y = 0; y <= maxY; y += st) {
+                            for (let x = 0; x <= maxX; x += st) {
+                                let ok = true;
+                                for (let k = 0; k < r.pts.length; k++) if (board[(y + r.pts[k][1]) * gridW + (x + r.pts[k][0])]) { ok = false; break; }
+                                if (!ok) continue;
+                                const nX = Math.max(curMaxX, x + r.w), nY = Math.max(curMaxY, y + r.h);
+                                const boxArea = nX * nY;
+                                const sc = strategy === 'no_rot'
+                                    ? (nX * 100000 + boxArea * 12 + nY * 400 + x * 5 + y)
+                                    : compactBias
+                                        ? (nX * 2600 + boxArea * 28 + nY * 650 + y * 6 + x * 4)
+                                        : (boxArea * 40 + nY * 900 + nX * 700 + y * 5 + x);
+                                if (!best || sc < best.sc) best = { x, y, ang, r, sc };
+                            }
+                        }
+                    }
+                    if (best) {
+                        for (let k = 0; k < best.r.pts.length; k++) board[(best.y + best.r.pts[k][1]) * gridW + (best.x + best.r.pts[k][0])] = 1;
+                        curMaxX = Math.max(curMaxX, best.x + best.r.w); curMaxY = Math.max(curMaxY, best.y + best.r.h);
+                        placed.push({
+                            uid: nextUid++, shapeId: part.shape.id, name: part.shape.name, color: part.shape.color,
+                            cxMm: (best.x + best.r.pad) * cell - best.r.b.minX,
+                            cyMm: (best.y + best.r.pad) * cell - best.r.b.minY,
+                            wMm: part.shape.widthMm, hMm: part.shape.heightMm,
+                            rotDeg: best.ang, isFlipped: !!part.shape.isFlipped,
+                            normPoly: part.shape.normPoly.map(p => ({ x: p.x, y: p.y }))
+                        });
+                    }
+                }
+                return finalizeModule(placed, true);
+            };
+
+            // Дополнительная стратегия: плотная «кучка» / парная сборка мелких деталей в ряд/столбик под крупные с контролем ширины по X
+            const packClusterPairs = async () => {
+                const sorted = [...parts].sort((a, b) => b.area - a.area);
+                const gridW = 360, gridH = 260, board = new Uint8Array(gridW * gridH), placed = [];
+                let curMaxX = 0, curMaxY = 0;
+
+                for (let pIdx = 0; pIdx < sorted.length; pIdx++) {
+                    const part = sorted[pIdx];
+                    const testAngs = strategy === 'no_rot' ? [0] : angles;
+                    let best = null;
+                    for (let aIdx = 0; aIdx < testAngs.length; aIdx++) {
+                        const ang = testAngs[aIdx];
+                        const r = rast(part.shape, ang, minGap / 2);
+                        const limitX = curMaxX > 0 ? Math.min(gridW - r.w - 1, Math.max(r.w + 2, curMaxX + 2)) : (gridW - r.w - 1);
+                        const limitY = Math.min(gridH - r.h - 1, Math.max(24, curMaxY + r.h + 4));
+                        for (let y = 0; y <= limitY; y += 1) {
+                            for (let x = 0; x <= limitX; x += 1) {
+                                let ok = true;
+                                for (let k = 0; k < r.pts.length; k++) if (board[(y + r.pts[k][1]) * gridW + (x + r.pts[k][0])]) { ok = false; break; }
+                                if (!ok) continue;
+                                const nX = Math.max(curMaxX, x + r.w), nY = Math.max(curMaxY, y + r.h);
+                                const sc = nX * 4500 + nY * 700 + (nX * nY) * 20 + y * 5 + x * 3;
+                                if (!best || sc < best.sc) best = { x, y, ang, r, sc };
+                            }
+                        }
+                    }
+                    if (best) {
+                        for (let k = 0; k < best.r.pts.length; k++) board[(best.y + best.r.pts[k][1]) * gridW + (best.x + best.r.pts[k][0])] = 1;
+                        curMaxX = Math.max(curMaxX, best.x + best.r.w); curMaxY = Math.max(curMaxY, best.y + best.r.h);
+                        placed.push({
+                            uid: nextUid++, shapeId: part.shape.id, name: part.shape.name, color: part.shape.color,
+                            cxMm: (best.x + best.r.pad) * cell - best.r.b.minX,
+                            cyMm: (best.y + best.r.pad) * cell - best.r.b.minY,
+                            wMm: part.shape.widthMm, hMm: part.shape.heightMm,
+                            rotDeg: best.ang, isFlipped: !!part.shape.isFlipped,
+                            normPoly: part.shape.normPoly.map(p => ({ x: p.x, y: p.y }))
+                        });
+                    }
+                }
+                return finalizeModule(placed, true);
+            };
+
             if (typeof onProg === 'function') onProg('Точная полигональная доводка...', 88);
             await yieldFrame();
 
-            // Пробуем два порядка укладки: от крупного к мелкому и «вложение мелких в выемки крупных»
             const orderA = [...parts].sort((a, b) => b.area - a.area);
             const orderB = parts.length >= 3
                 ? [orderA[0], orderA[orderA.length - 1], ...orderA.slice(1, -1)]
                 : [...orderA].reverse();
 
-            const modA = await packWithOrder(orderA, 8);
-            const modB = await packWithOrder(orderB, 48);
+            // Четвёртый проход: укладка с приоритетом плотного горизонтального прилегания (меньший штраф за Y, выше бонус за компактный X и малый цилиндр)
+            const packCompactX = async () => {
+                const ordered = [...parts].sort((a, b) => (a.area - b.area) || (b.shape.heightMm - a.shape.heightMm));
+                const gridW = 360, gridH = 260, board = new Uint8Array(gridW * gridH), placed = [];
+                let curMaxX = 0, curMaxY = 0;
+
+                for (let pIdx = 0; pIdx < ordered.length; pIdx++) {
+                    const part = ordered[pIdx];
+                    const testAngs = strategy === 'no_rot' ? [0] : angles;
+                    let best = null;
+                    for (let aIdx = 0; aIdx < testAngs.length; aIdx++) {
+                        const ang = testAngs[aIdx];
+                        const r = rast(part.shape, ang, minGap / 2);
+                        const maxX = Math.min(gridW - r.w - 1, Math.max(24, curMaxX + r.w + 4));
+                        const maxY = Math.min(gridH - r.h - 1, Math.max(24, curMaxY + r.h + 4));
+                        for (let y = 0; y <= maxY; y += 1) {
+                            for (let x = 0; x <= maxX; x += 1) {
+                                let ok = true;
+                                for (let k = 0; k < r.pts.length; k++) if (board[(y + r.pts[k][1]) * gridW + (x + r.pts[k][0])]) { ok = false; break; }
+                                if (!ok) continue;
+                                const nX = Math.max(curMaxX, x + r.w), nY = Math.max(curMaxY, y + r.h);
+                                const sc = nX * 5200 + (nX * nY) * 15 + nY * 320 + x * 4 + y * 2;
+                                if (!best || sc < best.sc) best = { x, y, ang, r, sc };
+                            }
+                        }
+                    }
+                    if (best) {
+                        for (let k = 0; k < best.r.pts.length; k++) board[(best.y + best.r.pts[k][1]) * gridW + (best.x + best.r.pts[k][0])] = 1;
+                        curMaxX = Math.max(curMaxX, best.x + best.r.w); curMaxY = Math.max(curMaxY, best.y + best.r.h);
+                        placed.push({
+                            uid: nextUid++, shapeId: part.shape.id, name: part.shape.name, color: part.shape.color,
+                            cxMm: (best.x + best.r.pad) * cell - best.r.b.minX,
+                            cyMm: (best.y + best.r.pad) * cell - best.r.b.minY,
+                            wMm: part.shape.widthMm, hMm: part.shape.heightMm,
+                            rotDeg: best.ang, isFlipped: !!part.shape.isFlipped,
+                            normPoly: part.shape.normPoly.map(p => ({ x: p.x, y: p.y }))
+                        });
+                    }
+                }
+                return finalizeModule(placed, true);
+            };
+
+            const packInterlockingValetPairs = async () => {
+                if (strategy === 'no_rot' || !allowExplicitPairs) return null;
+                const groups = new Map();
+                parts.forEach((p, i) => {
+                    const key = p.shape.id;
+                    if (!groups.has(key)) groups.set(key, []);
+                    groups.get(key).push({ ...p, origIdx: i });
+                });
+
+                let pairFound = false;
+                for (const arr of groups.values()) {
+                    if (arr.length >= 2) { pairFound = true; break; }
+                }
+                if (!pairFound) return null;
+
+                const subCell = 0.5;
+                const rastPolyWithPad = (poly, padMm) => {
+                    const b = getPolyBounds(poly);
+                    const pad = Math.ceil(padMm / subCell) + 2;
+                    const w = Math.ceil(b.width / subCell) + pad * 2;
+                    const h = Math.ceil(b.height / subCell) + pad * 2;
+                    const c = document.createElement('canvas');
+                    c.width = Math.max(4, w);
+                    c.height = Math.max(4, h);
+                    const ctx = c.getContext('2d');
+                    ctx.fillStyle = '#000';
+                    ctx.strokeStyle = '#000';
+                    ctx.lineWidth = Math.max(0.5, (padMm * 2) / subCell);
+                    ctx.lineJoin = 'round';
+                    ctx.beginPath();
+                    poly.forEach((pt, idx) => {
+                        const px = (pt.x - b.minX) / subCell + pad;
+                        const py = (pt.y - b.minY) / subCell + pad;
+                        if (idx === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+                    });
+                    ctx.closePath();
+                    ctx.fill();
+                    if (padMm > 0) ctx.stroke();
+                    const imgData = ctx.getImageData(0, 0, c.width, c.height).data;
+                    const pts = [];
+                    for (let y = 0; y < c.height; y++) {
+                        for (let x = 0; x < c.width; x++) {
+                            if (imgData[(y * c.width + x) * 4 + 3] > 20) pts.push([x, y]);
+                        }
+                    }
+                    return { w: c.width, h: c.height, pad, b, pts };
+                };
+
+                const metaUnits = [];
+                for (const [, arr] of groups.entries()) {
+                    let k = 0;
+                    while (k + 1 < arr.length) {
+                        const sh = arr[k].shape;
+                        let bestPair = null;
+
+                        // Создаём нижнюю деталь (+90°) и верхнюю деталь (-90° / 270°), затем накладываем их друг на друга с зазором >= minGap
+                        const orientations = [
+                            { botDeg: 90, topDeg: -90 },
+                            { botDeg: -90, topDeg: 90 }
+                        ];
+
+                        for (const ori of orientations) {
+                            const botRaw = {
+                                shapeId: sh.id, name: sh.name, color: sh.color,
+                                cxMm: 0, cyMm: 0, wMm: sh.widthMm, hMm: sh.heightMm,
+                                rotDeg: ori.botDeg, isFlipped: !!sh.isFlipped,
+                                normPoly: sh.normPoly.map(p => ({ x: p.x, y: p.y }))
+                            };
+                            const bBot0 = getPolyBounds(getWorldPoly(botRaw));
+                            const botItem = { ...botRaw, cxMm: -bBot0.minX, cyMm: -bBot0.minY };
+                            const polyBot = getWorldPoly(botItem);
+                            const bBot = getPolyBounds(polyBot);
+
+                            const topRaw = {
+                                shapeId: sh.id, name: sh.name, color: sh.color,
+                                cxMm: 0, cyMm: 0, wMm: sh.widthMm, hMm: sh.heightMm,
+                                rotDeg: ori.topDeg, isFlipped: !!sh.isFlipped,
+                                normPoly: sh.normPoly.map(p => ({ x: p.x, y: p.y }))
+                            };
+                            const polyTop0 = getWorldPoly(topRaw);
+                            const bTop0 = getPolyBounds(polyTop0);
+
+                            const xSteps = 32;
+                            for (let xi = 0; xi <= xSteps; xi++) {
+                                const fracX = xi / xSteps;
+                                const dx = (-bTop0.width * 0.8) + (bBot.width + bTop0.width * 0.6) * fracX - bTop0.minX;
+
+                                const startDy = -bTop0.maxY - minGap;
+                                const maxDy = bBot.maxY - bTop0.minY + minGap;
+                                const distAtY = dy => polyMinDistance(polyBot, translatePoly(polyTop0, dx, dy));
+
+                                let lastSafeY = startDy;
+                                let firstBadY = maxDy;
+                                let hitY = false;
+                                for (let dy = startDy + 0.5; dy <= maxDy; dy += 0.5) {
+                                    if (distAtY(dy) < minGap - 0.01) {
+                                        firstBadY = dy;
+                                        hitY = true;
+                                        break;
+                                    }
+                                    lastSafeY = dy;
+                                }
+                                if (!hitY) continue;
+
+                                let lo = lastSafeY, hi = firstBadY;
+                                for (let itStep = 0; itStep < 14; itStep++) {
+                                    const mid = (lo + hi) / 2;
+                                    if (distAtY(mid) >= minGap - 0.01) lo = mid; else hi = mid;
+                                }
+
+                                const topItem = { ...topRaw, cxMm: dx, cyMm: lo };
+                                const raw = [topItem, botItem];
+                                let mnX = Infinity, mnY = Infinity, mxX = -Infinity, mxY = -Infinity;
+                                raw.forEach(x => {
+                                    const xb = getPolyBounds(getWorldPoly(x));
+                                    if (xb.minX < mnX) mnX = xb.minX;
+                                    if (xb.minY < mnY) mnY = xb.minY;
+                                    if (xb.maxX > mxX) mxX = xb.maxX;
+                                    if (xb.maxY > mxY) mxY = xb.maxY;
+                                });
+                                const pw = Math.max(1, mxX - mnX);
+                                const ph = Math.max(1, mxY - mnY);
+                                const score = ph * 1200 + pw * 20 + (pw * ph) * 3;
+                                if (!bestPair || score < bestPair.score) {
+                                    bestPair = {
+                                        isPair: true,
+                                        score,
+                                        w: pw,
+                                        h: ph,
+                                        area: sh.widthMm * sh.heightMm * 2,
+                                        items: raw.map(x => ({ ...x, cxMm: x.cxMm - mnX, cyMm: x.cyMm - mnY }))
+                                    };
+                                }
+                            }
+                        }
+
+                        if (bestPair) {
+                            metaUnits.push(bestPair);
+                        } else {
+                            metaUnits.push({ isPair: false, part: arr[k], area: arr[k].area });
+                            metaUnits.push({ isPair: false, part: arr[k + 1], area: arr[k + 1].area });
+                        }
+                        k += 2;
+                    }
+                    if (k < arr.length) {
+                        metaUnits.push({ isPair: false, part: arr[k], area: arr[k].area });
+                    }
+                }
+
+                metaUnits.sort((a, b) => b.area - a.area);
+                const gridW = Math.ceil(360 / subCell), gridH = Math.ceil(260 / subCell);
+                const board = new Uint8Array(gridW * gridH);
+                const placed = [];
+                let curMaxX = 0, curMaxY = 0;
+
+                for (const u of metaUnits) {
+                    if (u.isPair) {
+                        let bestPos = null;
+                        const pairAngs = [0];
+                        for (const pAng of pairAngs) {
+                            const rad = (pAng * Math.PI) / 180, cos = Math.cos(rad), sin = Math.sin(rad);
+                            const rotPolys = u.items.map(it => {
+                                const wp = getWorldPoly(it);
+                                return wp.map(pt => ({ x: pt.x * cos - pt.y * sin, y: pt.x * sin + pt.y * cos }));
+                            });
+                            const unionPts = rotPolys.flat();
+                            const r = rastPolyWithPad(unionPts, minGap / 2);
+                            const maxX = Math.min(gridW - r.w - 1, Math.max(40, curMaxX + r.w + 6));
+                            const maxY = Math.min(gridH - r.h - 1, Math.max(40, curMaxY + r.h + 6));
+                            for (let y = 0; y <= maxY; y += 2) {
+                                for (let x = 0; x <= maxX; x += 2) {
+                                    let blocked = false;
+                                    for (let idxP = 0; idxP < r.pts.length; idxP++) {
+                                        if (board[(y + r.pts[idxP][1]) * gridW + (x + r.pts[idxP][0])]) { blocked = true; break; }
+                                    }
+                                    if (blocked) continue;
+                                    const nX = Math.max(curMaxX, x + r.w), nY = Math.max(curMaxY, y + r.h);
+                                    const sc = nY * 1800 + (nX * nY) * 18 + nX * 650 + y * 3 + x * 2;
+                                    if (!bestPos || sc < bestPos.sc) bestPos = { x, y, pAng, r, cos, sin, sc };
+                                }
+                            }
+                        }
+                        if (bestPos) {
+                            for (let idxP = 0; idxP < bestPos.r.pts.length; idxP++) {
+                                board[(bestPos.y + bestPos.r.pts[idxP][1]) * gridW + (bestPos.x + bestPos.r.pts[idxP][0])] = 1;
+                            }
+                            curMaxX = Math.max(curMaxX, bestPos.x + bestPos.r.w);
+                            curMaxY = Math.max(curMaxY, bestPos.y + bestPos.r.h);
+                            const offX = (bestPos.x + bestPos.r.pad) * subCell - bestPos.r.b.minX;
+                            const offY = (bestPos.y + bestPos.r.pad) * subCell - bestPos.r.b.minY;
+                            u.items.forEach(sub => {
+                                placed.push({
+                                    uid: nextUid++, shapeId: sub.shapeId, name: sub.name, color: sub.color,
+                                    cxMm: sub.cxMm * bestPos.cos - sub.cyMm * bestPos.sin + offX,
+                                    cyMm: sub.cxMm * bestPos.sin + sub.cyMm * bestPos.cos + offY,
+                                    wMm: sub.wMm, hMm: sub.hMm,
+                                    rotDeg: ((sub.rotDeg + bestPos.pAng + 180) % 360 + 360) % 360 - 180,
+                                    isFlipped: !!sub.isFlipped,
+                                    normPoly: sub.normPoly.map(p => ({ x: p.x, y: p.y }))
+                                });
+                            });
+                        }
+                    } else {
+                        const part = u.part;
+                        let bestPos = null;
+                        for (const ang of angles) {
+                            const poly = getWorldPoly({ cxMm: 0, cyMm: 0, wMm: part.shape.widthMm, hMm: part.shape.heightMm, rotDeg: ang, normPoly: part.shape.normPoly });
+                            const r = rastPolyWithPad(poly, minGap / 2);
+                            const maxX = Math.min(gridW - r.w - 1, Math.max(40, curMaxX + r.w + 6));
+                            const maxY = Math.min(gridH - r.h - 1, Math.max(40, curMaxY + r.h + 6));
+                            for (let y = 0; y <= maxY; y += 2) {
+                                for (let x = 0; x <= maxX; x += 2) {
+                                    let blocked = false;
+                                    for (let idxP = 0; idxP < r.pts.length; idxP++) {
+                                        if (board[(y + r.pts[idxP][1]) * gridW + (x + r.pts[idxP][0])]) { blocked = true; break; }
+                                    }
+                                    if (blocked) continue;
+                                    const nX = Math.max(curMaxX, x + r.w), nY = Math.max(curMaxY, y + r.h);
+                                    const sc = nY * 1800 + (nX * nY) * 18 + nX * 650 + y * 3 + x * 2;
+                                    if (!bestPos || sc < bestPos.sc) bestPos = { x, y, ang, r, sc };
+                                }
+                            }
+                        }
+                        if (bestPos) {
+                            for (let idxP = 0; idxP < bestPos.r.pts.length; idxP++) {
+                                board[(bestPos.y + bestPos.r.pts[idxP][1]) * gridW + (bestPos.x + bestPos.r.pts[idxP][0])] = 1;
+                            }
+                            curMaxX = Math.max(curMaxX, bestPos.x + bestPos.r.w);
+                            curMaxY = Math.max(curMaxY, bestPos.y + bestPos.r.h);
+                            placed.push({
+                                uid: nextUid++, shapeId: part.shape.id, name: part.shape.name, color: part.shape.color,
+                                cxMm: (bestPos.x + bestPos.r.pad) * subCell - bestPos.r.b.minX,
+                                cyMm: (bestPos.y + bestPos.r.pad) * subCell - bestPos.r.b.minY,
+                                wMm: part.shape.widthMm, hMm: part.shape.heightMm,
+                                rotDeg: bestPos.ang, isFlipped: !!part.shape.isFlipped,
+                                normPoly: part.shape.normPoly.map(p => ({ x: p.x, y: p.y }))
+                            });
+                        }
+                    }
+                }
+
+                const hasAnyPairInPlaced = placed.some(p => placed.filter(q => q.shapeId === p.shapeId).length >= 2);
+                return finalizeModule(placed, !hasAnyPairInPlaced);
+            };
+
+            const modA = await packWithOrder(orderA, 8, false);
+            const modB = await packWithOrder(orderB, 42, true);
+            const modC = await packClusterPairs();
+            const modD = await packCompactX();
 
             const rateResult = m => {
                 if (!m) return -1e9;
-                let totalFit = 0, bestFill = 0;
-                for (const cyl of CYLINDERS) {
+                let totalFit = 0, bestFill = 0, smallCylBonus = 0;
+                for (let idx = 0; idx < CYLINDERS.length; idx++) {
+                    const cyl = CYLINDERS[idx];
                     const d = computeEvenCylinderDistribution(cyl.rapport, m.widthMm, m.pitchXMm, minGap);
                     totalFit += d.countLen;
                     if (d.countLen > 0) {
                         const mw = m.heightMm + 11;
                         const fill = ((d.countLen * m.labelAreaMm2) / (cyl.rapport * mw)) * 100;
                         if (fill > bestFill) bestFill = fill;
+                        if (idx <= 1 && fill >= 45) smallCylBonus += (2 - idx) * 600;
                     }
                 }
-                return totalFit * 100 + bestFill * 40 - (m.heightMm + 11) * 2;
+                return totalFit * 90 + bestFill * 85 + smallCylBonus - (m.heightMm + 11) * 1.5;
             };
 
-            return rateResult(modB) > rateResult(modA) ? modB : modA;
+            const allMods = [modA, modB, modC, modD, await packInterlockingValetPairs()].filter(Boolean);
+            if (!allMods.length) return null;
+            return allMods.reduce((best, cur) => rateResult(cur) > rateResult(best) ? cur : best, allMods[0]);
         }
 
         async function executeDeepNestForModule(targetKey) {
@@ -1660,7 +2062,8 @@
             const isCombo = targetKey === 'combo_rect';
             const isSvg = targetKey === 'svg';
             const cfg = isCombo ? comboState : (isSvg ? svgState : photoState);
-            const activeShapes = isCombo ? getActiveComboShapes() : (isSvg ? getActiveSvgShapes() : getActivePhotoReadyShapes());
+            const rawActiveShapes = isCombo ? getActiveComboShapes() : (isSvg ? getActiveSvgShapes() : getActivePhotoReadyShapes());
+            const activeShapes = isCombo ? rawActiveShapes : expandShapesWithMirrors(rawActiveShapes);
             if (!activeShapes.length) return showToast('Нет активных форм с размерами');
 
             isNestRunning = true;
@@ -1716,9 +2119,17 @@
                 } else {
                     manualRes = isSingle
                         ? await runSingleShapeDeepNest(activeShapes[Math.min(cfg.activeSeparateIdx || 0, activeShapes.length - 1)], minGap, strategy === 'no_rot' ? 360 : cfg.angleStep, allowValet, false, onProg)
-                        : await runMultiShapeDeepNest(activeShapes, minGap, cfg.angleStep, onProg, strategy);
+                        : await runMultiShapeDeepNest(activeShapes, minGap, cfg.angleStep, onProg, strategy, !isSvg || allowValet);
                 }
 
+                if (isSvg && allowValet && !isSingle) {
+                    const column = buildSvgValetColumn(activeShapes, minGap);
+                    if (column) {
+                        const cyl = CYLINDERS.find(c => c.id === cfg.selectedCylinderId) || CYLINDERS[CYLINDERS.length-1];
+                        const count = m => m ? computeEvenCylinderDistribution(cyl.rapport,m.widthMm,m.pitchXMm,minGap).countLen : 0;
+                        if (!manualRes || manualRes.items.length !== column.items.length || (count(column) >= count(manualRes) && column.heightMm < manualRes.heightMm)) manualRes = column;
+                    }
+                }
                 if (isCombo) { comboAutoNest = autoRes; comboManualNest = manualRes; }
                 else if (isSvg) { svgAutoNest = autoRes; svgManualNest = manualRes; }
                 else { photoAutoNest = autoRes; photoManualNest = manualRes; }
@@ -1897,6 +2308,35 @@
             return out;
         }
 
+        function expandShapesWithMirrors(shapesList) {
+            const out = [];
+            shapesList.forEach((sh, idx) => {
+                const baseQ = Math.max(0, Math.round(sh.qtyInSet || 0));
+                if (baseQ <= 0) return;
+                out.push({
+                    ...sh,
+                    qtyInSet: baseQ,
+                    isFlipped: !!sh.isFlipped,
+                    isMirrorCopy: false,
+                    normPoly: sh.normPoly.map(p => ({ x: p.x, y: p.y }))
+                });
+                if (sh.addMirror) {
+                    const mirroredPoly = sh.normPoly.map(p => ({ x: -p.x, y: p.y })).reverse();
+                    out.push({
+                        ...sh,
+                        id: `${sh.id}_mirror`,
+                        name: `${sh.name} (зеркало)`,
+                        color: SHAPE_COLORS[(idx + 2) % SHAPE_COLORS.length],
+                        qtyInSet: baseQ,
+                        isFlipped: !sh.isFlipped,
+                        isMirrorCopy: true,
+                        normPoly: mirroredPoly
+                    });
+                }
+            });
+            return out;
+        }
+
         function getActiveSvgShapes() { return svgShapes.filter(s => s.widthMm > 0 && s.heightMm > 0 && (s.qtyInSet || 0) > 0); }
 
         function renderSvgShapesList() {
@@ -1911,7 +2351,7 @@
             }
             if (hdr) hdr.classList.remove('hidden');
             if (deep) deep.classList.remove('hidden');
-            if (sum) sum.textContent = `Всего в 1 наборе: ${svgShapes.reduce((a, s) => a + Math.max(0, parseInt(s.qtyInSet, 10) || 0), 0)} дет.`;
+            if (sum) sum.textContent = `Всего в 1 наборе: ${expandShapesWithMirrors(svgShapes).reduce((a, s) => a + Math.max(0, parseInt(s.qtyInSet, 10) || 0), 0)} дет.`;
 
             listEl.innerHTML = '';
             svgShapes.forEach((sh, idx) => {
@@ -1937,7 +2377,11 @@
                                 <button type="button" data-idx="${idx}" class="svg-sh-inc w-6 h-6 rounded-lg bg-slate-100 border border-slate-300 font-bold text-slate-700 cursor-pointer shrink-0">+</button>
                             </div>
                         </div>
-                    </div>`;
+                    </div>
+                    <label class="flex items-center gap-2 cursor-pointer select-none pt-1 border-t border-slate-100">
+                        <input type="checkbox" data-idx="${idx}" class="svg-sh-mirror w-3.5 h-3.5 rounded accent-violet-600 cursor-pointer" ${sh.addMirror ? 'checked' : ''}>
+                        <span class="text-[11px] font-semibold text-violet-900">⇄ Добавить зеркальную копию (лицо + оборот) в нестинг</span>
+                    </label>`;
                 listEl.appendChild(card);
             });
 
@@ -1949,6 +2393,14 @@
             listEl.querySelectorAll('.svg-sh-dec').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, (svgShapes[+e.target.dataset.idx].qtyInSet || 0) - 1)));
             listEl.querySelectorAll('.svg-sh-inc').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, (svgShapes[+e.target.dataset.idx].qtyInSet || 0) + 1)));
             listEl.querySelectorAll('.svg-sh-zero').forEach(el => el.addEventListener('click', e => setQ(+e.target.dataset.idx, 0)));
+            listEl.querySelectorAll('.svg-sh-mirror').forEach(el => el.addEventListener('change', e => {
+                const idx = +e.target.dataset.idx;
+                svgShapes[idx].addMirror = !!e.target.checked;
+                svgAutoNest = svgManualNest = null;
+                svgState.selectedCylinderId = null;
+                renderSvgShapesList();
+                updateAll();
+            }));
             listEl.querySelectorAll('.svg-sh-del').forEach(el => el.addEventListener('click', e => { svgShapes.splice(+e.target.dataset.idx, 1); svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; renderSvgShapesList(); updateAll(); }));
 
             const active = getActiveSvgShapes();
@@ -2041,6 +2493,7 @@
                     id: `ph_${sh.id}`, name: (sh.name || `С фото #${sh.id}`).trim(), color: sh.color || SHAPE_COLORS[i % SHAPE_COLORS.length],
                     widthMm: parseFloat(sh.widthMm), heightMm: parseFloat(sh.heightMm), qtyInSet: parseInt(sh.qtyInSet, 10) || 1,
                     isFlipped: !!sh.isFlipped,
+                    addMirror: !!sh.addMirror,
                     normPoly: getAlignedPhotoData(sh).normPts.map(p => ({ x: p.x - 0.5, y: p.y - 0.5 }))
                 }));
         }
@@ -2090,6 +2543,7 @@
                     id: i + 1, name: prev[i] ? prev[i].name : `С фото #${i + 1}`, color: SHAPE_COLORS[i % SHAPE_COLORS.length],
                     pts: sh.pts, area: sh.area, bbox: sh.bbox, angleDeg: prev[i] ? prev[i].angleDeg : 0,
                     isFlipped: prev[i] ? !!prev[i].isFlipped : false,
+                    addMirror: prev[i] ? !!prev[i].addMirror : false,
                     widthMm: prev[i] ? prev[i].widthMm : '', heightMm: prev[i] ? prev[i].heightMm : '', qtyInSet: prev[i] ? prev[i].qtyInSet : 1
                 }));
                 if (photoState.selectedIdx >= photoShapes.length) photoState.selectedIdx = 0;
@@ -2166,8 +2620,9 @@
 
         function updatePhotoButtonsAndMulti() {
             const ready = getActivePhotoReadyShapes();
-            if ($('photoSetSummary')) $('photoSetSummary').textContent = `Всего в 1 наборе: ${ready.reduce((a, s) => a + s.qtyInSet, 0)} дет.`;
-            if ($('btnRunPhotoDeepNest')) $('btnRunPhotoDeepNest').disabled = !ready.length;
+            const expandedReady = expandShapesWithMirrors(ready);
+            if ($('photoSetSummary')) $('photoSetSummary').textContent = `Всего в 1 наборе: ${expandedReady.reduce((a, s) => a + s.qtyInSet, 0)} дет.`;
+            if ($('btnRunPhotoDeepNest')) $('btnRunPhotoDeepNest').disabled = !expandedReady.length;
             const act = photoShapes[photoState.selectedIdx];
             if ($('btnPhotoDownloadSvg')) $('btnPhotoDownloadSvg').disabled = !(act && act.pts.length >= 3 && parseFloat(act.widthMm) > 0 && parseFloat(act.heightMm) > 0);
 
@@ -2201,7 +2656,7 @@
                 const q = parseInt(sh.qtyInSet, 10) || 0, ex = q === 0, hasD = parseFloat(sh.widthMm) > 0 && parseFloat(sh.heightMm) > 0;
                 if (i !== photoState.selectedIdx) {
                     return `<div class="ph-sel rounded-xl border border-slate-200 bg-white px-2.5 py-2 flex items-center justify-between gap-2 cursor-pointer ${ex ? 'opacity-55' : ''}" data-idx="${i}">
-                        <div class="flex items-center gap-1.5 min-w-0"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono-num font-bold text-white" style="background:${sh.color}">#${sh.id}</span><span class="text-xs font-semibold truncate">${sh.name}${sh.isFlipped ? ' ⇄' : ''}</span></div>
+                        <div class="flex items-center gap-1.5 min-w-0"><span class="px-1.5 py-0.5 rounded text-[10px] font-mono-num font-bold text-white" style="background:${sh.color}">#${sh.id}</span><span class="text-xs font-semibold truncate">${sh.name}${sh.isFlipped ? ' ⇄' : ''}${sh.addMirror ? ' (⇄ +зеркало)' : ''}</span></div>
                         <span class="text-[10px] font-mono-num font-bold ${ex ? 'text-slate-400' : hasD ? 'text-emerald-700' : 'text-amber-700'}">${ex ? '0 шт' : hasD ? `${sh.widthMm}×${sh.heightMm} • ${q}шт` : 'размер?'}</span>
                     </div>`;
                 }
@@ -2215,6 +2670,10 @@
                         <div><label class="block text-[10px] text-slate-500 font-semibold">Высота (мм)</label><input type="number" step="0.1" min="1" placeholder="мм" value="${sh.heightMm}" data-idx="${i}" class="ph-h w-full border border-amber-300 bg-amber-50/60 rounded-lg px-2 py-1 text-xs font-mono-num font-bold outline-none"></div>
                         <div><label class="block text-[10px] text-slate-500 font-semibold">В наборе (шт)</label><input type="number" step="1" min="0" max="50" value="${q}" data-idx="${i}" class="ph-q w-full border border-emerald-300 rounded-lg px-2 py-1 text-xs font-mono-num font-bold text-center outline-none"></div>
                     </div>
+                    <label class="flex items-center gap-2 cursor-pointer select-none pt-1 border-t border-slate-100">
+                        <input type="checkbox" data-idx="${i}" class="ph-mirror w-3.5 h-3.5 rounded accent-violet-600 cursor-pointer" ${sh.addMirror ? 'checked' : ''}>
+                        <span class="text-[11px] font-semibold text-violet-900">⇄ Добавить зеркальную копию (лицо + оборот) в нестинг</span>
+                    </label>
                 </div>`;
             }).join('');
             c.querySelectorAll('.ph-sel').forEach(el => el.addEventListener('click', () => { photoState.selectedIdx = +el.dataset.idx; renderPhotoSelection(); renderPhotoDetectedCards(); }));
@@ -2225,6 +2684,15 @@
                 el.addEventListener('input', e => { photoShapes[+e.target.dataset.idx].qtyInSet = Math.max(0, parseInt(e.target.value, 10) || 0); photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); updatePhotoButtonsAndMulti(); updateAll(); });
                 el.addEventListener('change', () => renderPhotoDetectedCards());
             });
+            c.querySelectorAll('.ph-mirror').forEach(el => el.addEventListener('change', e => {
+                const idx = +e.target.dataset.idx;
+                photoShapes[idx].addMirror = !!e.target.checked;
+                photoAutoNest = photoManualNest = null;
+                photoState.selectedCylinderId = null;
+                renderPhotoSelection();
+                renderPhotoDetectedCards();
+                updateAll();
+            }));
             c.querySelectorAll('.ph-zero').forEach(el => el.addEventListener('click', e => { photoShapes[+e.target.dataset.idx].qtyInSet = 0; photoAutoNest = photoManualNest = null; photoState.selectedCylinderId = null; renderPhotoSelection(); renderPhotoDetectedCards(); updateAll(); }));
             updatePhotoButtonsAndMulti();
         }
@@ -2477,27 +2945,57 @@
             const mod = getActiveMod(), items = mod.getFreeItems();
             if (!items.length) return showToast('Нет фигур для пересчёта');
 
+            const keepAng = !!state.keepAngleOnRenest;
+            // Если пользователь работает в свободном режиме и отразил/повернул отдельные фигуры:
+            // уплотняем текущие фигуры по оси X (прижимаем влево с сохранением зазора minGap) без поворота или отражения других фигур!
+            if (keepAng) {
+                pushFreeHistory(mod);
+                const gap = Math.max(0, state.minGap);
+                const { activeRow } = window.__calc || {};
+                const rapportMm = activeRow ? activeRow.rapport : CYLINDERS[CYLINDERS.length - 1].rapport;
+
+                if (state.masterSync && hasMultipleSets(items)) {
+                    const masters = items.filter(it => (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0)
+                        .sort((a, b) => getPolyBounds(getWorldPoly(a)).minX - getPolyBounds(getWorldPoly(b)).minX);
+                    const fixedM = [];
+                    masters.forEach(m => {
+                        snapSelectedLeft(m, [...fixedM, m], gap, rapportMm);
+                        fixedM.push(m);
+                    });
+                    syncMasterSetToClones(items, gap, rapportMm);
+                } else {
+                    // Независимый режим: каждая фигура сохраняет свой угол и отражение, просто уплотняем по оси X без пересечений
+                    const sorted = [...items].sort((a, b) => getPolyBounds(getWorldPoly(a)).minX - getPolyBounds(getWorldPoly(b)).minX);
+                    const placed = [];
+                    sorted.forEach(it => {
+                        snapSelectedLeft(it, [...placed, it], gap, rapportMm);
+                        placed.push(it);
+                    });
+                }
+
+                if ($('btnRenestFromFree')) $('btnRenestFromFree').classList.remove('ring-2', 'ring-amber-400');
+                autoFitCylinderAndMaterial(true);
+                updateAll();
+                showToast('Уплотнено с сохранением углов и отражений');
+                return;
+            }
+
             const hasM = hasMultipleSets(items);
             const baseItems = hasM ? items.filter(it => (it.setIdx || 0) === 0 && (it.rowIdx || 0) === 0) : items;
             if (!baseItems.length) return;
 
-            const keepAng = !!state.keepAngleOnRenest;
-            const customShapes = baseItems.map((it, idx) => {
-                const normDeg = (((it.rotDeg || 0) % 360) + 360) % 360;
-                const lockStr = keepAng ? (Math.abs(normDeg - 90) < 1 || Math.abs(normDeg - 270) < 1 ? '90' : '0') : 'auto';
-                return {
-                    id: `${it.shapeId || 'sh'}_${idx}`,
-                    name: it.name || `Форма #${idx + 1}`,
-                    color: it.color || SHAPE_COLORS[idx % SHAPE_COLORS.length],
-                    widthMm: it.wMm,
-                    heightMm: it.hMm,
-                    qtyInSet: 1,
-                    rotLock: lockStr,
-                    lockedRotDeg: keepAng ? (it.rotDeg || 0) : null,
-                    isFlipped: !!it.isFlipped,
-                    normPoly: it.normPoly.map(p => ({ x: p.x, y: p.y }))
-                };
-            });
+            const customShapes = baseItems.map((it, idx) => ({
+                id: `${it.shapeId || 'sh'}_${idx}`,
+                name: it.name || `Форма #${idx + 1}`,
+                color: it.color || SHAPE_COLORS[idx % SHAPE_COLORS.length],
+                widthMm: it.wMm,
+                heightMm: it.hMm,
+                qtyInSet: 1,
+                rotLock: 'auto',
+                lockedRotDeg: null,
+                isFlipped: !!it.isFlipped,
+                normPoly: it.normPoly.map(p => ({ x: p.x, y: p.y }))
+            }));
 
             isNestRunning = true;
             const btn = $('btnRenestFromFree');
@@ -2521,10 +3019,10 @@
                 }
 
                 const manualRes = state.tab === 'combo_rect'
-                    ? buildComboRectModule(customShapes, minGap, { allowIndividualRot: !keepAng && comboState.nestStrategy !== 'no_rot', packShape: comboState.packShape || 'auto_cluster', rotateBlock90: !keepAng && comboState.nestStrategy === 'valet', streams: comboState.manualStreams, streamGap: state.streamGap, targetSets: comboState.targetSets })
+                    ? buildComboRectModule(customShapes, minGap, { allowIndividualRot: comboState.nestStrategy !== 'no_rot', packShape: comboState.packShape || 'auto_cluster', rotateBlock90: comboState.nestStrategy === 'valet', streams: comboState.manualStreams, streamGap: state.streamGap, targetSets: comboState.targetSets })
                     : (isSingle
-                        ? await runSingleShapeDeepNest(customShapes[0], minGap, angleStep, pairValet, false, () => {}, customShapes[0].lockedRotDeg)
-                        : await runMultiShapeDeepNest(customShapes, minGap, keepAng ? 360 : angleStep, () => {}, keepAng ? 'no_rot' : 'free_rot'));
+                        ? await runSingleShapeDeepNest(customShapes[0], minGap, angleStep, pairValet, false, () => {}, null)
+                        : await runMultiShapeDeepNest(customShapes, minGap, angleStep, () => {}, 'free_rot'));
                 if (manualRes) {
                     manualRes.items.forEach(it => {
                         const src = customShapes.find(s => s.id === it.shapeId);
@@ -2791,9 +3289,10 @@
             }
 
             const isSvg = tabKey === 'svg', cfg = isSvg ? svgState : photoState;
-            const active = isSvg ? getActiveSvgShapes() : getActivePhotoReadyShapes();
+            const active = expandShapesWithMirrors(isSvg ? getActiveSvgShapes() : getActivePhotoReadyShapes());
             const st = Math.max(1, Math.round(isAuto ? cfg.autoStreams : cfg.manualStreams));
-            const isSingle = (active.length === 1 && Math.round(active[0].qtyInSet) === 1) || (active.length >= 2 && cfg.multiMode === 'separate');
+            const hasMirrorPair = active.some(s => s.isMirrorCopy);
+            const isSingle = !hasMirrorPair && ((active.length === 1 && Math.round(active[0].qtyInSet) === 1) || (active.length >= 2 && cfg.multiMode === 'separate'));
 
             let modObj = isAuto ? (isSvg ? svgAutoNest : photoAutoNest) : (isSvg ? svgManualNest : photoManualNest);
             if (!modObj && active.length) {
@@ -2814,6 +3313,14 @@
                 }
             }
 
+            if (isSvg && cfg.pairValet && !isAuto && !isSingle && !svgManualNest && active.length) {
+                const column = buildSvgValetColumn(active, mg);
+                if (column && modObj) {
+                    const cyl = CYLINDERS.find(c => c.id === cfg.selectedCylinderId) || CYLINDERS[CYLINDERS.length-1];
+                    const count = m => computeEvenCylinderDistribution(cyl.rapport,m.widthMm,m.pitchXMm,mg).countLen;
+                    if (count(column) >= count(modObj) && column.heightMm < modObj.heightMm) modObj = column;
+                }
+            }
             if (!modObj) {
                 const emptyRows = CYLINDERS.map(c => ({ id: c.id, label: c.label, rapport: c.rapport, countLength: 0, totalLabels: 0, interval: null, fillPct: null, pitchX: 0, startX: 0, useExactPitch: true }));
                 return { tab: tabKey, mode, showFillCol: true, labelW: 0, labelH: 0, streams: st, streamGap: sg, minGap: mg, materialWidth: 11, optimalCylinderId: CYLINDERS[0].id, rows: emptyRows, unit: { type: 'empty', w: 0, h: 0, pitchX: 0, setsPerUnit: 1, items: [] } };
@@ -2852,41 +3359,66 @@
             for (let r = 0; r < calc.streams; r++) {
                 const bY = 5.5 + r * (uH + calc.streamGap);
                 const rowItems = [];
+                const unitHasMirror = calc.unit.items.some(u => u.isMirrorCopy || String(u.shapeId || '').endsWith('_mirror'));
+                // Считаем, сколько раз каждая форма встречается в одном модуле (например, 2 единички в одном наборе)
+                const slotCountInUnit = {};
+                calc.unit.items.forEach(u => {
+                    slotCountInUnit[u.shapeId] = (slotCountInUnit[u.shapeId] || 0) + 1;
+                });
+
                 for (let c = 0; c < row.countLength; c++) {
                     const bX = startX + c * pitchX;
+                    const seenShapeIdx = {};
                     calc.unit.items.forEach((src, slotIdx) => {
+                        const isMirrorSlot = !!(src.isMirrorCopy || String(src.shapeId || '').endsWith('_mirror'));
+                        let polyCopy = src.normPoly.map(p => ({ x: p.x, y: p.y }));
+                        let flippedFlag = !!src.isFlipped;
+                        if (unitHasMirror && isMirrorSlot) {
+                            flippedFlag = true;
+                        }
+
+                        const shOcc = seenShapeIdx[src.shapeId] || 0;
+                        seenShapeIdx[src.shapeId] = shOcc + 1;
+
+                        // Встречная укладка «валетом» (180°):
+                        // 1) если в одном модуле две копии одной формы (например, две «1»), вторая копия разворачивается на 180° «валетом»;
+                        // 2) если форма в модуле одна (например, «2» или «3»), то в нечётных колонках (c % 2 === 1) она разворачивается на 180° «валетом» навстречу соседней!
+                        let valetOffset = 0;
+                        // SVG modules already contain the solver's contour-checked poses.
+                        if (calc.tab !== 'svg' && calc.mode === 'manual' && !unitHasMirror) {
+                            if (slotCountInUnit[src.shapeId] >= 2 && shOcc % 2 === 1) {
+                                valetOffset = 180;
+                            } else if (slotCountInUnit[src.shapeId] === 1 && (c % 2 === 1)) {
+                                valetOffset = 180;
+                            }
+                        }
+
+                        const rawDeg = (src.rotDeg || 0) + valetOffset;
+                        const normAngle = ((rawDeg + 180) % 360 + 360) % 360 - 180;
+
                         rowItems.push({
-                            uid: nextUid++, setIdx: c, rowIdx: r, slotIdx, shapeId: src.shapeId, name: src.name, color: src.color,
+                            uid: nextUid++, setIdx: c, rowIdx: r, slotIdx, shapeId: src.shapeId, name: src.name,
+                            color: isMirrorSlot ? '#8b5cf6' : (src.color || '#10b981'),
                             cxMm: bX + src.cxMm, cyMm: bY + src.cyMm, wMm: src.wMm, hMm: src.hMm,
-                            rotDeg: ((src.rotDeg + 180) % 360 + 360) % 360 - 180,
-                            isFlipped: !!src.isFlipped,
-                            normPoly: src.normPoly.map(p => ({ x: p.x, y: p.y }))
+                            rotDeg: normAngle,
+                            isFlipped: flippedFlag,
+                            normPoly: polyCopy
                         });
                     });
                 }
 
-                // Для Сборного набора: если включено равномерное распределение и элементы в ряду не перекрываются по горизонтали (идут друг за другом),
-                // распределяем весь свободный остаток раппорта поровну между всеми этикетками, чтобы не было слипшихся пар с широкими дырами!
-                if (calc.tab === 'combo_rect' && comboState.evenSpread && rowItems.length >= 2) {
-                    const sorted = [...rowItems].sort((a, b) => getPolyBounds(getWorldPoly(a)).minX - getPolyBounds(getWorldPoly(b)).minX);
-                    const bList = sorted.map(it => getPolyBounds(getWorldPoly(it)));
-                    let strictlyDisjointX = true;
-                    for (let i = 1; i < bList.length; i++) {
-                        if (bList[i].minX < bList[i - 1].maxX - 0.05) { strictlyDisjointX = false; break; }
-                    }
-                    if (strictlyDisjointX) {
-                        const sumW = bList.reduce((acc, b) => acc + b.width, 0);
-                        const freeSpace = row.rapport - sumW;
-                        if (freeSpace >= 0) {
-                            const equalGap = freeSpace / sorted.length;
-                            let curLeft = equalGap / 2;
-                            sorted.forEach((it, idx) => {
-                                const b = bList[idx];
-                                it.cxMm += curLeft - b.minX;
-                                curLeft += b.width + equalGap;
-                            });
-                        }
-                    }
+                // В ручном режиме уплотняем пары «валетом» и соседние фигуры:
+                // для одинаковых фигур в паре (например, две единички) проверяем сдвиг по Y (вверх/вниз в пределах текущей полосы) и прижатие по X,
+                // чтобы они сцеплялись плотнее и не раздували высоту материала (spanY).
+                                const hasPairedSlots = Object.values(slotCountInUnit).some(cnt => cnt >= 2);
+                if (calc.mode === 'manual' && rowItems.length >= 2 && calc.tab !== 'combo_rect' && calc.tab !== 'svg' && !hasPairedSlots) {
+                    const gap = Math.max(0, calc.minGap);
+                    const sortedX = [...rowItems].sort((a, b) => getPolyBounds(getWorldPoly(a)).minX - getPolyBounds(getWorldPoly(b)).minX);
+                    const placedX = [];
+                    sortedX.forEach(it => {
+                        snapSelectedLeft(it, [...placedX, it], gap, row.rapport);
+                        placedX.push(it);
+                    });
                 }
 
                 out.push(...rowItems);
@@ -2947,7 +3479,7 @@
                 const strokeCol = isCol ? '#ef4444' : isM ? '#059669' : (isMultiColorTab ? shapeColor : '#16a34a');
                 shapes += `<g class="${useFree ? 'free-item-group free-shape' : ''}" data-free-idx="${idx}" data-uid="${it.uid}" style="${useFree ? 'cursor: grab; pointer-events: all;' : ''}"><polygon points="${pts}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="${(isCol ? sw * 1.45 : sw * 1.15).toFixed(2)}" stroke-linejoin="round" pointer-events="all"/></g>`;
                 if (isM) { const b = getPolyBounds(poly), mx = webX + b.minX * scale + 3, my = webY + b.minY * scale + 3; selM += `<g pointer-events="none"><rect x="${mx.toFixed(1)}" y="${my.toFixed(1)}" width="13" height="13" rx="3" fill="#059669"/><text x="${(mx + 6.5).toFixed(1)}" y="${(my + 9.5).toFixed(1)}" fill="#fff" font-size="8.5" font-weight="800" text-anchor="middle">M</text></g>`; }
-                if (useFree && !forExport && it.isFlipped) {
+                if (!forExport && it.isFlipped) {
                     const b = getPolyBounds(poly), fx = webX + b.maxX * scale - 16, fy = webY + b.minY * scale + 3;
                     selM += `<g pointer-events="none"><rect x="${fx.toFixed(1)}" y="${fy.toFixed(1)}" width="13" height="13" rx="3" fill="#7c3aed"/><text x="${(fx + 6.5).toFixed(1)}" y="${(fy + 9.5).toFixed(1)}" fill="#fff" font-size="8.5" font-weight="800" text-anchor="middle">⇄</text></g>`;
                 }
@@ -3425,8 +3957,28 @@
                     r.readAsText(f); e.target.value = '';
                 });
                 on('btnLoadBottleDemo', 'click', () => {
-                    const sh = parseSvgText(`<svg xmlns="http://www.w3.org/2000/svg" width="240mm" height="100mm" viewBox="0 0 240 100"><polygon data-name="Фронтальная" data-qty="1" points="10,10 80,10 90,20 90,55 80,65 10,65"/><circle data-name="Круглая Ø36" data-qty="1" cx="125" cy="45" r="18"/><path data-name="Горловина (С-дуга)" data-qty="1" d="M 160,12 A 34,34 0 0 1 160,80 L 154,68 A 22,22 0 0 0 154,24 Z"/></svg>`);
-                    if (sh.length >= 3) { sh[0].widthMm = 80; sh[0].heightMm = 55; sh[1].widthMm = 36; sh[1].heightMm = 36; sh[2].widthMm = 44; sh[2].heightMm = 68; svgShapes = sh; svgAutoNest = svgManualNest = null; svgState.selectedCylinderId = null; svgState.multiMode = 'module'; svgState.autoStreams = svgState.manualStreams = 1; renderSvgShapesList(); updateAll(); executeDeepNestForModule('svg'); }
+                    const digit1 = `<polygon data-name="Цифра 1" data-qty="1" points="28,10 46,10 46,80 28,80 28,28 14,36 14,20"/>`;
+                    const digit2 = `<path data-name="Цифра 2" data-qty="1" d="M 66,28 C 66,14 78,8 94,8 C 110,8 122,16 122,30 C 122,42 114,50 96,62 L 122,62 L 122,80 L 66,80 L 66,65 C 90,48 103,40 103,30 C 103,24 98,21 92,21 C 86,21 82,25 82,32 Z"/>`;
+                    const digit3 = `<path data-name="Цифра 3" data-qty="1" d="M 142,24 C 144,12 155,8 170,8 C 186,8 197,15 197,27 C 197,35 192,41 184,43 C 194,46 200,53 200,62 C 200,74 188,82 170,82 C 153,82 142,75 140,63 L 157,60 C 158,66 163,69 170,69 C 177,69 182,65 182,59 C 182,53 177,50 168,50 L 162,50 L 162,38 L 168,38 C 175,38 180,34 180,28 C 180,23 176,20 170,20 C 163,20 159,23 158,28 Z"/>`;
+                    const sh = parseSvgText(`<svg xmlns="http://www.w3.org/2000/svg" width="220mm" height="100mm" viewBox="0 0 220 100">${digit1}${digit2}${digit3}</svg>`);
+                    if (sh.length >= 3) {
+                        sh[0].widthMm = 32; sh[0].heightMm = 70;
+                        sh[1].widthMm = 54; sh[1].heightMm = 70;
+                        sh[2].widthMm = 56; sh[2].heightMm = 70;
+                        svgShapes = sh;
+                        svgAutoNest = svgManualNest = null;
+                        svgFreeItems = [];
+                        svgState.freeMove = false;
+                        svgState.freeHistory = [];
+                        svgState.selectedFreeUid = null;
+                        svgState.selectedCylinderId = null;
+                        svgState.multiMode = 'module';
+                        svgState.autoStreams = svgState.manualStreams = 1;
+                        if ($('chkFreeMove')) $('chkFreeMove').checked = false;
+                        renderSvgShapesList();
+                        updateAll();
+                        executeDeepNestForModule('svg');
+                    }
                 });
                 on('btnLoadSingleArcDemo', 'click', () => {
                     const sh = parseSvgText(`<svg xmlns="http://www.w3.org/2000/svg" width="100mm" height="100mm" viewBox="0 0 100 100"><path data-name="Горловина (С-дуга)" data-qty="1" d="M 30,12 A 34,34 0 0 1 30,80 L 24,68 A 22,22 0 0 0 24,24 Z"/></svg>`);
@@ -3444,7 +3996,13 @@
                     svgState.targetSets = +btn.dataset.sets || 0;
                     syncTargetSetsButtonsUI('svg', svgState.targetSets);
                 }));
-                on('svgPairValet', 'change', e => { svgState.pairValet = e.target.checked; });
+                on('svgPairValet', 'change', e => {
+                    svgState.pairValet = e.target.checked;
+                    svgManualNest = null;
+                    svgState.summary = '';
+                    $('svgDeepSummaryBadge').classList.add('hidden');
+                    updateAll();
+                });
                 on('btnRunSvgDeepNest', 'click', () => executeDeepNestForModule('svg'));
 
                 // Фото-модуль
