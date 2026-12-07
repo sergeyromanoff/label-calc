@@ -9,7 +9,7 @@
     <meta name="apple-mobile-web-app-title" content="Раскладка клише">
     <meta name="theme-color" content="#0f172a">
     <link id="pwaManifestLink" rel="manifest" href="">
-    <title>Калькулятор раскладки клише · V28</title>
+    <title>Калькулятор раскладки клише V29</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -41,7 +41,7 @@
                     </svg>
                 </div>
                 <div class="min-w-0">
-                    <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight truncate">Калькулятор раскладки клише</h1>
+                    <h1 class="text-sm sm:text-base font-bold tracking-tight leading-tight truncate">Калькулятор раскладки клише V29</h1>
                     <p class="text-[11px] text-slate-400 hidden sm:block truncate">Цилиндры Z72–Z114 • Прямоугольник • Сборный набор • SVG-нестинг • Контур с фото</p>
                 </div>
             </div>
@@ -1506,55 +1506,73 @@
             svgValetColumnCache = {key,value};
             return value;
         }
+        // V29: validate actual transformed polygons, including repeated modules.
+        function svgModuleSafe(m, gap, pitch = null, count = 1) {
+            if (!m || !m.items.length) return false;
+            const g = Math.max(0, gap);
+            const pp = m.items.map(it => { const p = getWorldPoly(it); return {p,b:getPolyBounds(p)}; });
+            const bad = (a,b,dx=0) => {
+                const q = dx ? translatePoly(b.p,dx,0) : b.p;
+                const bb = dx ? getPolyBounds(q) : b.b;
+                if (a.b.maxX+g < bb.minX || bb.maxX+g < a.b.minX || a.b.maxY+g < bb.minY || bb.maxY+g < a.b.minY) return false;
+                return polyMinDistance(a.p,q) < Math.max(1e-7,g-1e-6);
+            };
+            for(let i=0;i<pp.length;i++) {
+                const a=pp[i];
+                if(a.b.minX < -0.001 || a.b.minY < -0.001 || a.b.maxX > m.widthMm+0.001 || a.b.maxY > m.heightMm+0.001) return false;
+                for(let j=i+1;j<pp.length;j++) if(bad(a,pp[j])) return false;
+            }
+            if(pitch!==null) for(let k=1;k<count && k*pitch<=m.widthMm+g;k++) for(const a of pp) for(const b of pp) if(bad(a,b,k*pitch)) return false;
+            return true;
+        }
+        function svgSafePitch(m,gap) {
+            if(!svgModuleSafe(m,gap)) return null;
+            const safe = CYLINDERS.every(c=>{const d=computeEvenCylinderDistribution(c.rapport,m.widthMm,m.pitchXMm,gap);return svgModuleSafe(m,gap,d.evenPitchX,d.countLen);});
+            return safe ? m : {...m,pitchXMm:m.widthMm+Math.max(0,gap)+0.03};
+        }
+        function svgNestScore(m, gap) {
+            if (!m) return -Infinity;
+            return Math.max(...CYLINDERS.map(c => {
+                const d = computeEvenCylinderDistribution(c.rapport,m.widthMm,m.pitchXMm,gap);
+                return d.countLen*m.labelAreaMm2/(c.rapport*(m.heightMm+11));
+            }));
+        }
         function computeSvgValetColumn(shapes, minGap) {
             if (!shapes.some(sh => Math.round(sh.qtyInSet || 0) >= 2)) return null;
-            const gap = Math.max(0.001, minGap) + 0.025;
-            const items = [];
-            let y = 0;
-            const make = (sh, angle) => {
-                const it = { shapeId: sh.id, name: sh.name, color: sh.color, cxMm: 0, cyMm: 0,
-                    wMm: sh.widthMm, hMm: sh.heightMm, rotDeg: angle, isFlipped: !!sh.isFlipped, normPoly: sh.normPoly };
-                const b = getPolyBounds(getWorldPoly(it));
-                it.cxMm -= b.minX; it.cyMm -= b.minY;
-                return it;
-            };
-            for (const sh of shapes) {
-                const a = make(sh, 90), b = make(sh, -90);
-                const pa = getWorldPoly(a), pb = getWorldPoly(b), ba = getPolyBounds(pa), bb = getPolyBounds(pb);
-                let best = null;
-                if (sh.qtyInSet >= 2) {
-                    // Keep the pair within the width of one repeat; search both vertical orders.
-                    for (const [first, second, p1, p2, b1, b2] of [[a,b,pa,pb,ba,bb],[b,a,pb,pa,bb,ba]]) {
-                        const dx = (b1.width - b2.width) / 2;
-                        const safe = dy => polyMinDistance(p1, translatePoly(p2, dx, dy)) >= gap;
-                        let hi = b1.height + gap, lo = hi;
-                        for (let t = hi - 0.5; t >= 0; t -= 0.5) {
-                            if (!safe(t)) { lo = t; break; }
-                            hi = t; lo = t;
-                        }
-                        for (let k=0; k<14; k++) { const mid=(lo+hi)/2; if(safe(mid)) hi=mid; else lo=mid; }
-                        const h = Math.max(b1.height, hi+b2.height);
-                        if (!best || h < best.h) best = { first, second, dx, dy:hi, h };
+            const gap = Math.max(0.001,minGap)+0.03;
+            let best=null;
+            for(const base of [0,90,180,270]) for(const axis of ['x','y']) for(const alternate of [true,false]) {
+                const items=[], polys=[], bounds=[];
+                for(const sh of shapes) for(let i=0;i<Math.round(sh.qtyInSet||0);i++) {
+                    const it={shapeId:sh.id,name:sh.name,color:sh.color,cxMm:0,cyMm:0,wMm:sh.widthMm,hMm:sh.heightMm,rotDeg:(base+(alternate&&i%2?180:0))%360,isFlipped:!!sh.isFlipped,normPoly:sh.normPoly};
+                    const p=getWorldPoly(it), b=getPolyBounds(p);
+                    const vertical=axis==='y', span=vertical?b.width:b.height;
+                    const end=Math.max(0,...bounds.map(q=>vertical?q.maxY:q.maxX));
+                    const cross=Math.max(span,...bounds.map(q=>vertical?q.maxX:q.maxY));
+                    let choice=null;
+                    for(let k=0;k<=8;k++) {
+                        const off=(cross-span)*k/8;
+                        const coords=t=>vertical?[off-b.minX,t-b.minY]:[t-b.minX,off-b.minY];
+                        const safe=t=>{const [x,y]=coords(t), pp=translatePoly(p,x,y), bb=getPolyBounds(pp);return polys.every((q,j)=>!polysOverlapOrCloser(pp,bb,q,bounds[j],gap));};
+                        let hi=items.length?end+gap:0;
+                        if(!safe(hi)) continue;
+                        for(let t=hi-1;t>=0;t-=1){if(!safe(t)){let lo=t;for(let z=0;z<12;z++){const mid=(lo+hi)/2;if(safe(mid))hi=mid;else lo=mid;}break;}hi=t;}
+                        if(safe(0)) hi=0;
+                        if(!choice||hi<choice.t) choice={t:hi,xy:coords(hi)};
                     }
+                    if(!choice) continue;
+                    [it.cxMm,it.cyMm]=choice.xy; items.push(it);const pp=getWorldPoly(it);polys.push(pp);bounds.push(getPolyBounds(pp));
                 }
-                let n = Math.round(sh.qtyInSet || 0);
-                while (n >= 2 && best) {
-                    items.push({...best.first, uid:nextUid++, cyMm:best.first.cyMm+y},
-                        {...best.second, uid:nextUid++, cxMm:best.second.cxMm+best.dx, cyMm:best.second.cyMm+y+best.dy});
-                    y += best.h + gap; n -= 2;
-                }
-                while (n-- > 0) { items.push({...a, uid:nextUid++, cyMm:a.cyMm+y}); y += ba.height+gap; }
+                if(items.length!==shapes.reduce((n,sh)=>n+Math.round(sh.qtyInSet||0),0))continue;
+                const widthMm=Math.max(...bounds.map(b=>b.maxX)),heightMm=Math.max(...bounds.map(b=>b.maxY));
+                const m={widthMm,heightMm,pitchXMm:widthMm+gap,setsPerUnit:1,labelAreaMm2:polys.reduce((n,p)=>n+polyArea(p),0),items};
+                if(svgModuleSafe(m,minGap) && (!best||svgNestScore(m,minGap)>svgNestScore(best,minGap)))best=m;
             }
-            if (!items.length) return null;
-            const polys=items.map(getWorldPoly), bounds=polys.map(getPolyBounds);
-            for(let i=0;i<items.length;i++) for(let j=0;j<i;j++) {
-                if(polyMinDistance(polys[i],polys[j]) < gap-0.001) return null;
-            }
-            const widthMm=Math.max(...bounds.map(b=>b.maxX)), heightMm=Math.max(...bounds.map(b=>b.maxY));
-            return {widthMm,heightMm,pitchXMm:widthMm+gap,setsPerUnit:1,labelAreaMm2:polys.reduce((s,p)=>s+polyArea(p),0),items};
+            if(best)best.items.forEach(it=>it.uid=nextUid++);
+            return best;
         }
 
-        async function runMultiShapeDeepNest(activeShapes, minGap, angleStep, onProg, strategy = 'free_rot', allowExplicitPairs = true) {
+        async function runMultiShapeDeepNest(activeShapes, minGap, angleStep, onProg, strategy = 'free_rot') {
             const parts = [];
             activeShapes.forEach(sh => {
                 for (let i = 0; i < Math.max(0, Math.round(sh.qtyInSet || 0)); i++) {
@@ -1786,7 +1804,7 @@
             };
 
             const packInterlockingValetPairs = async () => {
-                if (strategy === 'no_rot' || !allowExplicitPairs) return null;
+                if (strategy === 'no_rot') return null;
                 const groups = new Map();
                 parts.forEach((p, i) => {
                     const key = p.shape.id;
@@ -2052,7 +2070,7 @@
                 return totalFit * 90 + bestFill * 85 + smallCylBonus - (m.heightMm + 11) * 1.5;
             };
 
-            const allMods = [modA, modB, modC, modD, await packInterlockingValetPairs()].filter(Boolean);
+            const allMods = [modA, modB, modC, modD, await packInterlockingValetPairs()].filter(m => m && m.items.length === parts.length);
             if (!allMods.length) return null;
             return allMods.reduce((best, cur) => rateResult(cur) > rateResult(best) ? cur : best, allMods[0]);
         }
@@ -2119,17 +2137,19 @@
                 } else {
                     manualRes = isSingle
                         ? await runSingleShapeDeepNest(activeShapes[Math.min(cfg.activeSeparateIdx || 0, activeShapes.length - 1)], minGap, strategy === 'no_rot' ? 360 : cfg.angleStep, allowValet, false, onProg)
-                        : await runMultiShapeDeepNest(activeShapes, minGap, cfg.angleStep, onProg, strategy, !isSvg || allowValet);
+                        : await runMultiShapeDeepNest(activeShapes, minGap, cfg.angleStep, onProg, strategy);
                 }
 
-                if (isSvg && allowValet && !isSingle) {
+                if (isSvg && !isSingle) {
+                    manualRes = svgSafePitch(manualRes,minGap);
                     const column = buildSvgValetColumn(activeShapes, minGap);
                     if (column) {
                         const cyl = CYLINDERS.find(c => c.id === cfg.selectedCylinderId) || CYLINDERS[CYLINDERS.length-1];
                         const count = m => m ? computeEvenCylinderDistribution(cyl.rapport,m.widthMm,m.pitchXMm,minGap).countLen : 0;
-                        if (!manualRes || manualRes.items.length !== column.items.length || (count(column) >= count(manualRes) && column.heightMm < manualRes.heightMm)) manualRes = column;
+                        if (!manualRes || manualRes.items.length !== column.items.length || svgNestScore(column,minGap) > svgNestScore(manualRes,minGap)) manualRes = column;
                     }
                 }
+                if (isSvg && manualRes) manualRes = svgSafePitch(manualRes,minGap);
                 if (isCombo) { comboAutoNest = autoRes; comboManualNest = manualRes; }
                 else if (isSvg) { svgAutoNest = autoRes; svgManualNest = manualRes; }
                 else { photoAutoNest = autoRes; photoManualNest = manualRes; }
@@ -3313,14 +3333,15 @@
                 }
             }
 
-            if (isSvg && cfg.pairValet && !isAuto && !isSingle && !svgManualNest && active.length) {
+            if (isSvg && !isAuto && !isSingle && !svgManualNest && active.length) {
                 const column = buildSvgValetColumn(active, mg);
                 if (column && modObj) {
                     const cyl = CYLINDERS.find(c => c.id === cfg.selectedCylinderId) || CYLINDERS[CYLINDERS.length-1];
                     const count = m => computeEvenCylinderDistribution(cyl.rapport,m.widthMm,m.pitchXMm,mg).countLen;
-                    if (count(column) >= count(modObj) && column.heightMm < modObj.heightMm) modObj = column;
+                    if (svgNestScore(column,mg) > svgNestScore(modObj,mg)) modObj = column;
                 }
             }
+            if (isSvg && !isAuto && modObj) modObj = svgSafePitch(modObj,mg);
             if (!modObj) {
                 const emptyRows = CYLINDERS.map(c => ({ id: c.id, label: c.label, rapport: c.rapport, countLength: 0, totalLabels: 0, interval: null, fillPct: null, pitchX: 0, startX: 0, useExactPitch: true }));
                 return { tab: tabKey, mode, showFillCol: true, labelW: 0, labelH: 0, streams: st, streamGap: sg, minGap: mg, materialWidth: 11, optimalCylinderId: CYLINDERS[0].id, rows: emptyRows, unit: { type: 'empty', w: 0, h: 0, pitchX: 0, setsPerUnit: 1, items: [] } };
@@ -3384,7 +3405,6 @@
                         // 1) если в одном модуле две копии одной формы (например, две «1»), вторая копия разворачивается на 180° «валетом»;
                         // 2) если форма в модуле одна (например, «2» или «3»), то в нечётных колонках (c % 2 === 1) она разворачивается на 180° «валетом» навстречу соседней!
                         let valetOffset = 0;
-                        // SVG modules already contain the solver's contour-checked poses.
                         if (calc.tab !== 'svg' && calc.mode === 'manual' && !unitHasMirror) {
                             if (slotCountInUnit[src.shapeId] >= 2 && shOcc % 2 === 1) {
                                 valetOffset = 180;
@@ -3996,13 +4016,7 @@
                     svgState.targetSets = +btn.dataset.sets || 0;
                     syncTargetSetsButtonsUI('svg', svgState.targetSets);
                 }));
-                on('svgPairValet', 'change', e => {
-                    svgState.pairValet = e.target.checked;
-                    svgManualNest = null;
-                    svgState.summary = '';
-                    $('svgDeepSummaryBadge').classList.add('hidden');
-                    updateAll();
-                });
+                on('svgPairValet', 'change', e => { svgState.pairValet = e.target.checked; });
                 on('btnRunSvgDeepNest', 'click', () => executeDeepNestForModule('svg'));
 
                 // Фото-модуль
